@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>References – Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./Feature_Engineering_Preprocessing_Health.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Índice</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Health_Data_Ecosystem_Architecture_Transformation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema de Datos en Salud: Arquitectura y Transformación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Data_Ontology_Architecture_Health_Ecosystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Ethics_Law_Health_Records.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Health_Information_Architecture_SQL_NoSQL_Vectorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de la Información en Salud: Análisis Comparativo de Ecosistemas SQL, NoSQL y Vectoriales</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Feature_Engineering_Preprocessing_Health.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">References</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-Ghiassi2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Ghiassi. Robust (deep) learning framework
+against dirty labels and beyond. <em>2019 First IEEE International
+Conference on Trust, Privacy and Security in Intelligent Systems and
+Applications (TPS-ISA)</em>. Published online 2019. doi:<a href="https://doi.org/10.1109/tps-isa48467.2019.00038">10.1109/tps-isa48467.2019.00038</a></div>
+</div>
+<div id="ref-Lukhele2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Lukhele. Workforce development in genomic data
+science for health: A worldview. <em>Annual Review of Genomics and Human
+Genetics</em>. Published online 2025. doi:<a href="https://doi.org/10.1146/annurev-genom-012224-122440">10.1146/annurev-genom-012224-122440</a></div>
+</div>
+<div id="ref-Hamlomo2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Hamlomo. A systematic review of low-rank and
+local low-rank matrix approximation in big data medical imaging.
+<em>Neural Computing and Applications</em>. Published online 2025.
+doi:<a href="https://doi.org/10.1007/s00521-025-11055-2">10.1007/s00521-025-11055-2</a></div>
+</div>
+<div id="ref-Majeed2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Majeed. ISA: Internet of medical things (IoMT)
+in smart healthcare and its applications: A review. <em>2023 3rd
+International Conference on Artificial Intelligence (ICAI)</em>.
+Published online 2023. doi:<a href="https://doi.org/10.1109/icai58407.2023.10136661">10.1109/icai58407.2023.10136661</a></div>
+</div>
+<div id="ref-PeeyushKhandelwal2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Peeyush Khandelwal. Healthcare
+interoperability: Breaking down data silos through automation.
+<em>International Journal of Scientific Research in Computer Science,
+Engineering and Information Technology</em>. Published online 2025.
+doi:<a href="https://doi.org/10.32628/cseit251112379">10.32628/cseit251112379</a></div>
+</div>
+<div id="ref-Bodenreider2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Bodenreider. Recent developments in clinical
+terminologies — SNOMED CT, LOINC, and RxNorm. <em>Yearbook of Medical
+Informatics</em>. Published online 2018. doi:<a href="https://doi.org/10.1055/s-0038-1667077">10.1055/s-0038-1667077</a></div>
+</div>
+<div id="ref-Ohlsen2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Ohlsen. PCEtoFHIR: Decomposition of
+postcoordinated SNOMED CT expressions for storage as HL7 FHIR resources.
+<em>JMIR Medical Informatics</em>. Published online 2024. doi:<a href="https://doi.org/10.2196/57853">10.2196/57853</a></div>
+</div>
+<div id="ref-httpsdoiorg1048550arxiv250110555" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Dongjie Wang, Yanyong Huang, Wangyang Ying,
+Haoyue Bai, Nanxu Gong, Xinyuan Wang, Sixun Dong, Tao Zhe, Kunpeng Liu,
+Meng Xiao, Pengfei Wang, Pengyang Wang, Hui Xiong, Yanjie Fu. Towards
+data-centric AI: A comprehensive survey of traditional, reinforcement,
+and generative approaches for tabular data transformation. Published
+online 2025. doi:<a href="https://doi.org/10.48550/ARXIV.2501.10555">10.48550/ARXIV.2501.10555</a></div>
+</div>
+<div id="ref-Exponential2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">The
+exponential growth of data | 6092b3f1c8418040ac191cf3889010ef, fecha de
+acceso: Enero 30, 2026. Published online 2026.</div>
+</div>
+<div id="ref-Harness2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">How
+to harness health data to improve patient outcomes, fecha de acceso:
+Enero 30, 2026. Published online 2026.</div>
+</div>
+<div id="ref-Strategies2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Strategies to overcome data rich, information
+poor (DRIP) syndrome in neonatology. Published online 2026.</div>
+</div>
+<div id="ref-Dicom2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">DICOM standard, fecha de acceso: Enero 30,
+2026. Published online 2026.</div>
+</div>
+<div id="ref-Billion2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">Published online 2026.</div>
+</div>
+<div id="ref-Watson2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">14. </div><div class="csl-right-inline">Why
+IBM watson for oncology failed | by dr. Varun gupta. Published online
+2026.</div>
+</div>
+<div id="ref-Lakehouse2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">15. </div><div class="csl-right-inline">Lakehouse: A new generation of open platforms
+that unify data warehousing and AI, fecha de acceso: Enero 30, 2026.
+Published online 2026.</div>
+</div>
+<div id="ref-zeng2020large" class="csl-entry" role="listitem">
+<div class="csl-left-margin">16. </div><div class="csl-right-inline">Xiaohong Zeng, others. Large-scale integration
+of DICOM metadata into HL7-FHIR for medical research. <em>Journal of
+Digital Imaging</em>. 2020;33(3):773-782. doi:<a href="https://doi.org/10.1007/s10278-019-00271-x">10.1007/s10278-019-00271-x</a></div>
+</div>
+<div id="ref-Villaverde2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">17. </div><div class="csl-right-inline">Villaverde. Commercial vs homemade cat diets:
+What you need to know. <em>Journal of Feline Medicine and Surgery</em>.
+Published online 2022. doi:<a href="https://doi.org/10.1177/1098612x221090389">10.1177/1098612x221090389</a></div>
+</div>
+<div id="ref-Soumma2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">18. </div><div class="csl-right-inline">Soumma. Design and implementation of a scalable
+clinical data warehouse for resource-constrained healthcare systems.
+<em>2025 47th Annual International Conference of the IEEE Engineering in
+Medicine and Biology Society (EMBC)</em>. Published online 2025. doi:<a href="https://doi.org/10.1109/embc58623.2025.11254202">10.1109/embc58623.2025.11254202</a></div>
+</div>
+<div id="ref-Makris2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">19. </div><div class="csl-right-inline">Makris. MongoDB vs PostgreSQL: A comparative
+study on performance aspects. <em>GeoInformatica</em>. Published online
+2021. doi:<a href="https://doi.org/10.1007/s10707-020-00407-w">10.1007/s10707-020-00407-w</a></div>
+</div>
+<div id="ref-Asiminidis2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div class="csl-right-inline">Asiminidis. Database systems performance
+evaluation for IoT applications. <em>International Journal of Database
+Management Systems</em>. Published online 2018. doi:<a href="https://doi.org/10.5121/ijdms.2018.10601">10.5121/ijdms.2018.10601</a></div>
+</div>
+<div id="ref-MailewaDissanayaka2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">21. </div><div class="csl-right-inline">Mailewa Dissanayaka. A review of MongoDB and
+singularity container security in regards to HIPAA regulations.
+<em>Companion Proceedings of the10th International Conference on Utility
+and Cloud Computing</em>. Published online 2017. doi:<a href="https://doi.org/10.1145/3147234.3148133">10.1145/3147234.3148133</a></div>
+</div>
+<div id="ref-Han2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">22. </div><div class="csl-right-inline">Han. Storage and query of drug knowledge graphs
+using distributed graph databases: A case study.
+<em>Bioengineering</em>. Published online 2025. doi:<a href="https://doi.org/10.3390/bioengineering12020115">10.3390/bioengineering12020115</a></div>
+</div>
+<div id="ref-Ahmed2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">23. </div><div class="csl-right-inline">Ahmed. A survey of COVID-19 contact tracing
+apps. <em>IEEE Access</em>. Published online 2020. doi:<a href="https://doi.org/10.1109/access.2020.3010226">10.1109/access.2020.3010226</a></div>
+</div>
+<div id="ref-Serra2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">24. </div><div class="csl-right-inline">Serra. An update on knowledge graphs and their
+current and potential applications in drug discovery. <em>Expert Opinion
+on Drug Discovery</em>. Published online 2025. doi:<a href="https://doi.org/10.1080/17460441.2025.2490253">10.1080/17460441.2025.2490253</a></div>
+</div>
+<div id="ref-2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">25. </div><div class="csl-right-inline">Шмидт. The sharing economy and social capital:
+The fictional expectations of sociality in a time bank. <em>Мир
+России</em>. Published online 2021. doi:<a href="https://doi.org/10.17323/1811-038x-2021-30-4-128-155">10.17323/1811-038x-2021-30-4-128-155</a></div>
+</div>
+<div id="ref-Aamer2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">26. </div><div class="csl-right-inline">Aamer. Bind: Large-scale biological interaction
+network discovery through knowledge graph-driven machine learning.
+<em>Journal of Translational Medicine</em>. Published online 2025.
+doi:<a href="https://doi.org/10.1186/s12967-025-06789-5">10.1186/s12967-025-06789-5</a></div>
+</div>
+<div id="ref-httpsdoiorg1048550arxiv250418793" class="csl-entry" role="listitem">
+<div class="csl-left-margin">27. </div><div class="csl-right-inline">Santosh Bhupathi. Building scalable AI-powered
+applications with cloud databases: Architectures, best practices and
+performance considerations. Published online 2025. doi:<a href="https://doi.org/10.48550/ARXIV.2504.18793">10.48550/ARXIV.2504.18793</a></div>
+</div>
+<div id="ref-Xu2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">28. </div><div class="csl-right-inline">Xu.
+MEGA-RAG: A retrieval-augmented generation framework with multi-evidence
+guided answer refinement for mitigating hallucinations of LLMs in public
+health. <em>Frontiers in Public Health</em>. Published online 2025.
+doi:<a href="https://doi.org/10.3389/fpubh.2025.1635381">10.3389/fpubh.2025.1635381</a></div>
+</div>
+<div id="ref-krbal2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">29. </div><div class="csl-right-inline">Škrábal. Red kites&lt;i&gt;milvus
+milvus&lt;/i&gt;wintering in their natal area: Demographic,
+environmental, and temporary factors affecting spatiotemporal behaviour
+patterns. <em>Bird Study</em>. Published online 2021. doi:<a href="https://doi.org/10.1080/00063657.2022.2103096">10.1080/00063657.2022.2103096</a></div>
+</div>
+<div id="ref-BENHAMIDA2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">30. </div><div class="csl-right-inline">BENHAMIDA. Effective ECG data conversion
+solution to solve ECG data interoperability problems. <em>2021 IEEE 21st
+International Symposium on Computational Intelligence and Informatics
+(CINTI)</em>. Published online 2021. doi:<a href="https://doi.org/10.1109/cinti53070.2021.9668375">10.1109/cinti53070.2021.9668375</a></div>
+</div>
+<div id="ref-Nosql2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">31. </div><div class="csl-right-inline">SQL
+or NoSQL? A real story from building healthcare software ... Published
+online 2026.</div>
+</div>
+<div id="ref-Postgres2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">32. </div><div class="csl-right-inline">Postgres vs. MongoDB: A complete comparison in
+2025. Published online 2025.</div>
+</div>
+<div id="ref-Challenges2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">33. </div><div class="csl-right-inline">Challenges in storage and retrival of
+healthcare data:review of various NoSQL technologies. Published online
+2026.</div>
+</div>
+<div id="ref-Gdpr2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">34. </div><div class="csl-right-inline">GDPR compliance: Why graph technology is the
+fastest... Published online 2026.</div>
+</div>
+<div id="ref-Best2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">35. </div><div class="csl-right-inline">Best vector databases in 2025: A complete
+comparison guide. Published online 2025.</div>
+</div>
+<div id="ref-Pinecone2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">36. </div><div class="csl-right-inline">Pinecone vs weaviate vs milvus. Published
+online 2026.</div>
+</div>
+<div id="ref-Does2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">37. </div><div class="csl-right-inline">How
+does milvus compare to other vector databases like pinecone or weaviate?
+Published online 2026.</div>
+</div>
+<div id="ref-Vector2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">38. </div><div class="csl-right-inline">Vector database comparison 2025: Pinecone vs
+weaviate vs qdrant vs milvus vs FAISS. Published online 2025.</div>
+</div>
+<div id="ref-Pak2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">39. </div><div class="csl-right-inline">Pak. The development of simple scoring system
+to predict urinary tract infection (UTI) in patients with stroke.
+<em>International Journal of Endocrinology</em>. Published online 2024.
+doi:<a href="https://doi.org/10.1155/2024/2512824">10.1155/2024/2512824</a></div>
+</div>
+<div id="ref-Malik2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">40. </div><div class="csl-right-inline">Malik. Power line noise and baseline wander
+removal from ECG signals using empirical mode decomposition and lifting
+wavelet transform technique. <em>Health and Technology</em>. Published
+online 2022. doi:<a href="https://doi.org/10.1007/s12553-022-00662-x">10.1007/s12553-022-00662-x</a></div>
+</div>
+<div id="ref-Baykal2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">41. </div><div class="csl-right-inline">Baykal. Outlier detection in wireless sensor
+networks based on machine learning: review. <em>2024 IEEE 16th
+International Conference on Computational Intelligence and Communication
+Networks (CICN)</em>. Published online 2024. doi:<a href="https://doi.org/10.1109/cicn63059.2024.10847563">10.1109/cicn63059.2024.10847563</a></div>
+</div>
+<div id="ref-MaryShyni2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">42. </div><div class="csl-right-inline">Mary Shyni. Unsupervised lung anomaly detection
+from chest radiographs for curative care using isolation forest
+algorithm. <em>2022 OPJU International Technology Conference on Emerging
+Technologies for Sustainable Development (OTCON)</em>. Published online
+2023. doi:<a href="https://doi.org/10.1109/otcon56053.2023.10113915">10.1109/otcon56053.2023.10113915</a></div>
+</div>
+<div id="ref-Feng2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">43. </div><div class="csl-right-inline">Feng. Imputing missing data in large-scale
+multivariate biomedical wearable recordings using bidirectional
+recurrent neural networks with temporal activation regularization.
+<em>2019 41st Annual International Conference of the IEEE Engineering in
+Medicine and Biology Society (EMBC)</em>. Published online 2019. doi:<a href="https://doi.org/10.1109/embc.2019.8856966">10.1109/embc.2019.8856966</a></div>
+</div>
+<div id="ref-Wells2013" class="csl-entry" role="listitem">
+<div class="csl-left-margin">44. </div><div class="csl-right-inline">Wells. Strategies for handling missing data in
+electronic health record derived data. <em>eGEMs (Generating Evidence
+&amp;amp; Methods to improve patient outcomes)</em>. Published online
+2013. doi:<a href="https://doi.org/10.13063/2327-9214.1035">10.13063/2327-9214.1035</a></div>
+</div>
+<div id="ref-Amin2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">45. </div><div class="csl-right-inline">Amin. Interpreting clinical trial data.
+<em>Biologic and Systemic Agents in Dermatology</em>. Published online
+2018. doi:<a href="https://doi.org/10.1007/978-3-319-66884-0_3">10.1007/978-3-319-66884-0_3</a></div>
+</div>
+<div id="ref-DhilsathFathima2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">46. </div><div class="csl-right-inline">Dhilsath Fathima. Multiple imputation by
+chained equations–&lt;i&gt;k&lt;/i&gt;-nearest neighbors and deep neural
+network architecture for kidney disease prediction. <em>International
+Journal of Image and Graphics</em>. Published online 2023. doi:<a href="https://doi.org/10.1142/s0219467823500146">10.1142/s0219467823500146</a></div>
+</div>
+<div id="ref-Chan2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">47. </div><div class="csl-right-inline">Chan. Abstract A041: A hybrid active learning
+(AL) random forest model with KNN imputation to predict recurrence in
+ductal carcinoma in situ (DCIS) of the breast. <em>Clinical Cancer
+Research</em>. Published online 2025. doi:<a href="https://doi.org/10.1158/1557-3265.aimachine-a041">10.1158/1557-3265.aimachine-a041</a></div>
+</div>
+<div id="ref-Erman2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">48. </div><div class="csl-right-inline">Erman. Missing data imputation in healthcare
+datasets using GAIN and KNN. <em>E3S Web of Conferences</em>. Published
+online 2025. doi:<a href="https://doi.org/10.1051/e3sconf/202568000050">10.1051/e3sconf/202568000050</a></div>
+</div>
+<div id="ref-Zhou2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">49. </div><div class="csl-right-inline">Zhou. Feature engineering toolkit for
+predictive analytics in engineering and healthcare informatics. <em>2025
+Annual Reliability and Maintainability Symposium (RAMS)</em>. Published
+online 2025. doi:<a href="https://doi.org/10.1109/rams48127.2025.10935234">10.1109/rams48127.2025.10935234</a></div>
+</div>
+<div id="ref-Soos2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">50. </div><div class="csl-right-inline">Soos. Considerations for selecting and
+implementing comorbidity indices when using secondary data sources: A
+guide for health researchers. <em>International Journal of Population
+Data Science</em>. Published online 2025. doi:<a href="https://doi.org/10.23889/ijpds.v10i3.2973">10.23889/ijpds.v10i3.2973</a></div>
+</div>
+<div id="ref-Sohrabi2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">51. </div><div class="csl-right-inline">Sohrabi. Predicting the readmission of heart
+failure patients through data analytics. <em>Journal of Information
+&amp;amp; Knowledge Management</em>. Published online 2019. doi:<a href="https://doi.org/10.1142/s0219649219500126">10.1142/s0219649219500126</a></div>
+</div>
+<div id="ref-Gallardo2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">52. </div><div class="csl-right-inline">Gallardo. Ultra-short-term heart rate
+variability analysis: Comparison between poincare and frequency domain
+methods. <em>IEEE Latin America Transactions</em>. Published online
+2022. doi:<a href="https://doi.org/10.1109/tla.2022.9662187">10.1109/tla.2022.9662187</a></div>
+</div>
+<div id="ref-Amarantidis2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">53. </div><div class="csl-right-inline">Amarantidis. Interpretation of entropy
+algorithms in the context of biomedical signal analysis and their
+application to EEG analysis in epilepsy. <em>Entropy</em>. Published
+online 2019. doi:<a href="https://doi.org/10.3390/e21090840">10.3390/e21090840</a></div>
+</div>
+<div id="ref-Gillies2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">54. </div><div class="csl-right-inline">Gillies. Radiomics: Images are more than
+pictures, they are data. <em>Radiology</em>. Published online 2016.
+doi:<a href="https://doi.org/10.1148/radiol.2015151169">10.1148/radiol.2015151169</a></div>
+</div>
+<div id="ref-Vujasinovic2015" class="csl-entry" role="listitem">
+<div class="csl-left-margin">55. </div><div class="csl-right-inline">Vujasinovic. Gray-level co-occurrence matrix
+texture analysis of breast tumor images in prognosis of distant
+metastasis risk. <em>Microscopy and Microanalysis</em>. Published online
+2015. doi:<a href="https://doi.org/10.1017/s1431927615000379">10.1017/s1431927615000379</a></div>
+</div>
+<div id="ref-Kiani2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">56. </div><div class="csl-right-inline">Kiani. Enhancing fairness in ultrasound
+imaging: Evaluating adversarial debiasing across diverse patient
+demographics. <em>2025 47th Annual International Conference of the IEEE
+Engineering in Medicine and Biology Society (EMBC)</em>. Published
+online 2025. doi:<a href="https://doi.org/10.1109/embc58623.2025.11252877">10.1109/embc58623.2025.11252877</a></div>
+</div>
+<div id="ref-Gmez2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">57. </div><div class="csl-right-inline">Gómez. Enhancing recommender systems with
+provider fairness through preference distribution awareness.
+<em>International Journal of Information Management Data Insights</em>.
+Published online 2025. doi:<a href="https://doi.org/10.1016/j.jjimei.2024.100311">10.1016/j.jjimei.2024.100311</a></div>
+</div>
+<div id="ref-SurendraKumarReddyKoduru2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">58. </div><div class="csl-right-inline">Surendra Kumar Reddy Koduru. A comprehensive
+analysis of normalization approaches for privacy protection in data
+mining. <em>International Journal of Scientific Research in Computer
+Science, Engineering and Information Technology</em>. Published online
+2022. doi:<a href="https://doi.org/10.32628/cseit1228529">10.32628/cseit1228529</a></div>
+</div>
+<div id="ref-Sharma2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">59. </div><div class="csl-right-inline">Sharma. Generative artificial intelligence in
+healthcare: Opportunities, challenges, and future directions.
+<em>International Journal of Innovative Research in Engineering and
+Management</em>. Published online 2025. doi:<a href="https://doi.org/10.55524/ijirem.2025.12.6.4">10.55524/ijirem.2025.12.6.4</a></div>
+</div>
+<div id="ref-AbdelKhalek2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">60. </div><div class="csl-right-inline">Abdel-Khalek. Leveraging AI-generated content
+for synthetic electronic health record generation with deep
+learning-based diagnosis model. <em>IEEE Transactions on Consumer
+Electronics</em>. Published online 2025. doi:<a href="https://doi.org/10.1109/tce.2024.3415626">10.1109/tce.2024.3415626</a></div>
+</div>
+<div id="ref-Data2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">61. </div><div class="csl-right-inline">Data preprocessing in healthcare: A guide to
+cleaning and... Published online 2026.</div>
+</div>
+<div id="ref-Algorithmic2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">62. </div><div class="csl-right-inline">Algorithmic bias in health care: A path
+forward. Published online 2026.</div>
+</div>
+<div id="ref-Mitigation2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">63. </div><div class="csl-right-inline">Mitigation of bias in machine learning models
+for healthcare. Published online 2026.</div>
+</div>
+<div id="ref-Skin2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">64. </div><div class="csl-right-inline">Skin deep: The problem of bias in dermatology
+AI. Published online 2026.</div>
+</div>
+<div id="ref-mille2021automated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">65. </div><div class="csl-right-inline">T.
+Miller, others. Automated extraction of tumor staging and diagnosis
+information from surgical pathology reports. <em>JCO Clinical Cancer
+Informatics</em>. 2021;5. doi:<a href="https://doi.org/10.1200/CCI.21.00045">10.1200/CCI.21.00045</a></div>
+</div>
+<div id="ref-bentley2012difference" class="csl-entry" role="listitem">
+<div class="csl-left-margin">66. </div><div class="csl-right-inline">P.
+J. Bentley, others. Toward understanding the difference between using
+patients or encounters in the accounting of emergency department
+utilization. <em>Journal of Medical Internet Research</em>. 2012;15(12).
+doi:<a href="https://doi.org/10.2196/jmir.2234">10.2196/jmir.2234</a></div>
+</div>
+<div id="ref-Sedlakova2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">67. </div><div class="csl-right-inline">Jana Sedlakova, Paola Daniore, Andrea Horn
+Wintsch, Markus Wolf, Mina Stanikic, Christina Haag, Chloé Sieber,
+Gerold Schneider, Kaspar Staub, Dominik Alois Ettlin, Oliver Grübner,
+Fabio Rinaldi, Viktor von Wyl. Challenges and best practices for digital
+unstructured data enrichment in health research: A systematic narrative
+review. Published online July 2022. doi:<a href="https://doi.org/10.1101/2022.07.28.22278137">10.1101/2022.07.28.22278137</a></div>
+</div>
+<div id="ref-Quesque2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">68. </div><div class="csl-right-inline">Quesque. Defining key concepts for mental state
+attribution. <em>Communications Psychology</em>. Published online 2024.
+doi:<a href="https://doi.org/10.1038/s44271-024-00077-6">10.1038/s44271-024-00077-6</a></div>
+</div>
+<div id="ref-Brinkmann2009" class="csl-entry" role="listitem">
+<div class="csl-left-margin">69. </div><div class="csl-right-inline">Brinkmann. Large-scale electrophysiology:
+Acquisition, compression, encryption, and storage of big data.
+<em>Journal of Neuroscience Methods</em>. Published online 2009. doi:<a href="https://doi.org/10.1016/j.jneumeth.2009.03.022">10.1016/j.jneumeth.2009.03.022</a></div>
+</div>
+<div id="ref-httpsdoiorg1048550arxiv240500300" class="csl-entry" role="listitem">
+<div class="csl-left-margin">70. </div><div class="csl-right-inline">Fukeng Huang, Jie Shen. On a new class of BDF
+and IMEX schemes for parabolic type equations. Published online 2024.
+doi:<a href="https://doi.org/10.48550/ARXIV.2405.00300">10.48550/ARXIV.2405.00300</a></div>
+</div>
+<div id="ref-httpsdoiorg1048550arxiv251114618" class="csl-entry" role="listitem">
+<div class="csl-left-margin">71. </div><div class="csl-right-inline">Severin Kohler, Jordi Piera Jiménez, Michael
+Anywar, Lars Fuhrmann, Heather Leslie, Maximilian Meixner, Julian Saß,
+Florian Kärcher, Diego Boscá, Birger Haarbrandt, Michael Marschollek,
+Roland Eils. FHIRconnect: Towards a seamless integration of openEHR and
+FHIR. Published online 2025. doi:<a href="https://doi.org/10.48550/ARXIV.2511.14618">10.48550/ARXIV.2511.14618</a></div>
+</div>
+<div id="ref-Kumagai2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">72. </div><div class="csl-right-inline">Kumagai. Reconstruction of a large-scale
+real-world HL7 v2.5 database using HL7 FHIR®. <em>Studies in Health
+Technology and Informatics</em>. Published online 2025. doi:<a href="https://doi.org/10.3233/shti250823">10.3233/shti250823</a></div>
+</div>
+<div id="ref-Gorbunov2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">73. </div><div class="csl-right-inline">Gorbunov. Integration of enhanced qualified
+electronic signature to the fast healthcare interoperability resources
+(FHIR RU-core) protocol. <em>Scientific and Technical Journal of
+Information Technologies, Mechanics and Optics</em>. Published online
+2025. doi:<a href="https://doi.org/10.17586/2226-1494-2025-25-2-311-320">10.17586/2226-1494-2025-25-2-311-320</a></div>
+</div>
+<div id="ref-Seo2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">74. </div><div class="csl-right-inline">Seo. Mechanical thrombectomy reduces the gap in
+treatment outcomes of ischemic stroke between hospital levels of care:
+Analysis of a korean nationwide data. <em>Annals of Translational
+Medicine</em>. Published online 2021. doi:<a href="https://doi.org/10.21037/atm-21-2342">10.21037/atm-21-2342</a></div>
+</div>
+<div id="ref-2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">75. </div><div class="csl-right-inline">Unknown. Home page. <em>2025 5th International
+Conference on Intelligent Cybernetics Technology &amp;amp;amp;
+Applications (ICICyTA)</em>. Published online 2025. doi:<a href="https://doi.org/10.1109/icicyta68677.2025.11362870">10.1109/icicyta68677.2025.11362870</a></div>
+</div>
+<div id="ref-Stellmach2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">76. </div><div class="csl-right-inline">Stellmach. Creation of a structured molecular
+genomics report for germany as a local adaption of HL7’s genomic
+reporting implementation guide. <em>Journal of the American Medical
+Informatics Association</em>. Published online 2023. doi:<a href="https://doi.org/10.1093/jamia/ocad061">10.1093/jamia/ocad061</a></div>
+</div>
+<div id="ref-Unstructured2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">77. </div><div class="csl-right-inline">Unlocking unstructured health data: Scaling
+eSource-enabled clinical trials, fecha de acceso: Enero 30, 2026.
+Published online 2026.</div>
+</div>
+<div id="ref-Unstructured2026a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">78. </div><div class="csl-right-inline">Unstructured data | fast data science, fecha de
+acceso: Enero 30, 2026. Published online 2026.</div>
+</div>
+<div id="ref-Basic2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">79. </div><div class="csl-right-inline">Overview: Basic DICOM file structure | an
+overview of the DICOM file format | DICOM c API help. Published online
+2026.</div>
+</div>
+<div id="ref-Dicom2026a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">80. </div><div class="csl-right-inline">Understanding DICOM | towards data science,
+fecha de acceso: Enero 30, 2026. Published online 2026.</div>
+</div>
+<div id="ref-Imaging2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">81. </div><div class="csl-right-inline">Imaging data 101 | UCSF radiology, fecha de
+acceso: Enero 30, 2026. Published online 2026.</div>
+</div>
+<div id="ref-Edrn2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">82. </div><div class="csl-right-inline">EDRN DICOM de-identification process — early
+detection ..., fecha de acceso: Enero 30, 2026. Published online
+2026.</div>
+</div>
+<div id="ref-Fhir2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">83. </div><div class="csl-right-inline">FHIR vs HL7: A detailed guide with practical
+examples. Published online 2026.</div>
+</div>
+<div id="ref-Fhir2026a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">84. </div><div class="csl-right-inline">FHIR vs. HL7: The pros, cons, and use cases.
+Published online 2026.</div>
+</div>
+<div id="ref-Deep2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">85. </div><div class="csl-right-inline">DEEP DIVE INTO THE FHIR SPECIFICATION.
+Published online 2026.</div>
+</div>
+<div id="ref-Patient2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">86. </div><div class="csl-right-inline">Patient and encounter level filter mode –
+DataDirect user guide, fecha de acceso: Enero 30, 2026. Published online
+2026.</div>
+</div>
+<div id="ref-Advancing2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">87. </div><div class="csl-right-inline">Advancing responsible healthcare AI with
+longitudinal EHR datasets | stanford HAI, fecha de acceso: Enero 30,
+2026. Published online 2026.</div>
+</div>
+<div id="ref-evans2016history" class="csl-entry" role="listitem">
+<div class="csl-left-margin">88. </div><div class="csl-right-inline">Evans. Electronic health records: Then, now,
+and in the future. <em>Yearbook of Medical Informatics</em>. Published
+online 2016. doi:<a href="https://doi.org/10.15265/IYS-2016-s006">10.15265/IYS-2016-s006</a></div>
+</div>
+<div id="ref-adeniji2024twenty" class="csl-entry" role="listitem">
+<div class="csl-left-margin">89. </div><div class="csl-right-inline">Chen. Developing methods for assessing mental
+activity using human-smartphone interactions: Comparative analysis of
+activity levels and phase patterns in general mental activities, working
+mental activities, and physical activities. <em>Journal of Medical
+Internet Research</em>. Published online 2024. doi:<a href="https://doi.org/10.2196/56144">10.2196/56144</a></div>
+</div>
+<div id="ref-MOHAMMEDFARHAN2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">90. </div><div class="csl-right-inline">MOHAMMED FARHAN. History of medical
+records-from data collection to enhanced patient outcomes. <em>The
+Medical Journal of Cairo University</em>. Published online 2021. doi:<a href="https://doi.org/10.21608/mjcu.2021.371114">10.21608/mjcu.2021.371114</a></div>
+</div>
+<div id="ref-CalvoSnchez2011" class="csl-entry" role="listitem">
+<div class="csl-left-margin">91. </div><div class="csl-right-inline">Calvo Sánchez. Protección de datos personales a
+través del secreto profesional en el ámbito de la administración
+sanitaria local. <em>Revista de Estudios de la Administración Local y
+Autonómica</em>. Published online 2011. doi:<a href="https://doi.org/10.24965/reala.vi300-301.9301">10.24965/reala.vi300-301.9301</a></div>
+</div>
+<div id="ref-StallaBourdillon2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">92. </div><div class="csl-right-inline">Stalla-Bourdillon. The EDPB 01/2025 guidelines
+on pseudonymisation: A step in the right direction? <em>European Law
+Blog</em>. Published online 2025. doi:<a href="https://doi.org/10.21428/9885764c.3d9978a3">10.21428/9885764c.3d9978a3</a></div>
+</div>
+<div id="ref-Martius2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">93. </div><div class="csl-right-inline">Martius. Out of sight, out of mind? Exploring
+data protection practices for personal data in usable security &amp;amp;
+privacy studies. <em>Proceedings of the 2025 CHI Conference on Human
+Factors in Computing Systems</em>. Published online 2025. doi:<a href="https://doi.org/10.1145/3706598.3713654">10.1145/3706598.3713654</a></div>
+</div>
+<div id="ref-Malek2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">94. </div><div class="csl-right-inline">Malek. Unstructured serum electrophoresis data
+limits real world AI models in multiple myeloma: Evaluation of 384
+institutions across united states. <em>Blood</em>. Published online
+2025. doi:<a href="https://doi.org/10.1182/blood-2025-2809">10.1182/blood-2025-2809</a></div>
+</div>
+<div id="ref-Pambala2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">95. </div><div class="csl-right-inline">Pambala. The innovation of SAP in the
+healthcare industry: A technical perspective. <em>European Journal of
+Computer Science and Information Technology</em>. Published online 2025.
+doi:<a href="https://doi.org/10.37745/ejcsit.2013/vol13n1478101">10.37745/ejcsit.2013/vol13n1478101</a></div>
+</div>
+<div id="ref-Jaafa2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">96. </div><div class="csl-right-inline">Jaafa. Real-time patient data exchange with
+blockchain-backed consent layers. <em>2025 International Conference on
+Intelligent Systems and Pioneering Innovations in Robotics and Electric
+Mobility (INSPIRE)</em>. Published online 2025. doi:<a href="https://doi.org/10.1109/inspire67328.2025.11300606">10.1109/inspire67328.2025.11300606</a></div>
+</div>
+<div id="ref-Hussein2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">97. </div><div class="csl-right-inline">Hussein. Getting ready for the european health
+data space (EHDS): IDERHA’s plan to align with the latest EHDS
+requirements for the secondary use of health data. <em>Open Research
+Europe</em>. Published online 2024. doi:<a href="https://doi.org/10.12688/openreseurope.18179.1">10.12688/openreseurope.18179.1</a></div>
+</div>
+<div id="ref-Caven2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">98. </div><div class="csl-right-inline">Caven. Comparing the use and usefulness of four
+IoT security labels. <em>Proceedings of the CHI Conference on Human
+Factors in Computing Systems</em>. Published online 2024. doi:<a href="https://doi.org/10.1145/3613904.3642951">10.1145/3613904.3642951</a></div>
+</div>
+<div id="ref-Dolev2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">99. </div><div class="csl-right-inline">Dolev. SodsMPC: FSM based anonymous and private
+quantum-safe smart contracts. <em>2020 IEEE 19th International Symposium
+on Network Computing and Applications (NCA)</em>. Published online 2020.
+doi:<a href="https://doi.org/10.1109/nca51143.2020.9306699">10.1109/nca51143.2020.9306699</a></div>
+</div>
+<div id="ref-functioning2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">100. </div><div class="csl-right-inline">functioning. The role of aerobic exercise in
+improving functioning and treating the symptoms of individuals with
+multiple sclerosis. <em>International Journal of Advanced Research in
+Medicine</em>. Published online 2021. doi:<a href="https://doi.org/10.22271/27069567.2021.v3.i2b.222">10.22271/27069567.2021.v3.i2b.222</a></div>
+</div>
+<div id="ref-Keddar2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">101. </div><div class="csl-right-inline">Keddar. Abstract 5100: Multimodal real world
+data reveals immunogenomic drivers of acquired and primary resistance to
+immune checkpoint blockade. <em>Cancer Research</em>. Published online
+2024. doi:<a href="https://doi.org/10.1158/1538-7445.am2024-5100">10.1158/1538-7445.am2024-5100</a></div>
+</div>
+<div id="ref-2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">102. </div><div class="csl-right-inline">Unknown. 10.b. Scientific session: The european
+health data space (EHDS): A sea of change for health data in europe.
+<em>European Journal of Public Health</em>. Published online 2024.
+doi:<a href="https://doi.org/10.1093/eurpub/ckae144.623">10.1093/eurpub/ckae144.623</a></div>
+</div>
+<div id="ref-Cuenca2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">103. </div><div class="csl-right-inline">Cuenca. Representación del conocimiento en
+historia clínica electrónica interoperable: El caso de la historia
+clínica digital del sistema nacional de salud de españa. <em>Scire:
+representación y organización del conocimiento</em>. Published online
+2017. doi:<a href="https://doi.org/10.54886/scire.v23i1.4306">10.54886/scire.v23i1.4306</a></div>
+</div>
+<div id="ref-History2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">104. </div><div class="csl-right-inline">The history of electronic health records, fecha
+de acceso: Enero 30, 2026. Published online 2026.</div>
+</div>
+<div id="ref-Evolution2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">105. </div><div class="csl-right-inline">The evolution of electronic medical records
+(EMRs) and what it means for healthcare’s future. Published online
+2026.</div>
+</div>
+<div id="ref-Impact2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">106. </div><div class="csl-right-inline">IMPaCT-data, integración de datos médicos para
+impulsar la ..., fecha de acceso: Enero 30, 2026. Published online
+2026.</div>
+</div>
+<div id="ref-European2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">107. </div><div class="csl-right-inline">European health data space regulation (EHDS),
+fecha de acceso: Enero 30, 2026. Published online 2026.</div>
+</div>
+<div id="ref-Differences2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">108. </div><div class="csl-right-inline">What are the differences between anonymisation
+and pseudonymisation | privacy company blog, fecha de acceso: Enero 30,
+2026. Published online 2026.</div>
+</div>
+<div id="ref-Interoperability2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">109. </div><div class="csl-right-inline">Interoperability in healthcare software: 3 ways
+to overcome data integration challenges, fecha de acceso: Enero 30,
+2026. Published online 2026.</div>
+</div>
+<div id="ref-Cerner2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">110. </div><div class="csl-right-inline">Cerner vs epic EMR integration: CTO’s technical
+guide. Published online 2026.</div>
+</div>
+<div id="ref-Cerner2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">111. </div><div class="csl-right-inline">Cerner vs epic: The ultimate 2025 EHR showdown
+| healthcare. Published online 2025.</div>
+</div>
+<div id="ref-Health2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">112. </div><div class="csl-right-inline">SAP health data services for FHIR, fecha de
+acceso: Enero 30, 2026. Published online 2026.</div>
+</div>
+<div id="ref-Fhir2026b" class="csl-entry" role="listitem">
+<div class="csl-left-margin">113. </div><div class="csl-right-inline">FHIR native fine-grained access control: FHIR
+security labels in ..., fecha de acceso: Enero 30, 2026. Published
+online 2026.</div>
+</div>
+<div id="ref-Fhir2026c" class="csl-entry" role="listitem">
+<div class="csl-left-margin">114. </div><div class="csl-right-inline">FHIR access data model and control system |
+cloud healthcare API, fecha de acceso: Enero 30, 2026. Published online
+2026.</div>
+</div>
+<div id="ref-Identification2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">115. </div><div class="csl-right-inline">The "re-identification" of governor william
+weld’s medical abstract: Published online 2026.</div>
+</div>
+<div id="ref-Retracted2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">116. </div><div class="csl-right-inline">Retracted health records can be used to
+re-identify patients: Study | SBS news, fecha de acceso: Enero 30, 2026.
+Published online 2026.</div>
+</div>
+<div id="ref-Identification2026a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">117. </div><div class="csl-right-inline">Re-identification possible with australian
+de-identified medicare and PBS open data, fecha de acceso: Enero 30,
+2026. Published online 2026.</div>
+</div>
+<div id="ref-obermeyer2019dissecting" class="csl-entry" role="listitem">
+<div class="csl-left-margin">118. </div><div class="csl-right-inline">Ziad Obermeyer, Brian Powers, Christine Vogeli,
+Sendhil Mullainathan. Dissecting racial bias in an algorithm used to
+manage the health of populations. <em>Science</em>.
+2019;366(6464):447-453. doi:<a href="https://doi.org/10.1126/science.aax2342">10.1126/science.aax2342</a></div>
+</div>
+<div id="ref-carter2019managing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">119. </div><div class="csl-right-inline">Hyoun-Joong Kong. Managing unstructured big
+data in healthcare system. <em>Healthcare Informatics Research</em>.
+2019;25(1):1. doi:<a href="https://doi.org/10.4258/hir.2019.25.1.1">10.4258/hir.2019.25.1.1</a></div>
+</div>
+<div id="ref-kaur2024comparative" class="csl-entry" role="listitem">
+<div class="csl-left-margin">120. </div><div class="csl-right-inline">Jaspreet Kaur, others. A comparative study of
+SQL and NoSQL databases for healthcare records management.
+<em>International Journal of Healthcare Information Systems</em>.
+2024;16(2):45-60.</div>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./Feature_Engineering_Preprocessing_Health.html" class="pagination-link" aria-label="Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital – Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./Ethics_Law_Health_Records.html" rel="next">
+<link href="./Health_Data_Ecosystem_Architecture_Transformation.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Data_Ontology_Architecture_Health_Ecosystem.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Índice</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Health_Data_Ecosystem_Architecture_Transformation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema de Datos en Salud: Arquitectura y Transformación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Data_Ontology_Architecture_Health_Ecosystem.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Ethics_Law_Health_Records.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Health_Information_Architecture_SQL_NoSQL_Vectorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de la Información en Salud: Análisis Comparativo de Ecosistemas SQL, NoSQL y Vectoriales</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Feature_Engineering_Preprocessing_Health.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#tipologías-de-datos-médicos-la-dicotomía-entre-estructura-y-narrativa" id="toc-tipologías-de-datos-médicos-la-dicotomía-entre-estructura-y-narrativa" class="nav-link active" data-scroll-target="#tipologías-de-datos-médicos-la-dicotomía-entre-estructura-y-narrativa"><span class="header-section-number">2.1</span> Tipologías de Datos Médicos: La Dicotomía entre Estructura y Narrativa</a>
+  <ul class="collapse">
+  <li><a href="#desafíos-en-la-extracción-de-valor-de-datos-no-estructurados" id="toc-desafíos-en-la-extracción-de-valor-de-datos-no-estructurados" class="nav-link" data-scroll-target="#desafíos-en-la-extracción-de-valor-de-datos-no-estructurados"><span class="header-section-number">2.1.1</span> Desafíos en la Extracción de Valor de Datos No Estructurados</a></li>
+  </ul></li>
+  <li><a href="#el-estándar-dicom-arquitectura-del-dato-semiestructurado" id="toc-el-estándar-dicom-arquitectura-del-dato-semiestructurado" class="nav-link" data-scroll-target="#el-estándar-dicom-arquitectura-del-dato-semiestructurado"><span class="header-section-number">2.2</span> El Estándar DICOM: Arquitectura del Dato Semiestructurado</a>
+  <ul class="collapse">
+  <li><a href="#arquitectura-técnica-y-estructura-de-archivo" id="toc-arquitectura-técnica-y-estructura-de-archivo" class="nav-link" data-scroll-target="#arquitectura-técnica-y-estructura-de-archivo"><span class="header-section-number">2.2.1</span> Arquitectura Técnica y Estructura de Archivo</a></li>
+  <li><a href="#jerarquía-de-información-dicom" id="toc-jerarquía-de-información-dicom" class="nav-link" data-scroll-target="#jerarquía-de-información-dicom"><span class="header-section-number">2.2.2</span> Jerarquía de Información DICOM</a></li>
+  </ul></li>
+  <li><a href="#datos-de-señales-y-series-temporales-bioeléctricas" id="toc-datos-de-señales-y-series-temporales-bioeléctricas" class="nav-link" data-scroll-target="#datos-de-señales-y-series-temporales-bioeléctricas"><span class="header-section-number">2.3</span> Datos de Señales y Series Temporales Bioeléctricas</a>
+  <ul class="collapse">
+  <li><a href="#especificaciones-técnicas-y-retos-de-adquisición" id="toc-especificaciones-técnicas-y-retos-de-adquisición" class="nav-link" data-scroll-target="#especificaciones-técnicas-y-retos-de-adquisición"><span class="header-section-number">2.3.1</span> Especificaciones Técnicas y Retos de Adquisición</a></li>
+  <li><a href="#estándares-de-formato-edf-y-bdf" id="toc-estándares-de-formato-edf-y-bdf" class="nav-link" data-scroll-target="#estándares-de-formato-edf-y-bdf"><span class="header-section-number">2.3.2</span> Estándares de Formato: EDF y BDF</a></li>
+  </ul></li>
+  <li><a href="#interoperabilidad-semántica-y-estructural-hl7-y-el-paradigma-fhir" id="toc-interoperabilidad-semántica-y-estructural-hl7-y-el-paradigma-fhir" class="nav-link" data-scroll-target="#interoperabilidad-semántica-y-estructural-hl7-y-el-paradigma-fhir"><span class="header-section-number">2.4</span> Interoperabilidad Semántica y Estructural: HL7 y el Paradigma FHIR</a>
+  <ul class="collapse">
+  <li><a href="#la-evolución-de-hl7-del-segmento-al-recurso" id="toc-la-evolución-de-hl7-del-segmento-al-recurso" class="nav-link" data-scroll-target="#la-evolución-de-hl7-del-segmento-al-recurso"><span class="header-section-number">2.4.1</span> La Evolución de HL7: Del Segmento al Recurso</a></li>
+  <li><a href="#la-regla-del-8020-en-el-diseño-de-fhir" id="toc-la-regla-del-8020-en-el-diseño-de-fhir" class="nav-link" data-scroll-target="#la-regla-del-8020-en-el-diseño-de-fhir"><span class="header-section-number">2.4.2</span> La Regla del 80/20 en el Diseño de FHIR</a></li>
+  </ul></li>
+  <li><a href="#niveles-de-granularidad-instancia-vs.-encuentro" id="toc-niveles-de-granularidad-instancia-vs.-encuentro" class="nav-link" data-scroll-target="#niveles-de-granularidad-instancia-vs.-encuentro"><span class="header-section-number">2.5</span> Niveles de Granularidad: Instancia vs.&nbsp;Encuentro</a>
+  <ul class="collapse">
+  <li><a href="#niveles-de-la-jerarquía-de-información" id="toc-niveles-de-la-jerarquía-de-información" class="nav-link" data-scroll-target="#niveles-de-la-jerarquía-de-información"><span class="header-section-number">2.5.1</span> Niveles de la Jerarquía de Información</a></li>
+  <li><a href="#implicaciones-en-la-investigación-académica" id="toc-implicaciones-en-la-investigación-académica" class="nav-link" data-scroll-target="#implicaciones-en-la-investigación-académica"><span class="header-section-number">2.5.2</span> Implicaciones en la Investigación Académica</a></li>
+  </ul></li>
+  <li><a href="#integración-de-datos-genómicos-y-precisión-clínica" id="toc-integración-de-datos-genómicos-y-precisión-clínica" class="nav-link" data-scroll-target="#integración-de-datos-genómicos-y-precisión-clínica"><span class="header-section-number">2.6</span> Integración de Datos Genómicos y Precisión Clínica</a></li>
+  <li><a href="#conclusión-la-síntesis-del-dato-para-el-futuro-de-la-salud" id="toc-conclusión-la-síntesis-del-dato-para-el-futuro-de-la-salud" class="nav-link" data-scroll-target="#conclusión-la-síntesis-del-dato-para-el-futuro-de-la-salud"><span class="header-section-number">2.7</span> Conclusión: La Síntesis del Dato para el Futuro de la Salud</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>La práctica de la medicina contemporánea ha trascendido el acto clínico físico para convertirse en una disciplina impulsada por la información. En este contexto, el dato biomédico no es simplemente un subproducto de la atención, sino un activo estratégico cuya estructura, estandarización y flujo determinan la eficacia de los sistemas de salud modernos. La informática biomédica y la ciencia de datos en salud se enfrentan al reto de gestionar una explosión informativa que crece a un ritmo estimado del 47% anual, impulsada por la proliferación de dispositivos médicos, registros electrónicos y tecnologías de imagen de alta resolución<span class="citation" data-cites="2024"><sup><a href="references.html#ref-2024" role="doc-biblioref">1</a></sup></span>. Esta vasta acumulación de conocimiento digital se manifiesta en una tipología heterogénea que abarca desde registros numéricos discretos hasta complejas señales bioeléctricas y narrativas clínicas ambiguas.</p>
+<section id="tipologías-de-datos-médicos-la-dicotomía-entre-estructura-y-narrativa" class="level2 page-columns page-full" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="tipologías-de-datos-médicos-la-dicotomía-entre-estructura-y-narrativa"><span class="header-section-number">2.1</span> Tipologías de Datos Médicos: La Dicotomía entre Estructura y Narrativa</h2>
+<p>La clasificación fundamental de los datos en salud se divide entre datos estructurados y no estructurados. Esta distinción no es solo técnica, sino que define el potencial de análisis y la carga computacional necesaria para extraer conocimiento. Los datos estructurados son aquellos que se ajustan a un modelo predefinido y se almacenan en campos específicos de bases de datos relacionales, como los resultados de laboratorio (valores numéricos y unidades), constantes vitales (presión arterial, temperatura) y códigos diagnósticos estandarizados (ICD-10)<span class="citation" data-cites="2024"><sup><a href="references.html#ref-2024" role="doc-biblioref">1</a></sup></span>. Estos datos permiten una recuperación inmediata y una agregación estadística sencilla, facilitando la identificación de conflictos de medicación o la monitorización de tendencias poblacionales<span class="citation" data-cites="2024"><sup><a href="references.html#ref-2024" role="doc-biblioref">1</a></sup></span>.</p>
+<p>Sin embargo, el ecosistema sanitario se rige por la denominada “regla del 80/20”, la cual establece que aproximadamente el 80% de la información clínica se genera en formato no estructurado<span class="citation" data-cites="carter2019managing"><sup><a href="references.html#ref-carter2019managing" role="doc-biblioref">2</a></sup></span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="callout callout-style-default callout-note callout-titled" title="La Regla del 80/20">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>La Regla del 80/20
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Aproximadamente el 80% de la información clínica se genera en formato no estructurado<span class="citation" data-cites="carter2019managing"><sup><a href="references.html#ref-carter2019managing" role="doc-biblioref">2</a></sup></span>. Esta información reside en notas de evolución, resúmenes de alta, informes de radiología y descripciones de anatomía patológica<span class="citation" data-cites="2024"><sup><a href="references.html#ref-2024" role="doc-biblioref">1</a></sup></span>.</p>
+</div>
+</div>
+</div></div><p>Esta información reside en notas de evolución, resúmenes de alta, informes de radiología y descripciones de anatomía patológica<span class="citation" data-cites="2024"><sup><a href="references.html#ref-2024" role="doc-biblioref">1</a></sup></span>. Aunque estos datos son los más difíciles de procesar automáticamente, contienen la narrativa más rica y el contexto esencial para el juicio clínico, capturando matices que los sistemas de “marcar casillas” omiten, como la gravedad subjetiva de un síntoma o los determinantes sociales de la salud de un paciente<span class="citation" data-cites="2024"><sup><a href="references.html#ref-2024" role="doc-biblioref">1</a></sup></span>.</p>
+<section id="desafíos-en-la-extracción-de-valor-de-datos-no-estructurados" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="desafíos-en-la-extracción-de-valor-de-datos-no-estructurados"><span class="header-section-number">2.1.1</span> Desafíos en la Extracción de Valor de Datos No Estructurados</h3>
+<p>La dificultad técnica de trabajar con texto libre clínico radica en la ambigüedad lingüística y la falta de metainformación estandarizada. Mientras que un nivel de glucosa es un dato atómico vinculado a una unidad (mg/dL), una nota clínica puede estar plagada de jerga local, abreviaturas ambiguas y variaciones en la descripción de síntomas<span class="citation" data-cites="Unstructured2026a"><sup><a href="references.html#ref-Unstructured2026a" role="doc-biblioref">3</a></sup></span>. Por ejemplo, un mismo fenómeno neurológico puede ser descrito de formas divergentes por diferentes especialistas, lo que dificulta la vinculación de datos y el fenotipado preciso<span class="citation" data-cites="Sedlakova2022"><sup><a href="references.html#ref-Sedlakova2022" role="doc-biblioref">4</a></sup></span>.</p>
+<p>La transformación de este volumen de información en datos accionables requiere técnicas avanzadas de Procesamiento de Lenguaje Natural (NLP). Las canalizaciones (pipelines) de NLP modernas deben realizar tareas complejas como el Reconocimiento de Entidades Nombradas (NER), la clasificación de secciones y el análisis de contexto para determinar si un síntoma mencionado en una nota está presente, ausente o es una sospecha<span class="citation" data-cites="Unstructured2026a"><sup><a href="references.html#ref-Unstructured2026a" role="doc-biblioref">3</a></sup></span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Característica</th>
+<th style="text-align: left;">Datos Estructurados</th>
+<th style="text-align: left;">Datos No Estructurados</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Formato</strong></td>
+<td style="text-align: left;">Campos predefinidos, tablas relacionales</td>
+<td style="text-align: left;">Texto libre, imágenes, señales, video</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Almacenamiento</strong></td>
+<td style="text-align: left;">Bases de datos SQL</td>
+<td style="text-align: left;">Almacenes de objetos, sistemas de archivos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Ejemplos</strong></td>
+<td style="text-align: left;">Resultados de laboratorio, códigos ICD-10</td>
+<td style="text-align: left;">Notas de evolución, informes de patología</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Análisis</strong></td>
+<td style="text-align: left;">Estadístico directo, SQL</td>
+<td style="text-align: left;">NLP, Visión por computador, Deep Learning</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Volumen</strong></td>
+<td style="text-align: left;">Relativamente bajo, crecimiento lineal</td>
+<td style="text-align: left;">Masivo (80% del total), crecimiento exponencial</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Valor Clínico</strong></td>
+<td style="text-align: left;">Cuantitativo, tendencias claras</td>
+<td style="text-align: left;">Contexto narrativo, razonamiento médico</td>
+</tr>
+</tbody>
+</table>
+<p>El impacto de estas tecnologías se observa en la extracción de estadios tumorales a partir de informes de patología quirúrgica. Estudios han demostrado que el uso de pipelines de NLP, como el sistema Leo, puede alcanzar precisiones superiores al 0.90 en la extracción de categorías T, N y M de la clasificación TNM, superando la capacidad de extracción manual en términos de escalabilidad<span class="citation" data-cites="mille2021automated"><sup><a href="references.html#ref-mille2021automated" role="doc-biblioref">5</a></sup></span>. Sin embargo, la falta de generalizabilidad entre instituciones sigue siendo un obstáculo crítico, ya que las variaciones en las prácticas de redacción clínica pueden degradar el rendimiento de los modelos entrenados en un solo centro<span class="citation" data-cites="Sedlakova2022"><sup><a href="references.html#ref-Sedlakova2022" role="doc-biblioref">4</a></sup></span>.</p>
+</section>
+</section>
+<section id="el-estándar-dicom-arquitectura-del-dato-semiestructurado" class="level2 page-columns page-full" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="el-estándar-dicom-arquitectura-del-dato-semiestructurado"><span class="header-section-number">2.2</span> El Estándar DICOM: Arquitectura del Dato Semiestructurado</h2>
+<p>En el dominio de la imagenología médica, el estándar DICOM (Digital Imaging and Communications in Medicine) es la referencia universal. DICOM no es meramente un formato de imagen; es un protocolo de red y una arquitectura de datos que garantiza que la imagen nunca se separe de la información del paciente<span class="citation" data-cites="Quesque2024"><sup><a href="references.html#ref-Quesque2024" role="doc-biblioref">6</a></sup></span>. Se clasifica como un dato semiestructurado porque, si bien contiene una estructura de encabezado rígida con metadatos, el cuerpo del archivo alberga datos de píxeles binarios de gran tamaño y complejidad.</p>
+<section id="arquitectura-técnica-y-estructura-de-archivo" class="level3 page-columns page-full" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="arquitectura-técnica-y-estructura-de-archivo"><span class="header-section-number">2.2.1</span> Arquitectura Técnica y Estructura de Archivo</h3>
+<p>Un objeto de datos DICOM se construye a partir de un conjunto de elementos de datos (Data Elements), cada uno identificado por una etiqueta (Tag) compuesta por un número de grupo y un número de elemento (p.&nbsp;ej., 0010,0010 para el nombre del paciente)<span class="citation" data-cites="Basic2026"><sup><a href="references.html#ref-Basic2026" role="doc-biblioref">7</a></sup></span>. Esta arquitectura, ilustrada en la <strong><a href="#fig-architecture-dicom" class="quarto-xref">Figura&nbsp;<span>2.1</span></a></strong>, asegura la integridad entre la clínica y la imagen.</p>
+<div class="page-columns page-full">
+<div id="fig-architecture-dicom" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-architecture-dicom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/architecture_dicom.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-architecture-dicom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.1: Figura 1: Representación isométrica de la arquitectura de un archivo DICOM, integrando metadatos y datos de píxeles.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>La arquitectura de un archivo DICOM (Parte 10 del estándar) incluye: 1. <strong>File Preamble</strong>: Un bloque de 128 bytes que permite la compatibilidad con visualizadores de propósito general. 2. <strong>DICOM Prefix</strong>: Los 4 bytes que contienen la cadena “DICM”, confirmando que el archivo cumple con el estándar. 3. <strong>File Meta Information</strong>: Contiene elementos cruciales como la Sintaxis de Transferencia (Transfer Syntax), que define el tipo de compresión y la codificación de bytes (Little vs.&nbsp;Big Endian)<span class="citation" data-cites="Basic2026"><sup><a href="references.html#ref-Basic2026" role="doc-biblioref">7</a></sup></span>. 4. <strong>Data Set</strong>: Una secuencia ordenada de elementos que contienen la información demográfica, técnica y los píxeles de la imagen.</p>
+<p>Cada elemento de datos puede usar una Representación de Valor (VR) explícita o implícita. En la VR explícita, el tipo de dato (p.&nbsp;ej., DA para fecha, LO para cadena larga) se incluye en el archivo, mientras que en la implícita, el receptor debe consultar un diccionario estándar para interpretar el valor<span class="citation" data-cites="Basic2026"><sup><a href="references.html#ref-Basic2026" role="doc-biblioref">7</a></sup></span>.</p>
+</section>
+<section id="jerarquía-de-información-dicom" class="level3 page-columns page-full" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="jerarquía-de-información-dicom"><span class="header-section-number">2.2.2</span> Jerarquía de Información DICOM</h3>
+<p>DICOM organiza los datos en una jerarquía de cuatro niveles, lo que permite una gestión eficiente en los Sistemas de Archivo y Comunicación de Imágenes (PACS)<span class="citation" data-cites="Dicom2026a"><sup><a href="references.html#ref-Dicom2026a" role="doc-biblioref">8</a></sup></span>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nivel</th>
+<th style="text-align: left;">Descripción</th>
+<th style="text-align: left;">Identificador (UID)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Paciente</strong></td>
+<td style="text-align: left;">La entidad biológica que recibe la atención.</td>
+<td style="text-align: left;">Patient ID</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Estudio</strong></td>
+<td style="text-align: left;">Un procedimiento de imagen específico (p.&nbsp;ej., TAC de abdomen) en una fecha dada.</td>
+<td style="text-align: left;">Study Instance UID</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Serie</strong></td>
+<td style="text-align: left;">Subconjunto del estudio (p.&nbsp;ej., fase arterial vs.&nbsp;fase venosa).</td>
+<td style="text-align: left;">Series Instance UID</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Instancia</strong></td>
+<td style="text-align: left;">La imagen individual o “rebanada” (slice) de un volumen 3D.</td>
+<td style="text-align: left;">SOP Instance UID</td>
+</tr>
+</tbody>
+</table>
+<p>Esta estructura asegura que cada imagen sea autocontenida. El encabezado incluye metadatos exhaustivos sobre los parámetros de adquisición (dimensiones, tamaño del vóxel, tiempo de repetición), lo que permite a los algoritmos de ciencia de datos reconstruir volúmenes espaciales con precisión milimétrica<span class="citation" data-cites="Imaging2026"><sup><a href="references.html#ref-Imaging2026" role="doc-biblioref">9</a></sup></span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Riesgo de Privacidad (PHI)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Riesgo de Privacidad (PHI)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Esta riqueza de metadatos incrustados facilita la fuga involuntaria de información protegida (PHI), lo que requiere procesos de de-identificación rigurosos que modifiquen o eliminen etiquetas específicas según el estándar DICOM PS 3<span class="citation" data-cites="Imaging2026"><sup><a href="references.html#ref-Imaging2026" role="doc-biblioref">9</a></sup></span>. Anexo E antes de su uso en investigación<span class="citation" data-cites="Edrn2026"><sup><a href="references.html#ref-Edrn2026" role="doc-biblioref">10</a></sup></span>.</p>
+</div>
+</div>
+<p>Sin embargo, esta riqueza de metadatos incrustados facilita la fuga involuntaria de información protegida (PHI), lo que requiere procesos de de-identificación rigurosos que modifiquen o eliminen etiquetas específicas según el estándar DICOM PS 3<span class="citation" data-cites="Imaging2026"><sup><a href="references.html#ref-Imaging2026" role="doc-biblioref">9</a></sup></span>. Anexo E antes de su uso en investigación<span class="citation" data-cites="Edrn2026"><sup><a href="references.html#ref-Edrn2026" role="doc-biblioref">10</a></sup></span>.</p>
+<div class="column-body-outset">
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/uIy2Zp0QDSU" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Figura V1: Introducción técnica al estándar DICOM y su importancia en la radiología moderna.<p></p>
+</div>
+</section>
+</section>
+<section id="datos-de-señales-y-series-temporales-bioeléctricas" class="level2 page-columns page-full" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="datos-de-señales-y-series-temporales-bioeléctricas"><span class="header-section-number">2.3</span> Datos de Señales y Series Temporales Bioeléctricas</h2>
+<p>Los datos de señales (ECG, EEG, EMG) representan una categoría única debido a su naturaleza continua y su alta frecuencia de muestreo. Estos datos capturan fenómenos fisiológicos dinámicos que no pueden ser representados por valores discretos simples.</p>
+<section id="especificaciones-técnicas-y-retos-de-adquisición" class="level3 page-columns page-full" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="especificaciones-técnicas-y-retos-de-adquisición"><span class="header-section-number">2.3.1</span> Especificaciones Técnicas y Retos de Adquisición</h3>
+<p>La calidad de una señal biomédica está determinada por la frecuencia de muestreo y la resolución de la cuantificación. Para comprender el proceso de digitalización de estas ondas, consulte la <strong><a href="#fig-signal-digitization" class="quarto-xref">Figura&nbsp;<span>2.2</span></a></strong>. Para evitar el aliasing, según el teorema de Nyquist-Shannon, la frecuencia de muestreo debe ser al menos el doble de la frecuencia máxima de la señal de interés.</p>
+<div class="page-columns page-full">
+<div id="fig-signal-digitization" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-signal-digitization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/signal_digitization.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signal-digitization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.2: Figura 2: Proceso de digitalización de señales biomédicas (muestreo y cuantización) para su almacenamiento en formato EDF.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>En electrofisiología avanzada, se emplean frecuencias de hasta 32 kHz por canal con una resolución de 24 bits<span class="citation" data-cites="Brinkmann2009"><sup><a href="references.html#ref-Brinkmann2009" role="doc-biblioref">11</a></sup></span>.</p>
+<div class="callout callout-style-default callout-caution callout-titled" title="Escalabilidad de Infraestructura">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Escalabilidad de Infraestructura
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El volumen de datos generado es masivo: un sistema de 32 kHz y 18 bits de resolución genera aproximadamente 3 terabytes de datos diarios<span class="citation" data-cites="Brinkmann2009"><sup><a href="references.html#ref-Brinkmann2009" role="doc-biblioref">11</a></sup></span>. Un registro clínico típico de una semana para un solo paciente puede requerir 23 terabytes de espacio en disco<span class="citation" data-cites="Brinkmann2009"><sup><a href="references.html#ref-Brinkmann2009" role="doc-biblioref">11</a></sup></span>. Este volumen impone una carga significativa sobre la infraestructura de almacenamiento.</p>
+</div>
+</div>
+<p>El volumen de datos generado es masivo: un sistema de 32 kHz y 18 bits de resolución genera aproximadamente 3 terabytes de datos diarios<span class="citation" data-cites="Brinkmann2009"><sup><a href="references.html#ref-Brinkmann2009" role="doc-biblioref">11</a></sup></span>. Un registro clínico típico de una semana para un solo paciente puede requerir 23 terabytes de espacio en disco<span class="citation" data-cites="Brinkmann2009"><sup><a href="references.html#ref-Brinkmann2009" role="doc-biblioref">11</a></sup></span>. Este volumen impone una carga significativa sobre la infraestructura de almacenamiento y requiere sistemas de red capaces de manejar transferencias sostenidas de alta velocidad (p.&nbsp;ej., 40 MB/s)<span class="citation" data-cites="Brinkmann2009"><sup><a href="references.html#ref-Brinkmann2009" role="doc-biblioref">11</a></sup></span>.</p>
+</section>
+<section id="estándares-de-formato-edf-y-bdf" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="estándares-de-formato-edf-y-bdf"><span class="header-section-number">2.3.2</span> Estándares de Formato: EDF y BDF</h3>
+<p>El intercambio de señales se ha estandarizado principalmente a través de formatos como EDF (European Data Format) y su evolución, BDF (BioSemi Data Format)<span class="citation" data-cites="httpsdoiorg1048550arxiv240500300"><sup><a href="references.html#ref-httpsdoiorg1048550arxiv240500300" role="doc-biblioref">12</a></sup></span>. * <strong>EDF</strong>: Utiliza un encabezado ASCII de longitud fija seguido de muestras de datos binarios de 16 bits. Es el estándar de oro para polisomnografía, aunque presenta limitaciones en la representación de unidades físicas y detección de artefactos<span class="citation" data-cites="Data2026"><sup><a href="references.html#ref-Data2026" role="doc-biblioref">13</a></sup></span>. * <strong>BDF</strong>: Es una extensión de 24 bits de EDF, diseñada para manejar el mayor rango dinámico de los convertidores analógico-digitales modernos, eliminando la necesidad de una amplificación analógica excesiva y reduciendo el riesgo de saturación de la señal<span class="citation" data-cites="httpsdoiorg1048550arxiv240500300"><sup><a href="references.html#ref-httpsdoiorg1048550arxiv240500300" role="doc-biblioref">12</a></sup></span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Formato</th>
+<th style="text-align: left;">Resolución</th>
+<th style="text-align: left;">Aplicación Principal</th>
+<th style="text-align: left;">Ventajas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>EDF</strong></td>
+<td style="text-align: left;">16 bits</td>
+<td style="text-align: left;">Sueño, EEG clínico</td>
+<td style="text-align: left;">Compatibilidad universal, simple</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>BDF</strong></td>
+<td style="text-align: left;">24 bits</td>
+<td style="text-align: left;">Investigación, ECG de alta densidad</td>
+<td style="text-align: left;">Rango dinámico superior, menos ruido</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>MFER</strong></td>
+<td style="text-align: left;">Variable</td>
+<td style="text-align: left;">Ondas médicas generales</td>
+<td style="text-align: left;">Soporte robusto de metadatos de equipo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>SCP-ECG</strong></td>
+<td style="text-align: left;">12-16 bits</td>
+<td style="text-align: left;">Electrocardiografía</td>
+<td style="text-align: left;">Optimizado para compresión de ECG</td>
+</tr>
+</tbody>
+</table>
+<p>El análisis de estas series temporales se complica por la presencia de artefactos de movimiento y ruido eléctrico, lo que requiere algoritmos de filtrado digital y detección de saturación automatizada<span class="citation" data-cites="Data2026"><sup><a href="references.html#ref-Data2026" role="doc-biblioref">13</a></sup></span>. La integración de estas señales con otros datos clínicos mediante estándares de interoperabilidad es un área de investigación activa en la medicina de precisión.</p>
+</section>
+</section>
+<section id="interoperabilidad-semántica-y-estructural-hl7-y-el-paradigma-fhir" class="level2 page-columns page-full" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="interoperabilidad-semántica-y-estructural-hl7-y-el-paradigma-fhir"><span class="header-section-number">2.4</span> Interoperabilidad Semántica y Estructural: HL7 y el Paradigma FHIR</h2>
+<p>La capacidad de compartir datos entre sistemas heterogéneos es el núcleo de la informática biomédica. HL7 (Health Level Seven) ha liderado esta evolución desde protocolos de mensajería rígidos hasta arquitecturas web modernas.</p>
+<section id="la-evolución-de-hl7-del-segmento-al-recurso" class="level3 page-columns page-full" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="la-evolución-de-hl7-del-segmento-al-recurso"><span class="header-section-number">2.4.1</span> La Evolución de HL7: Del Segmento al Recurso</h3>
+<p>HL7 v2 ha sido el caballo de batalla de los hospitales durante décadas. Se basa en mensajes compuestos por segmentos (p.&nbsp;ej., PID para identificación de paciente, OBR para observación de resultados) delimitados por caracteres especiales<span class="citation" data-cites="httpsdoiorg1048550arxiv251114618"><sup><a href="references.html#ref-httpsdoiorg1048550arxiv251114618" role="doc-biblioref">14</a></sup></span>. Aunque es eficiente para comunicaciones internas punto a punto, sufre de inconsistencias debido a la excesiva flexibilidad de sus “segmentos Z”<span class="citation" data-cites="Fhir2026"><sup><a href="references.html#ref-Fhir2026" role="doc-biblioref">15</a></sup></span>.</p>
+<p>FHIR (Fast Healthcare Interoperability Resources) representa un cambio de paradigma hacia la orientación a recursos y las APIs RESTful<span class="citation" data-cites="Kumagai2025"><sup><a href="references.html#ref-Kumagai2025" role="doc-biblioref">16</a></sup></span>.</p>
+<p>La modularidad de este sistema se detalla en el mapa relacional de la <strong><a href="#fig-fhir-map" class="quarto-xref">Figura&nbsp;<span>2.3</span></a></strong>, donde cada recurso es independiente pero interconectado.</p>
+<div class="page-columns page-full">
+<div id="fig-fhir-map" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-fhir-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fhir_map.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fhir-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.3: Figura 3: Mapa relacional de recursos FHIR, ilustrando la modularidad y la interconexión de datos clínicos.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>En lugar de enviar mensajes completos, FHIR expone “recursos” modulares (Patient, Observation, Medication) que pueden ser consultados de forma independiente mediante protocolos HTTP estándar<span class="citation" data-cites="httpsdoiorg1048550arxiv251114618"><sup><a href="references.html#ref-httpsdoiorg1048550arxiv251114618" role="doc-biblioref">14</a></sup></span>.</p>
+</section>
+<section id="la-regla-del-8020-en-el-diseño-de-fhir" class="level3 page-columns page-full" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="la-regla-del-8020-en-el-diseño-de-fhir"><span class="header-section-number">2.4.2</span> La Regla del 80/20 en el Diseño de FHIR</h3>
+<p>A diferencia de HL7 v3, que intentó modelar toda la complejidad médica de forma exhaustiva (resultando en un sistema inmanejable), FHIR aplica la regla del 80/20 en su propio diseño: el núcleo del estándar solo incluye los elementos de datos que el 80% de los sistemas de salud utilizan actualmente<span class="citation" data-cites="Deep2026"><sup><a href="references.html#ref-Deep2026" role="doc-biblioref">17</a></sup></span>. Para el 20% restante, FHIR proporciona un marco de “perfilado” (profiling) que permite extender el recurso de manera estandarizada y computable<span class="citation" data-cites="Gorbunov2025"><sup><a href="references.html#ref-Gorbunov2025" role="doc-biblioref">18</a></sup></span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Operación</th>
+<th style="text-align: left;">Comando HTTP</th>
+<th style="text-align: left;">Acción en FHIR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Leer</strong></td>
+<td style="text-align: left;">GET /Patient/123</td>
+<td style="text-align: left;">Recupera el recurso del paciente con ID 123</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Crear</strong></td>
+<td style="text-align: left;">POST /Observation</td>
+<td style="text-align: left;">Envía una nueva observación al servidor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Actualizar</strong></td>
+<td style="text-align: left;">PUT /Procedure/456</td>
+<td style="text-align: left;">Modifica el procedimiento existente</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Buscar</strong></td>
+<td style="text-align: left;">GET /Observation?patient=123</td>
+<td style="text-align: left;">Recupera todas las observaciones de un paciente</td>
+</tr>
+</tbody>
+</table>
+<p>La interoperabilidad semántica en FHIR se logra mediante la vinculación de elementos de datos a terminologías controladas como SNOMED CT, LOINC y RxNorm, asegurando que el concepto “presión arterial” signifique lo mismo en dos sistemas diferentes<span class="citation" data-cites="Deep2026"><sup><a href="references.html#ref-Deep2026" role="doc-biblioref">17</a></sup></span>.</p>
+<div class="column-body-outset">
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/8m_f7S-Jt30" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Figura V2: Exploración de los recursos de FHIR y su papel en la interoperabilidad semántica.<p></p>
+</div>
+</section>
+</section>
+<section id="niveles-de-granularidad-instancia-vs.-encuentro" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="niveles-de-granularidad-instancia-vs.-encuentro"><span class="header-section-number">2.5</span> Niveles de Granularidad: Instancia vs.&nbsp;Encuentro</h2>
+<p>La organización de los datos de salud se basa en una jerarquía de granularidad que define la unidad de análisis para la investigación y la gestión clínica.</p>
+<section id="niveles-de-la-jerarquía-de-información" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="niveles-de-la-jerarquía-de-información"><span class="header-section-number">2.5.1</span> Niveles de la Jerarquía de Información</h3>
+<ol type="1">
+<li><strong>Nivel de Instancia (Ubicación/Observación)</strong>: Es el dato atómico, como una medición individual de temperatura o una sola imagen de un TAC<span class="citation" data-cites="Seo2021"><sup><a href="references.html#ref-Seo2021" role="doc-biblioref">19</a></sup></span>.</li>
+<li><strong>Nivel de Encuentro (Encounter-Level)</strong>: Agrupa todas las observaciones y procedimientos realizados durante una interacción específica con el sistema de salud, como una visita al servicio de urgencias o una hospitalización<span class="citation" data-cites="bentley2012difference"><sup><a href="references.html#ref-bentley2012difference" role="doc-biblioref">20</a></sup></span>. Incluye datos transitorios como el peso en ese momento, el motivo de consulta y la ubicación de la cama<span class="citation" data-cites="Patient2026"><sup><a href="references.html#ref-Patient2026" role="doc-biblioref">21</a></sup></span>.</li>
+<li><strong>Nivel de Paciente (Patient-Level)</strong>: Es el registro longitudinal que abarca toda la historia del individuo a través de múltiples encuentros. Incluye datos estáticos (fecha de nacimiento, raza) y la trayectoria de enfermedades crónicas<span class="citation" data-cites="Patient2026"><sup><a href="references.html#ref-Patient2026" role="doc-biblioref">21</a></sup></span>.</li>
+</ol>
+</section>
+<section id="implicaciones-en-la-investigación-académica" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="implicaciones-en-la-investigación-académica"><span class="header-section-number">2.5.2</span> Implicaciones en la Investigación Académica</h3>
+<div class="callout callout-style-default callout-important callout-titled" title="Unidad de Análisis en Investigación">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Unidad de Análisis en Investigación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La distinción entre pacientes y encuentros es crucial para evitar sesgos en el análisis de utilización de recursos. Un estudio multicéntrico en departamentos de urgencias demostró que “encuentros” y “pacientes” no son unidades equivalentes: mientras que el censo de encuentros puede ser estable, la proporción de pacientes nuevos puede variar drásticamente según el tiempo y la configuración del hospital<span class="citation" data-cites="bentley2012difference"><sup><a href="references.html#ref-bentley2012difference" role="doc-biblioref">20</a></sup></span>.</p>
+</div>
+</div>
+<p>La distinción entre pacientes y encuentros es crucial para evitar sesgos en el análisis de utilización de recursos. Un estudio multicéntrico en departamentos de urgencias demostró que “encuentros” y “pacientes” no son unidades equivalentes: mientras que el censo de encuentros puede ser estable, la proporción de pacientes nuevos puede variar drásticamente según el tiempo y la configuración del hospital (académico vs.&nbsp;comunitario)<span class="citation" data-cites="bentley2012difference"><sup><a href="references.html#ref-bentley2012difference" role="doc-biblioref">20</a></sup></span>. Los investigadores deben decidir cuál es la unidad de análisis apropiada: un estudio sobre la prevalencia de diabetes requiere datos a nivel de paciente, mientras que un análisis sobre el hacinamiento en urgencias requiere datos a nivel de encuentro<span class="citation" data-cites="bentley2012difference"><sup><a href="references.html#ref-bentley2012difference" role="doc-biblioref">20</a></sup></span>.</p>
+<p>Los datos longitudinales (a nivel de paciente) permiten construir la “trayectoria del paciente”, identificando patrones de adherencia al tratamiento y resultados a largo plazo que son invisibles en conjuntos de datos episódicos como MIMIC<span class="citation" data-cites="Advancing2026"><sup><a href="references.html#ref-Advancing2026" role="doc-biblioref">22</a></sup></span>.</p>
+</section>
+</section>
+<section id="integración-de-datos-genómicos-y-precisión-clínica" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="integración-de-datos-genómicos-y-precisión-clínica"><span class="header-section-number">2.6</span> Integración de Datos Genómicos y Precisión Clínica</h2>
+<p>La medicina genómica añade una capa final de complejidad estructural. Los datos genómicos son inherentemente longitudinales pero requieren un modelado extremadamente denso para ser útiles en el punto de atención.</p>
+<p>La guía de implementación FHIR Genomics Reporting define recursos específicos para representar variantes genéticas, haplotipos y sus implicaciones farmacogenómicas<span class="citation" data-cites="2025"><sup><a href="references.html#ref-2025" role="doc-biblioref">23</a></sup></span>. Un principio fundamental es la reutilización del recurso Observation, lo que permite que los sistemas de laboratorio convencionales procesen informes genómicos básicos sin necesidad de rediseñar toda su infraestructura<span class="citation" data-cites="Stellmach2023"><sup><a href="references.html#ref-Stellmach2023" role="doc-biblioref">24</a></sup></span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Recurso FHIR</th>
+<th style="text-align: left;">Uso en Genómica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>DiagnosticReport</strong></td>
+<td style="text-align: left;">Contenedor para el informe completo del test genético</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Observation</strong></td>
+<td style="text-align: left;">Representa una variante específica o una interpretación clínica</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>MolecularSequence</strong></td>
+<td style="text-align: left;">Contiene o referencia la secuencia cruda de nucleótidos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Specimen</strong></td>
+<td style="text-align: left;">Detalla la fuente biológica (sangre, tejido tumoral)</td>
+</tr>
+</tbody>
+</table>
+<p>La integración de estos datos con el fenotipo clínico (datos estructurados de EHR y datos no estructurados de notas procesados por NLP) es el objetivo final de la informática biomédica, permitiendo una visión de 360 grados del paciente que combina la biología molecular con la realidad clínica observada<span class="citation" data-cites="Unstructured2026"><sup><a href="references.html#ref-Unstructured2026" role="doc-biblioref">25</a></sup></span>.</p>
+</section>
+<section id="conclusión-la-síntesis-del-dato-para-el-futuro-de-la-salud" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="conclusión-la-síntesis-del-dato-para-el-futuro-de-la-salud"><span class="header-section-number">2.7</span> Conclusión: La Síntesis del Dato para el Futuro de la Salud</h2>
+<p>La arquitectura de los datos de salud está en constante evolución, moviéndose desde silos aislados de información hacia un ecosistema interconectado y semánticamente coherente. La gestión eficaz de la regla del 80/20, la implementación rigurosa de estándares como DICOM y FHIR, y la comprensión de la granularidad de la información son los pilares que permiten transformar el “ruido” de los datos masivos en “señales” clínicas accionables. El desafío futuro no reside únicamente en la capacidad de almacenamiento, sino en la validación y gobernanza de estos datos para asegurar que la inteligencia artificial y los sistemas de soporte a la decisión operen sobre una base de información íntegra, privada y verdaderamente representativa de la complejidad humana.</p>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Unknown. 10.B. Scientific session: The European Health Data Space (EHDS): A sea of change for health data in Europe. <em>European Journal of Public Health</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.1093/eurpub/ckae144.623">10.1093/eurpub/ckae144.623</a></div>
+</div>
+<div id="ref-carter2019managing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Hyoun-Joong Kong. Managing Unstructured Big Data in Healthcare System. <em>Healthcare Informatics Research</em>. 2019;25(1):1. doi:<a href="https://doi.org/10.4258/hir.2019.25.1.1">10.4258/hir.2019.25.1.1</a></div>
+</div>
+<div id="ref-Unstructured2026a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Unstructured data | Fast Data Science, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Sedlakova2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Jana Sedlakova, Paola Daniore, Andrea Horn Wintsch, Markus Wolf, Mina Stanikic, Christina Haag, Chloé Sieber, Gerold Schneider, Kaspar Staub, Dominik Alois Ettlin, Oliver Grübner, Fabio Rinaldi, Viktor von Wyl. Challenges and best practices for digital unstructured data enrichment in health research: a systematic narrative review. Advance online publication julio de 2022. doi:<a href="https://doi.org/10.1101/2022.07.28.22278137">10.1101/2022.07.28.22278137</a></div>
+</div>
+<div id="ref-mille2021automated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">T. Miller, others. Automated Extraction of Tumor Staging and Diagnosis Information From Surgical Pathology Reports. <em>JCO Clinical Cancer Informatics</em>. 2021;5. doi:<a href="https://doi.org/10.1200/CCI.21.00045">10.1200/CCI.21.00045</a></div>
+</div>
+<div id="ref-Quesque2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Quesque. Defining key concepts for mental state attribution. <em>Communications Psychology</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.1038/s44271-024-00077-6">10.1038/s44271-024-00077-6</a></div>
+</div>
+<div id="ref-Basic2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Overview: Basic DICOM File Structure | An Overview of the DICOM File Format | DICOM C API Help. Advance online publication 2026.</div>
+</div>
+<div id="ref-Dicom2026a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Understanding DICOM | Towards Data Science, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Imaging2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Imaging Data 101 | UCSF Radiology, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Edrn2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">EDRN DICOM De-identification Process — Early Detection ..., fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Brinkmann2009" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Brinkmann. Large-scale electrophysiology: Acquisition, compression, encryption, and storage of big data. <em>Journal of Neuroscience Methods</em>. Advance online publication 2009. doi:<a href="https://doi.org/10.1016/j.jneumeth.2009.03.022">10.1016/j.jneumeth.2009.03.022</a></div>
+</div>
+<div id="ref-httpsdoiorg1048550arxiv240500300" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Fukeng Huang, Jie Shen. On a new class of BDF and IMEX schemes for parabolic type equations. Advance online publication 2024. doi:<a href="https://doi.org/10.48550/ARXIV.2405.00300">10.48550/ARXIV.2405.00300</a></div>
+</div>
+<div id="ref-Data2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">Data Preprocessing in Healthcare: A Guide to Cleaning and... Advance online publication 2026.</div>
+</div>
+<div id="ref-httpsdoiorg1048550arxiv251114618" class="csl-entry" role="listitem">
+<div class="csl-left-margin">14. </div><div class="csl-right-inline">Severin Kohler, Jordi Piera Jiménez, Michael Anywar, Lars Fuhrmann, Heather Leslie, Maximilian Meixner, Julian Saß, Florian Kärcher, Diego Boscá, Birger Haarbrandt, Michael Marschollek, Roland Eils. FHIRconnect: Towards a seamless integration of openEHR and FHIR. Advance online publication 2025. doi:<a href="https://doi.org/10.48550/ARXIV.2511.14618">10.48550/ARXIV.2511.14618</a></div>
+</div>
+<div id="ref-Fhir2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">15. </div><div class="csl-right-inline">FHIR vs HL7: A Detailed Guide with Practical Examples. Advance online publication 2026.</div>
+</div>
+<div id="ref-Kumagai2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">16. </div><div class="csl-right-inline">Kumagai. Reconstruction of a Large-Scale Real-World HL7 v2.5 Database Using HL7 FHIR®. <em>Studies in Health Technology and Informatics</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.3233/shti250823">10.3233/shti250823</a></div>
+</div>
+<div id="ref-Deep2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">17. </div><div class="csl-right-inline">DEEP DIVE INTO THE FHIR SPECIFICATION. Advance online publication 2026.</div>
+</div>
+<div id="ref-Gorbunov2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">18. </div><div class="csl-right-inline">Gorbunov. Integration of enhanced qualified electronic signature to the fast healthcare interoperability resources (FHIR RU-core) protocol. <em>Scientific and Technical Journal of Information Technologies, Mechanics and Optics</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.17586/2226-1494-2025-25-2-311-320">10.17586/2226-1494-2025-25-2-311-320</a></div>
+</div>
+<div id="ref-Seo2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">19. </div><div class="csl-right-inline">Seo. Mechanical thrombectomy reduces the gap in treatment outcomes of ischemic stroke between hospital levels of care: analysis of a Korean nationwide data. <em>Annals of Translational Medicine</em>. Advance online publication 2021. doi:<a href="https://doi.org/10.21037/atm-21-2342">10.21037/atm-21-2342</a></div>
+</div>
+<div id="ref-bentley2012difference" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div class="csl-right-inline">P. J. Bentley, others. Toward Understanding the Difference Between Using Patients or Encounters in the Accounting of Emergency Department Utilization. <em>Journal of Medical Internet Research</em>. 2012;15(12). doi:<a href="https://doi.org/10.2196/jmir.2234">10.2196/jmir.2234</a></div>
+</div>
+<div id="ref-Patient2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">21. </div><div class="csl-right-inline">Patient and Encounter Level Filter Mode – DataDirect User Guide, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Advancing2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">22. </div><div class="csl-right-inline">Advancing Responsible Healthcare AI with Longitudinal EHR Datasets | Stanford HAI, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">23. </div><div class="csl-right-inline">Unknown. Home Page. <em>2025 5th International Conference on Intelligent Cybernetics Technology &amp;amp;amp; Applications (ICICyTA)</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1109/icicyta68677.2025.11362870">10.1109/icicyta68677.2025.11362870</a></div>
+</div>
+<div id="ref-Stellmach2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">24. </div><div class="csl-right-inline">Stellmach. Creation of a structured molecular genomics report for Germany as a local adaption of HL7’s Genomic Reporting Implementation Guide. <em>Journal of the American Medical Informatics Association</em>. Advance online publication 2023. doi:<a href="https://doi.org/10.1093/jamia/ocad061">10.1093/jamia/ocad061</a></div>
+</div>
+<div id="ref-Unstructured2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">25. </div><div class="csl-right-inline">Unlocking Unstructured Health Data: Scaling eSource-Enabled Clinical Trials, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./Health_Data_Ecosystem_Architecture_Transformation.html" class="pagination-link" aria-label="El Ecosistema de Datos en Salud: Arquitectura y Transformación">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema de Datos en Salud: Arquitectura y Transformación</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./Ethics_Law_Health_Records.html" class="pagination-link" aria-label="Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
