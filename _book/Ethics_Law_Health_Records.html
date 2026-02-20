@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global – Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./Health_Information_Architecture_SQL_NoSQL_Vectorial.html" rel="next">
+<link href="./Data_Ontology_Architecture_Health_Ecosystem.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Ethics_Law_Health_Records.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital</a> 
+        <div class="sidebar-tools-main">
+    <div class="dropdown">
+      <a href="" title="Descargar" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Descargar"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./Arquitectura-del-Dato,-Interoperabilidad-y-Ética-en-el-Ecosistema-de-Salud-Digital.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Descargar PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./Arquitectura-del-Dato,-Interoperabilidad-y-Ética-en-el-Ecosistema-de-Salud-Digital.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Descargar ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Índice</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Health_Data_Ecosystem_Architecture_Transformation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema de Datos en Salud: Arquitectura y Transformación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Data_Ontology_Architecture_Health_Ecosystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Ethics_Law_Health_Records.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Health_Information_Architecture_SQL_NoSQL_Vectorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de la Información en Salud: Análisis Comparativo de Ecosistemas SQL, NoSQL y Vectoriales</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Feature_Engineering_Preprocessing_Health.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#evolución-del-registro-de-salud-de-la-documentación-analógica-a-la-inteligencia-distribuida" id="toc-evolución-del-registro-de-salud-de-la-documentación-analógica-a-la-inteligencia-distribuida" class="nav-link active" data-scroll-target="#evolución-del-registro-de-salud-de-la-documentación-analógica-a-la-inteligencia-distribuida"><span class="header-section-number">3.1</span> Evolución del Registro de Salud: De la Documentación Analógica a la Inteligencia Distribuida</a>
+  <ul class="collapse">
+  <li><a href="#hitos-de-la-digitalización-1960-1990" id="toc-hitos-de-la-digitalización-1960-1990" class="nav-link" data-scroll-target="#hitos-de-la-digitalización-1960-1990"><span class="header-section-number">3.1.1</span> Hitos de la Digitalización (1960-1990)</a></li>
+  <li><a href="#la-revolución-de-la-nube-y-la-ia-2000-presente" id="toc-la-revolución-de-la-nube-y-la-ia-2000-presente" class="nav-link" data-scroll-target="#la-revolución-de-la-nube-y-la-ia-2000-presente"><span class="header-section-number">3.1.2</span> La Revolución de la Nube y la IA (2000-Presente)</a></li>
+  </ul></li>
+  <li><a href="#marco-legal-y-privacidad-el-rgpd-en-el-ámbito-sanitario" id="toc-marco-legal-y-privacidad-el-rgpd-en-el-ámbito-sanitario" class="nav-link" data-scroll-target="#marco-legal-y-privacidad-el-rgpd-en-el-ámbito-sanitario"><span class="header-section-number">3.2</span> Marco Legal y Privacidad: El RGPD en el Ámbito Sanitario</a>
+  <ul class="collapse">
+  <li><a href="#artículos-clave-del-rgpd-para-datos-de-salud" id="toc-artículos-clave-del-rgpd-para-datos-de-salud" class="nav-link" data-scroll-target="#artículos-clave-del-rgpd-para-datos-de-salud"><span class="header-section-number">3.2.1</span> Artículos Clave del RGPD para Datos de Salud</a></li>
+  <li><a href="#diferencia-técnica-y-legal-seudonimización-vs.-anonimización" id="toc-diferencia-técnica-y-legal-seudonimización-vs.-anonimización" class="nav-link" data-scroll-target="#diferencia-técnica-y-legal-seudonimización-vs.-anonimización"><span class="header-section-number">3.2.2</span> Diferencia Técnica y Legal: Seudonimización vs.&nbsp;Anonimización</a></li>
+  </ul></li>
+  <li><a href="#interoperabilidad-y-el-problema-de-los-silos-de-datos" id="toc-interoperabilidad-y-el-problema-de-los-silos-de-datos" class="nav-link" data-scroll-target="#interoperabilidad-y-el-problema-de-los-silos-de-datos"><span class="header-section-number">3.3</span> Interoperabilidad y el Problema de los Silos de Datos</a>
+  <ul class="collapse">
+  <li><a href="#hl7-fhir-como-solución-global" id="toc-hl7-fhir-como-solución-global" class="nav-link" data-scroll-target="#hl7-fhir-como-solución-global"><span class="header-section-number">3.3.1</span> HL7 FHIR como Solución Global</a></li>
+  <li><a href="#comparativa-de-implementación-epic-cerner-y-sap" id="toc-comparativa-de-implementación-epic-cerner-y-sap" class="nav-link" data-scroll-target="#comparativa-de-implementación-epic-cerner-y-sap"><span class="header-section-number">3.3.2</span> Comparativa de Implementación: Epic, Cerner y SAP</a></li>
+  </ul></li>
+  <li><a href="#seguridad-avanzada-y-control-de-acceso-etiquetas-y-consentimiento" id="toc-seguridad-avanzada-y-control-de-acceso-etiquetas-y-consentimiento" class="nav-link" data-scroll-target="#seguridad-avanzada-y-control-de-acceso-etiquetas-y-consentimiento"><span class="header-section-number">3.4</span> Seguridad Avanzada y Control de Acceso: Etiquetas y Consentimiento</a>
+  <ul class="collapse">
+  <li><a href="#el-recurso-fhir-consent" id="toc-el-recurso-fhir-consent" class="nav-link" data-scroll-target="#el-recurso-fhir-consent"><span class="header-section-number">3.4.1</span> El Recurso FHIR Consent</a></li>
+  <li><a href="#etiquetas-de-seguridad-security-labels" id="toc-etiquetas-de-seguridad-security-labels" class="nav-link" data-scroll-target="#etiquetas-de-seguridad-security-labels"><span class="header-section-number">3.4.2</span> Etiquetas de Seguridad (Security Labels)</a></li>
+  </ul></li>
+  <li><a href="#riesgos-de-re-identificación-casos-de-estudio-y-ataques-de-privacidad" id="toc-riesgos-de-re-identificación-casos-de-estudio-y-ataques-de-privacidad" class="nav-link" data-scroll-target="#riesgos-de-re-identificación-casos-de-estudio-y-ataques-de-privacidad"><span class="header-section-number">3.5</span> Riesgos de Re-identificación: Casos de Estudio y Ataques de Privacidad</a>
+  <ul class="collapse">
+  <li><a href="#el-caso-del-gobernador-william-weld-1997" id="toc-el-caso-del-gobernador-william-weld-1997" class="nav-link" data-scroll-target="#el-caso-del-gobernador-william-weld-1997"><span class="header-section-number">3.5.1</span> El Caso del Gobernador William Weld (1997)</a></li>
+  <li><a href="#el-incidente-de-medicare-en-australia-2016" id="toc-el-incidente-de-medicare-en-australia-2016" class="nav-link" data-scroll-target="#el-incidente-de-medicare-en-australia-2016"><span class="header-section-number">3.5.2</span> El Incidente de Medicare en Australia (2016)</a></li>
+  </ul></li>
+  <li><a href="#el-futuro-de-la-soberanía-del-dato-el-espacio-europeo-de-datos-de-salud-ehds" id="toc-el-futuro-de-la-soberanía-del-dato-el-espacio-europeo-de-datos-de-salud-ehds" class="nav-link" data-scroll-target="#el-futuro-de-la-soberanía-del-dato-el-espacio-europeo-de-datos-de-salud-ehds"><span class="header-section-number">3.6</span> El Futuro de la Soberanía del Dato: El Espacio Europeo de Datos de Salud (EHDS)</a>
+  <ul class="collapse">
+  <li><a href="#uso-primario-vs.-secundario-ehds1-y-ehds2" id="toc-uso-primario-vs.-secundario-ehds1-y-ehds2" class="nav-link" data-scroll-target="#uso-primario-vs.-secundario-ehds1-y-ehds2"><span class="header-section-number">3.6.1</span> Uso Primario vs.&nbsp;Secundario (EHDS1 y EHDS2)</a></li>
+  <li><a href="#implementación-en-españa-hcdsns-e-impact-data" id="toc-implementación-en-españa-hcdsns-e-impact-data" class="nav-link" data-scroll-target="#implementación-en-españa-hcdsns-e-impact-data"><span class="header-section-number">3.6.2</span> Implementación en España: HCDSNS e IMPaCT-Data</a></li>
+  </ul></li>
+  <li><a href="#conclusiones-técnicas-y-éticas" id="toc-conclusiones-técnicas-y-éticas" class="nav-link" data-scroll-target="#conclusiones-técnicas-y-éticas"><span class="header-section-number">3.7</span> Conclusiones Técnicas y Éticas</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>La evolución del Registro Electrónico de Salud (EHR, por sus siglas en inglés) representa uno de los cambios paradigmáticos más profundos en la historia de la medicina moderna. Lo que comenzó como una necesidad administrativa de organizar notas manuscritas se ha transformado en un ecosistema de datos de alta complejidad que sustenta no solo la atención clínica directa, sino también la investigación genómica, la salud pública y la inteligencia artificial biomédica. En este contexto, la intersección entre la ética, el marco legal y la arquitectura técnica del dato se vuelve crítica. El manejo de información de salud ya no es una tarea meramente documental; es una actividad regulada bajo estrictos estándares de privacidad como el Reglamento General de Protección de Datos (RGPD) en Europa, y apoyada en estándares de interoperabilidad como HL7 FHIR para romper los silos de información que históricamente han fragmentado la atención al paciente. Este informe analiza de manera exhaustiva la trayectoria desde los registros analógicos hasta las infraestructuras en la nube, desglosando las implicaciones legales de la anonimización, los mecanismos técnicos de seguridad y los riesgos persistentes de re-identificación en la era del Big Data sanitario.</p>
+<section id="evolución-del-registro-de-salud-de-la-documentación-analógica-a-la-inteligencia-distribuida" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="evolución-del-registro-de-salud-de-la-documentación-analógica-a-la-inteligencia-distribuida"><span class="header-section-number">3.1</span> Evolución del Registro de Salud: De la Documentación Analógica a la Inteligencia Distribuida</h2>
+<p>La práctica de documentar la información del paciente tiene raíces milenarias, con evidencias que datan de hace aproximadamente 3.000 años, cuando se utilizaban papiros, tablas de arcilla y huesos de animales para inscribir historias de casos clínicos<span class="citation" data-cites="adeniji2024twenty"><sup><a href="references.html#ref-adeniji2024twenty" role="doc-biblioref">1</a></sup></span>. Sin embargo, la historia clínica moderna comenzó a consolidarse solo a finales del siglo XIX y principios del XX, cuando los proveedores de salud adoptaron el uso de registros en papel detallados y mantenidos en carpetas divididas por secciones<span class="citation" data-cites="adeniji2024twenty"><sup><a href="references.html#ref-adeniji2024twenty" role="doc-biblioref">1</a></sup></span>. Durante décadas, la “historia clínica” fue una entidad física, única y custodiada en archivadores de acero, cuyo acceso estaba limitado por la presencia física del documento y la legibilidad de la caligrafía médica<span class="citation" data-cites="History2026"><sup><a href="references.html#ref-History2026" role="doc-biblioref">2</a></sup></span>.</p>
+<section id="hitos-de-la-digitalización-1960-1990" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="hitos-de-la-digitalización-1960-1990"><span class="header-section-number">3.1.1</span> Hitos de la Digitalización (1960-1990)</h3>
+<p>El tránsito hacia el soporte digital no fue una actualización de software repentina, sino un cambio cultural y tecnológico que comenzó en la década de 1960 con experimentos pioneros en informática médica<span class="citation" data-cites="History2026"><sup><a href="references.html#ref-History2026" role="doc-biblioref">2</a></sup></span>. Un hito fundacional ocurrió en 1968, cuando el Dr.&nbsp;Larry Weed introdujo el Registro Médico Orientado a Problemas (POMR). Este sistema propuso un enfoque estructurado para la documentación clínica, enfatizando el pensamiento organizado sobre la toma de notas caótica. El formato SOAP (Subjetivo, Objetivo, Evaluación, Plan) derivado del POMR se convirtió en la columna vertebral de los futuros EHR y sigue siendo un estándar clínico hoy en día<span class="citation" data-cites="History2026"><sup><a href="references.html#ref-History2026" role="doc-biblioref">2</a></sup></span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Periodo</th>
+<th style="text-align: left;">Hito Tecnológico / Regulatorio</th>
+<th style="text-align: left;">Impacto en la Gestión de Datos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1960s</strong></td>
+<td style="text-align: left;">Introducción del POMR (Larry Weed)</td>
+<td style="text-align: left;">Estructuración lógica de los datos clínicos mediante el formato SOAP<span class="citation" data-cites="adeniji2024twenty"><sup><a href="references.html#ref-adeniji2024twenty" role="doc-biblioref">1</a></sup></span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1972</strong></td>
+<td style="text-align: left;">Primer sistema EMR funcional</td>
+<td style="text-align: left;">Desarrollado por el Instituto Regenstrief para recuperar resultados de laboratorio<span class="citation" data-cites="History2026"><sup><a href="references.html#ref-History2026" role="doc-biblioref">2</a></sup></span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>1980s</strong></td>
+<td style="text-align: left;">Reducción de costes de hardware</td>
+<td style="text-align: left;">El almacenamiento digital se vuelve viable frente a los altos costes previos (1MB = 1.000 USD)<span class="citation" data-cites="History2026"><sup><a href="references.html#ref-History2026" role="doc-biblioref">2</a></sup></span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1991</strong></td>
+<td style="text-align: left;">Recomendación del Institute of Medicine</td>
+<td style="text-align: left;">Impulso hacia la digitalización total de los registros médicos para el año 2000<span class="citation" data-cites="Evolution2026"><sup><a href="references.html#ref-Evolution2026" role="doc-biblioref">3</a></sup></span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>1996</strong></td>
+<td style="text-align: left;">Promulgación de HIPAA (EE. UU.)</td>
+<td style="text-align: left;">Establecimiento de los primeros estándares de privacidad y seguridad digital<span class="citation" data-cites="Evolution2026"><sup><a href="references.html#ref-Evolution2026" role="doc-biblioref">3</a></sup></span>.</td>
+</tr>
+</tbody>
+</table>
+<p>En 1972, el Instituto Regenstrief en Indianápolis creó uno de los primeros sistemas de Registro Médico Electrónico (EMR), permitiendo a los médicos recuperar resultados de laboratorio y registrar encuentros de forma electrónica<span class="citation" data-cites="History2026"><sup><a href="references.html#ref-History2026" role="doc-biblioref">2</a></sup></span>. Simultáneamente, la Administración de Salud de los Veteranos (VHA) en los Estados Unidos comenzó el desarrollo de lo que evolucionaría hacia VistA, uno de los marcos de EHR públicos más influyentes del mundo<span class="citation" data-cites="History2026"><sup><a href="references.html#ref-History2026" role="doc-biblioref">2</a></sup></span>. No obstante, la adopción masiva fue lenta debido a que el hardware inicial era prohibitivamente caro y complejo<span class="citation" data-cites="History2026"><sup><a href="references.html#ref-History2026" role="doc-biblioref">2</a></sup></span>.</p>
+</section>
+<section id="la-revolución-de-la-nube-y-la-ia-2000-presente" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="la-revolución-de-la-nube-y-la-ia-2000-presente"><span class="header-section-number">3.1.2</span> La Revolución de la Nube y la IA (2000-Presente)</h3>
+<p>A partir de la década de 1990, la proliferación de ordenadores personales asequibles, el desarrollo de redes de área local (LAN) e Internet eliminaron las barreras físicas para el acceso a la información médica<span class="citation" data-cites="evans2016history"><sup><a href="references.html#ref-evans2016history" role="doc-biblioref">4</a></sup></span>. La transición de registros aislados (EMR) a registros compartidos e interoperables (EHR) se consolidó en la década de 2010, impulsada por incentivos gubernamentales como la ley HITECH de 2009 en EE. UU., que introdujo el programa de “Uso Significativo”<span class="citation" data-cites="MOHAMMEDFARHAN2021"><sup><a href="references.html#ref-MOHAMMEDFARHAN2021" role="doc-biblioref">5</a></sup></span>.</p>
+<p>En la actualidad, el EHR ha evolucionado hacia sistemas nativos en la nube que facilitan el acceso desde dispositivos móviles y la integración de herramientas de Inteligencia Artificial (IA) para la detección de patrones de riesgo y el soporte a la decisión clínica en tiempo real<span class="citation" data-cites="MOHAMMEDFARHAN2021"><sup><a href="references.html#ref-MOHAMMEDFARHAN2021" role="doc-biblioref">5</a></sup></span>. La digitalización ha permitido incorporar no solo texto, sino también imágenes médicas (DICOM), patología digital, datos genómicos y flujos de datos provenientes de dispositivos portátiles (wearables)<span class="citation" data-cites="evans2016history"><sup><a href="references.html#ref-evans2016history" role="doc-biblioref">4</a></sup></span>.</p>
+</section>
+</section>
+<section id="marco-legal-y-privacidad-el-rgpd-en-el-ámbito-sanitario" class="level2 page-columns page-full" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="marco-legal-y-privacidad-el-rgpd-en-el-ámbito-sanitario"><span class="header-section-number">3.2</span> Marco Legal y Privacidad: El RGPD en el Ámbito Sanitario</h2>
+<p>El Reglamento General de Protección de Datos (RGPD) de la Unión Europea representa el estándar de oro global para la protección de la privacidad, clasificando los datos de salud como “categorías especiales de datos personales”<span class="citation" data-cites="Gdpr2026"><sup><a href="references.html#ref-Gdpr2026" role="doc-biblioref">6</a></sup></span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="callout callout-style-default callout-note callout-titled" title="Dato de Salud como Categoría Especial">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Dato de Salud como Categoría Especial
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Esta clasificación implica que su tratamiento está prohibido por defecto, a menos que se cumplan excepciones estrictas definidas en el marco normativo<span class="citation" data-cites="Gdpr2026"><sup><a href="references.html#ref-Gdpr2026" role="doc-biblioref">6</a></sup></span>.</p>
+</div>
+</div>
+</div></div><p>Esta clasificación implica que su tratamiento está prohibido por defecto, a menos que se cumplan excepciones estrictas definidas en el marco normativo<span class="citation" data-cites="Gdpr2026"><sup><a href="references.html#ref-Gdpr2026" role="doc-biblioref">6</a></sup></span>.</p>
+<section id="artículos-clave-del-rgpd-para-datos-de-salud" class="level3 page-columns page-full" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="artículos-clave-del-rgpd-para-datos-de-salud"><span class="header-section-number">3.2.1</span> Artículos Clave del RGPD para Datos de Salud</h3>
+<p>El tratamiento de información médica bajo el RGPD se fundamenta en varios pilares que buscan equilibrar el derecho a la privacidad con la necesidad de una atención eficiente y el progreso científico. Estos pilares se visualizan en la <strong><a href="#fig-gdpr-health" class="quarto-xref">Figura&nbsp;<span>3.1</span></a></strong>.</p>
+<div class="page-columns page-full">
+<div id="fig-gdpr-health" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-gdpr-health-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/gdpr_health.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gdpr-health-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.1: Figura 1: Los pilares del RGPD aplicados al tratamiento de categorías especiales de datos de salud.
+</figcaption>
+</figure>
+</div>
+</div>
+<ul>
+<li><strong>Artículo 9 (Tratamiento de categorías especiales)</strong>: Prohíbe el tratamiento de datos genéticos, biométricos y relativos a la salud, salvo cuando sea necesario para fines de medicina preventiva, diagnósticos médicos, prestación de asistencia sanitaria o gestión de sistemas de salud (Art. 9<span class="citation" data-cites="evans2016history"><sup><a href="references.html#ref-evans2016history" role="doc-biblioref">4</a></sup></span>..h), o por razones de interés público en el ámbito de la salud pública (Art. 9<span class="citation" data-cites="evans2016history"><sup><a href="references.html#ref-evans2016history" role="doc-biblioref">4</a></sup></span>..i)<span class="citation" data-cites="Gdpr2026"><sup><a href="references.html#ref-Gdpr2026" role="doc-biblioref">6</a></sup></span>.</li>
+<li><strong>Artículo 89 (Garantías para fines de investigación)</strong>: Establece que el tratamiento para fines de investigación científica, histórica o estadística debe estar sujeto a garantías adecuadas para los derechos y libertades de los interesados, favoreciendo la minimización de datos y la seudonimización<span class="citation" data-cites="Gdpr2026"><sup><a href="references.html#ref-Gdpr2026" role="doc-biblioref">6</a></sup></span>.</li>
+<li><strong>Recital 26</strong>: Define que los principios de protección de datos no deben aplicarse a la información anónima. La determinación de si una persona es identificable debe considerar todos los medios que razonablemente puedan ser utilizados por el responsable del tratamiento o cualquier otra persona para identificar a la persona física<span class="citation" data-cites="Differences2026"><sup><a href="references.html#ref-Differences2026" role="doc-biblioref">7</a></sup></span>.</li>
+</ul>
+<p>En España, la Ley Orgánica 3/2018 (LOPDGDD) refuerza estos principios, permitiendo el tratamiento de datos de salud sin consentimiento explícito cuando exista una habilitación legal para la gestión de servicios sanitarios o en situaciones de riesgo grave para la salud pública<span class="citation" data-cites="CalvoSnchez2011"><sup><a href="references.html#ref-CalvoSnchez2011" role="doc-biblioref">8</a></sup></span>.</p>
+<div class="column-body-outset">
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/NcHSD3fWJiQ" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Figura V1: Los 7 principios fundamentales del RGPD para la gestión de datos personales.<p></p>
+</div>
+</section>
+<section id="diferencia-técnica-y-legal-seudonimización-vs.-anonimización" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="diferencia-técnica-y-legal-seudonimización-vs.-anonimización"><span class="header-section-number">3.2.2</span> Diferencia Técnica y Legal: Seudonimización vs.&nbsp;Anonimización</h3>
+<p>Uno de los mayores retos en la ciencia de datos sanitarios es la correcta aplicación de técnicas de desidentificación, ya que la distinción entre seudonimización y anonimización determina si los datos siguen estando sujetos a la rigidez del RGPD<span class="citation" data-cites="Differences2026"><sup><a href="references.html#ref-Differences2026" role="doc-biblioref">7</a></sup></span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Concepto</th>
+<th style="text-align: left;">Definición Técnica</th>
+<th style="text-align: left;">Estatus Legal bajo RGPD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Seudonimización</strong></td>
+<td style="text-align: left;">Sustitución de identificadores directos por pseudónimos (códigos). La re-identificación es posible mediante información adicional mantenida por separado<span class="citation" data-cites="StallaBourdillon2025"><sup><a href="references.html#ref-StallaBourdillon2025" role="doc-biblioref">9</a></sup></span>.</td>
+<td style="text-align: left;">Dato Personal. Sigue sujeto a todas las obligaciones del RGPD<span class="citation" data-cites="StallaBourdillon2025"><sup><a href="references.html#ref-StallaBourdillon2025" role="doc-biblioref">9</a></sup></span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Anonimización</strong></td>
+<td style="text-align: left;">Proceso irreversible que elimina la posibilidad de identificar a una persona natural utilizando todos los medios razonables<span class="citation" data-cites="Differences2026"><sup><a href="references.html#ref-Differences2026" role="doc-biblioref">7</a></sup></span>.</td>
+<td style="text-align: left;">Dato No Personal. Queda fuera del ámbito de aplicación del RGPD<span class="citation" data-cites="Differences2026"><sup><a href="references.html#ref-Differences2026" role="doc-biblioref">7</a></sup></span>.</td>
+</tr>
+</tbody>
+</table>
+<p>La seudonimización es una medida de seguridad que reduce el riesgo, pero no elimina la naturaleza “personal” del dato. Es especialmente útil en estudios longitudinales donde es necesario vincular registros del mismo paciente a lo largo del tiempo sin exponer su identidad directamente<span class="citation" data-cites="StallaBourdillon2025"><sup><a href="references.html#ref-StallaBourdillon2025" role="doc-biblioref">9</a></sup></span>.</p>
+<div class="callout callout-style-default callout-caution callout-titled" title="Limitaciones de la Anonimización en Imágenes">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Limitaciones de la Anonimización en Imágenes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La anonimización absoluta es un ideal técnico difícil de alcanzar, especialmente con datos complejos como las imágenes de resonancia magnética que contienen características anatómicas únicas<span class="citation" data-cites="Martius2025"><sup><a href="references.html#ref-Martius2025" role="doc-biblioref">10</a></sup></span>. Por ello, la tendencia regulatoria actual se desplaza hacia la anonimización basada en el riesgo.</p>
+</div>
+</div>
+<p>Por el contrario, la anonimización absoluta es un ideal técnico difícil de alcanzar, especialmente con datos complejos como las imágenes de resonancia magnética que contienen características anatómicas únicas<span class="citation" data-cites="Martius2025"><sup><a href="references.html#ref-Martius2025" role="doc-biblioref">10</a></sup></span>. Por ello, la tendencia regulatoria actual se desplaza hacia la anonimización basada en el riesgo, que evalúa la probabilidad razonable de re-identificación considerando el contexto y los recursos tecnológicos disponibles<span class="citation" data-cites="Martius2025"><sup><a href="references.html#ref-Martius2025" role="doc-biblioref">10</a></sup></span>.</p>
+</section>
+</section>
+<section id="interoperabilidad-y-el-problema-de-los-silos-de-datos" class="level2 page-columns page-full" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="interoperabilidad-y-el-problema-de-los-silos-de-datos"><span class="header-section-number">3.3</span> Interoperabilidad y el Problema de los Silos de Datos</h2>
+<p>Históricamente, los sistemas de EHR han operado como “silos de datos”, infraestructuras cerradas donde la información del paciente queda atrapada en formatos propietarios que impiden la comunicación fluida entre diferentes instituciones<span class="citation" data-cites="Fhir2026"><sup><a href="references.html#ref-Fhir2026" role="doc-biblioref">11</a></sup></span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Riesgo Clínico de los Silos de Datos">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Riesgo Clínico de los Silos de Datos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Esta fragmentación no solo aumenta los costes por la duplicidad de pruebas, sino que compromete la seguridad del paciente al no ofrecer una visión unificada de su historial clínico en el punto de atención<span class="citation" data-cites="European2026"><sup><a href="references.html#ref-European2026" role="doc-biblioref">12</a></sup></span>.</p>
+</div>
+</div>
+<p>Esta fragmentación no solo aumenta los costes por la duplicidad de pruebas, sino que compromete la seguridad del paciente al no ofrecer una visión unificada de su historial clínico en el punto de atención<span class="citation" data-cites="European2026"><sup><a href="references.html#ref-European2026" role="doc-biblioref">12</a></sup></span>.</p>
+<section id="hl7-fhir-como-solución-global" class="level3 page-columns page-full" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="hl7-fhir-como-solución-global"><span class="header-section-number">3.3.1</span> HL7 FHIR como Solución Global</h3>
+<p>El estándar Fast Healthcare Interoperability Resources (FHIR) de HL7 ha surgido como el catalizador para resolver el problema de la interoperabilidad. Este flujo seguro de datos se detalla en la <strong><a href="#fig-interoperability-flow" class="quarto-xref">Figura&nbsp;<span>3.2</span></a></strong>, mostrando cómo FHIR conecta diferentes plataformas hospitalarias.</p>
+<div class="page-columns page-full">
+<div id="fig-interoperability-flow" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-interoperability-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/interoperability_flow.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-interoperability-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.2: Figura 2: Arquitectura de interoperabilidad federada rompiendo silos de datos mediante el estándar FHIR.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>A diferencia de estándares previos como HL7 v2 (basado en mensajes) o CDA (basado en documentos), FHIR utiliza una arquitectura basada en “Recursos” y tecnologías web modernas como RESTful APIs, JSON y OAuth2<span class="citation" data-cites="Fhir2026"><sup><a href="references.html#ref-Fhir2026" role="doc-biblioref">11</a></sup></span>.</p>
+<p>Características fundamentales de FHIR: 1. <strong>Granularidad</strong>: Permite intercambiar elementos de datos discretos (ej. una sola observación de presión arterial) en lugar de documentos completos, lo que reduce la carga computacional y mejora la precisión<span class="citation" data-cites="Fhir2026a"><sup><a href="references.html#ref-Fhir2026a" role="doc-biblioref">13</a></sup></span>. 2. <strong>Facilidad de Implementación</strong>: Utiliza protocolos web estándar que son nativos para los desarrolladores de software modernos, facilitando la creación de ecosistemas de aplicaciones sobre el EHR<span class="citation" data-cites="Interoperability2026"><sup><a href="references.html#ref-Interoperability2026" role="doc-biblioref">14</a></sup></span>. 3. <strong>SMART on FHIR</strong>: Un marco de aplicaciones que permite que herramientas de terceros se integren directamente en la interfaz del EHR del médico, garantizando la seguridad mediante el protocolo OAuth2<span class="citation" data-cites="Fhir2026"><sup><a href="references.html#ref-Fhir2026" role="doc-biblioref">11</a></sup></span>.</p>
+<div class="column-body-outset">
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/vfEZsvuIi1w" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Figura V2: Introducción al estándar SMART on FHIR y su impacto en la aplicaciones clínicas.<p></p>
+</div>
+</section>
+<section id="comparativa-de-implementación-epic-cerner-y-sap" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="comparativa-de-implementación-epic-cerner-y-sap"><span class="header-section-number">3.3.2</span> Comparativa de Implementación: Epic, Cerner y SAP</h3>
+<p>Los principales proveedores de EHR en el mercado han adoptado FHIR con diferentes filosofías de apertura y rendimiento<span class="citation" data-cites="Cerner2026"><sup><a href="references.html#ref-Cerner2026" role="doc-biblioref">15</a></sup></span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Proveedor</th>
+<th style="text-align: left;">Filosofía de Integración</th>
+<th style="text-align: left;">Fortalezas Técnicas</th>
+<th style="text-align: left;">Desafíos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Epic Systems</strong></td>
+<td style="text-align: left;">Tightly Managed (“Walled Garden”)</td>
+<td style="text-align: left;">APIs de alto rendimiento (20-30% más rápidas), estandarización profunda en centros académicos, ecosistema robusto (App Orchard)<span class="citation" data-cites="Cerner2026"><sup><a href="references.html#ref-Cerner2026" role="doc-biblioref">15</a></sup></span>.</td>
+<td style="text-align: left;">Rigidez en la personalización, costes de implementación elevados<span class="citation" data-cites="Cerner2025"><sup><a href="references.html#ref-Cerner2025" role="doc-biblioref">16</a></sup></span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Cerner (Oracle Health)</strong></td>
+<td style="text-align: left;">Open Interoperability</td>
+<td style="text-align: left;">Enfoque en la configurabilidad, fuerte apoyo a alianzas como CommonWell, documentación pública y abierta<span class="citation" data-cites="Cerner2026"><sup><a href="references.html#ref-Cerner2026" role="doc-biblioref">15</a></sup></span>.</td>
+<td style="text-align: left;">Posible inconsistencia en módulos si no hay una gobernanza interna fuerte<span class="citation" data-cites="Malek2025"><sup><a href="references.html#ref-Malek2025" role="doc-biblioref">17</a></sup></span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>SAP Health</strong></td>
+<td style="text-align: left;">Data Space / ERP Integration</td>
+<td style="text-align: left;">Fuerte en mensajería FHIR y servicios de datos en la nube (SAP BTP), ideal para integración con gestión administrativa (IS-H)<span class="citation" data-cites="Health2026"><sup><a href="references.html#ref-Health2026" role="doc-biblioref">18</a></sup></span>.</td>
+<td style="text-align: left;">Menor presencia en el flujo de trabajo clínico directo frente a Epic/Cerner<span class="citation" data-cites="Pambala2025"><sup><a href="references.html#ref-Pambala2025" role="doc-biblioref">19</a></sup></span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Mientras que Epic ofrece una experiencia de usuario más integrada y predecible, Cerner destaca en entornos multi-vendedor donde la flexibilidad es prioritaria<span class="citation" data-cites="Malek2025"><sup><a href="references.html#ref-Malek2025" role="doc-biblioref">17</a></sup></span>. SAP, a través de sus servicios de datos de salud para FHIR, proporciona una plataforma scalabe para almacenar y procesar recursos FHIR, permitiendo la creación de aplicaciones personalizadas que extienden las capacidades del ERP tradicional<span class="citation" data-cites="Health2026"><sup><a href="references.html#ref-Health2026" role="doc-biblioref">18</a></sup></span>.</p>
+</section>
+</section>
+<section id="seguridad-avanzada-y-control-de-acceso-etiquetas-y-consentimiento" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="seguridad-avanzada-y-control-de-acceso-etiquetas-y-consentimiento"><span class="header-section-number">3.4</span> Seguridad Avanzada y Control de Acceso: Etiquetas y Consentimiento</h2>
+<p>En un entorno donde los datos fluyen a través de APIs, la seguridad ya no puede depender de perímetros físicos. Se requieren mecanismos de control de acceso de grano fino (fine-grained access control) que operen a nivel de cada recurso individual<span class="citation" data-cites="Fhir2026b"><sup><a href="references.html#ref-Fhir2026b" role="doc-biblioref">20</a></sup></span>.</p>
+<section id="el-recurso-fhir-consent" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="el-recurso-fhir-consent"><span class="header-section-number">3.4.1</span> El Recurso FHIR Consent</h3>
+<p>El recurso Consent es la herramienta estándar para capturar y hacer cumplir las directivas de privacidad del paciente<span class="citation" data-cites="Fhir2026c"><sup><a href="references.html#ref-Fhir2026c" role="doc-biblioref">21</a></sup></span>. Permite definir si un paciente autoriza a un investigador específico a acceder a sus datos genómicos para un propósito de investigación oncológica durante un periodo limitado<span class="citation" data-cites="Fhir2026c"><sup><a href="references.html#ref-Fhir2026c" role="doc-biblioref">21</a></sup></span>. Este recurso es fundamental para cumplir con los derechos de oposición y revocación del consentimiento exigidos por el RGPD<span class="citation" data-cites="Jaafa2025"><sup><a href="references.html#ref-Jaafa2025" role="doc-biblioref">22</a></sup></span>.</p>
+</section>
+<section id="etiquetas-de-seguridad-security-labels" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="etiquetas-de-seguridad-security-labels"><span class="header-section-number">3.4.2</span> Etiquetas de Seguridad (Security Labels)</h3>
+<p>Las etiquetas de seguridad, basadas en el sistema HL7 HCS (Healthcare Classification System), permiten clasificar los datos según su sensibilidad<span class="citation" data-cites="Caven2024"><sup><a href="references.html#ref-Caven2024" role="doc-biblioref">23</a></sup></span>.</p>
+<ol type="1">
+<li><strong>Categorización por Sensibilidad</strong>: Los datos pueden marcarse con etiquetas como VIH (Human Immunodeficiency Virus information), SUD (Substance Use Disorder information) o PSY (Psychiatry information)<span class="citation" data-cites="Fhir2026b"><sup><a href="references.html#ref-Fhir2026b" role="doc-biblioref">20</a></sup></span>.</li>
+<li><strong>Confidencialidad Jerárquica</strong>: Utiliza niveles como “Normal”, “Restringido” o “Altamente Confidencial”. Un sistema puede configurarse para que un administrativo solo vea datos de nivel “Normal”, mientras que un médico acceda a nivel “Restringido”<span class="citation" data-cites="Fhir2026b"><sup><a href="references.html#ref-Fhir2026b" role="doc-biblioref">20</a></sup></span>.</li>
+<li><strong>Etiquetas en Línea (Inline Labeling)</strong>: Esta técnica avanzada permite etiquetar elementos específicos dentro de un recurso (ej. el número de seguridad social o un diagnóstico específico) para enmascararlos dinámicamente según el rol del usuario, sin ocultar todo el registro clínico<span class="citation" data-cites="Fhir2026b"><sup><a href="references.html#ref-Fhir2026b" role="doc-biblioref">20</a></sup></span>.</li>
+</ol>
+</section>
+</section>
+<section id="riesgos-de-re-identificación-casos-de-estudio-y-ataques-de-privacidad" class="level2 page-columns page-full" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="riesgos-de-re-identificación-casos-de-estudio-y-ataques-de-privacidad"><span class="header-section-number">3.5</span> Riesgos de Re-identificación: Casos de Estudio y Ataques de Privacidad</h2>
+<p>La creencia de que eliminar el nombre y el número de identificación es suficiente para anonimizar un registro de salud es un mito peligroso que ha sido desmentido por diversos casos de estudio famosos<span class="citation" data-cites="Dolev2020"><sup><a href="references.html#ref-Dolev2020" role="doc-biblioref">24</a></sup></span>. La mecánica de este tipo de ataques de vinculación se representa en la <strong><a href="#fig-reid-attack" class="quarto-xref">Figura&nbsp;<span>3.3</span></a></strong>.</p>
+<div class="page-columns page-full">
+<div id="fig-reid-attack" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-reid-attack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/reid_attack.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reid-attack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.3: Figura 3: Mecánica de un ataque de vinculación para la re-identificación de registros desidentificados.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="El Mito de la Desidentificación Básica">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>El Mito de la Desidentificación Básica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La eliminación de identificadores directos no garantiza la anonimización real. El cruce con bases de datos públicas permite la re-identificación unívoca en una gran proporción de los casos<span class="citation" data-cites="Dolev2020"><sup><a href="references.html#ref-Dolev2020" role="doc-biblioref">24</a></sup></span>.</p>
+</div>
+</div>
+<section id="el-caso-del-gobernador-william-weld-1997" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="el-caso-del-gobernador-william-weld-1997"><span class="header-section-number">3.5.1</span> El Caso del Gobernador William Weld (1997)</h3>
+<p>En 1997, Latanya Sweeney, entonces estudiante del MIT, realizó una demostración histórica de re-identificación<span class="citation" data-cites="Dolev2020"><sup><a href="references.html#ref-Dolev2020" role="doc-biblioref">24</a></sup></span>. La Comisión de Seguros de Grupo (GIC) de Massachusetts publicó datos de hospitalización supuestamente anónimos para investigadores. Sweeney sabía que el gobernador William Weld vivía en Cambridge, Massachusetts. Por 20 dólares, compró los registros de votación de la ciudad, que incluían nombre, dirección, código postal, fecha de nacimiento y sexo<span class="citation" data-cites="Identification2026"><sup><a href="references.html#ref-Identification2026" role="doc-biblioref">25</a></sup></span>.</p>
+<p>Cruzando ambas bases de datos, descubrió que solo seis personas en Cambridge compartían la fecha de nacimiento de Weld; de ellos, solo tres eran hombres y solo uno vivía en su código postal específico. Sweeney envió el historial médico completo del gobernador (incluyendo diagnósticos y prescripciones) a su oficina en un acto que cambió para siempre la política de privacidad de salud en EE. UU., influyendo directamente en la creación de los estándares de la ley HIPAA<span class="citation" data-cites="Dolev2020"><sup><a href="references.html#ref-Dolev2020" role="doc-biblioref">24</a></sup></span>.</p>
+</section>
+<section id="el-incidente-de-medicare-en-australia-2016" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="el-incidente-de-medicare-en-australia-2016"><span class="header-section-number">3.5.2</span> El Incidente de Medicare en Australia (2016)</h3>
+<p>En 2016, el Departamento de Salud de Australia publicó en el portal data.gov.au una muestra del 10% de los registros de facturación de Medicare<span class="citation" data-cites="Retracted2026"><sup><a href="references.html#ref-Retracted2026" role="doc-biblioref">26</a></sup></span>. Investigadores de la Universidad de Melbourne descubrieron que podían re-identificar a pacientes destacados, incluyendo parlamentarios y deportistas, cruzando los datos con información pública sobre sus lesiones y cirugías<span class="citation" data-cites="Identification2026a"><sup><a href="references.html#ref-Identification2026a" role="doc-biblioref">27</a></sup></span>.</p>
+<p>Lecciones de la vulnerabilidad: * <strong>Ataques de Vinculación</strong>: No es necesario “descifrar” los datos; basta con vincular partes no encriptadas (como año de nacimiento y códigos de procedimientos únicos) con registros externos<span class="citation" data-cites="Retracted2026"><sup><a href="references.html#ref-Retracted2026" role="doc-biblioref">26</a></sup></span>. * <strong>Unicidad en Poblaciones Pequeñas</strong>: Los pacientes con condiciones raras o procedimientos poco frecuentes (como madres de edad avanzada o atletas de élite) son extremadamente fáciles de aislar en grandes conjuntos de datos<span class="citation" data-cites="Identification2026a"><sup><a href="references.html#ref-Identification2026a" role="doc-biblioref">27</a></sup></span>. * <strong>Consecuencias Legales</strong>: Este fallo llevó a Australia a proponer la criminalización de la re-identificación intencionada de datos gubernamentales<span class="citation" data-cites="Identification2026a"><sup><a href="references.html#ref-Identification2026a" role="doc-biblioref">27</a></sup></span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Caso de Estudio</th>
+<th style="text-align: left;">Datos Originales</th>
+<th style="text-align: left;">Método de Ataque</th>
+<th style="text-align: left;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gobernador Weld (1997)</strong></td>
+<td style="text-align: left;">Hospitalizaciones GIC (Desidentificadas)</td>
+<td style="text-align: left;">Cruce con registros de votación (ZIP, FN, Sexo)<span class="citation" data-cites="Identification2026"><sup><a href="references.html#ref-Identification2026" role="doc-biblioref">25</a></sup></span>.</td>
+<td style="text-align: left;">Re-identificación del Gobernador de Massachusetts<span class="citation" data-cites="Dolev2020"><sup><a href="references.html#ref-Dolev2020" role="doc-biblioref">24</a></sup></span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Homicidios Chicago</strong></td>
+<td style="text-align: left;">Datos de víctimas (Desidentificados)</td>
+<td style="text-align: left;">Cruce con el Índice de Fallecimientos de la Seguridad Social<span class="citation" data-cites="functioning2021"><sup><a href="references.html#ref-functioning2021" role="doc-biblioref">28</a></sup></span>.</td>
+<td style="text-align: left;">35% de las víctimas fueron re-identificadas por nombre<span class="citation" data-cites="functioning2021"><sup><a href="references.html#ref-functioning2021" role="doc-biblioref">28</a></sup></span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Medicare Australia (2016)</strong></td>
+<td style="text-align: left;">Facturación médica (10% población)</td>
+<td style="text-align: left;">Cruce con noticias de prensa e información pública de celebridades<span class="citation" data-cites="Identification2026a"><sup><a href="references.html#ref-Identification2026a" role="doc-biblioref">27</a></sup></span>.</td>
+<td style="text-align: left;">Identificación de parlamentarios y atletas profesionales<span class="citation" data-cites="Keddar2024"><sup><a href="references.html#ref-Keddar2024" role="doc-biblioref">29</a></sup></span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Washington State (Sweeney)</strong></td>
+<td style="text-align: left;">Altas hospitalarias (Anónimas)</td>
+<td style="text-align: left;">Cruce con noticias de prensa que mencionaban “hospitalización”<span class="citation" data-cites="Dolev2020"><sup><a href="references.html#ref-Dolev2020" role="doc-biblioref">24</a></sup></span>.</td>
+<td style="text-align: left;">43% de los casos analizados fueron identificados unívocamente<span class="citation" data-cites="Dolev2020"><sup><a href="references.html#ref-Dolev2020" role="doc-biblioref">24</a></sup></span>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="el-futuro-de-la-soberanía-del-dato-el-espacio-europeo-de-datos-de-salud-ehds" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="el-futuro-de-la-soberanía-del-dato-el-espacio-europeo-de-datos-de-salud-ehds"><span class="header-section-number">3.6</span> El Futuro de la Soberanía del Dato: El Espacio Europeo de Datos de Salud (EHDS)</h2>
+<p>El Espacio Europeo de Datos de Salud (EHDS) es la iniciativa más ambiciosa de la Unión Europea para crear un mercado único de datos sanitarios<span class="citation" data-cites="European2026"><sup><a href="references.html#ref-European2026" role="doc-biblioref">12</a></sup></span>. Publicado oficialmente en marzo de 2025, el Reglamento EHDS busca empoderar a los ciudadanos dándoles control total sobre sus datos de salud para uso primario (asistencia médica en cualquier país de la UE) y facilitando su uso secundario (investigación y políticas públicas) bajo garantías estrictas<span class="citation" data-cites="European2026"><sup><a href="references.html#ref-European2026" role="doc-biblioref">12</a></sup></span>.</p>
+<section id="uso-primario-vs.-secundario-ehds1-y-ehds2" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="uso-primario-vs.-secundario-ehds1-y-ehds2"><span class="header-section-number">3.6.1</span> Uso Primario vs.&nbsp;Secundario (EHDS1 y EHDS2)</h3>
+<p>La arquitectura del EHDS diferencia claramente los propósitos del tratamiento de datos para garantizar la confianza del ciudadano<span class="citation" data-cites="Hussein2024"><sup><a href="references.html#ref-Hussein2024" role="doc-biblioref">30</a></sup></span>: * <strong>EHDS1 (Uso Primario)</strong>: Se enfoca en la continuidad asistencial. Un ciudadano español podrá ser atendido en una urgencia en Alemania y el médico tendrá acceso inmediato a su resumen de paciente (Patient Summary) y recetas electrónicas a través de la infraestructura MyHealth@EU<span class="citation" data-cites="European2026"><sup><a href="references.html#ref-European2026" role="doc-biblioref">12</a></sup></span>. * <strong>EHDS2 (Uso Secundario)</strong>: Regula el acceso a datos para investigación, innovación y salud pública. Los datos se proporcionan de forma seudonimizada o anonimizada, y solo pueden ser analizados en Entornos de Procesamiento Seguro (SPE), donde los investigadores no pueden descargar los datos brutos<span class="citation" data-cites="European2026"><sup><a href="references.html#ref-European2026" role="doc-biblioref">12</a></sup></span>.</p>
+</section>
+<section id="implementación-en-españa-hcdsns-e-impact-data" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="implementación-en-españa-hcdsns-e-impact-data"><span class="header-section-number">3.6.2</span> Implementación en España: HCDSNS e IMPaCT-Data</h3>
+<p>España ha avanzado significativamente en la alineación con el EHDS a través de la Historia Clínica Digital del Sistema Nacional de Salud (HCDSNS). Este sistema permite compartir información clínica relevante entre comunidades autónomas, garantizando que el ciudadano conozca quién ha accedido a su historial<span class="citation" data-cites="Cuenca2017"><sup><a href="references.html#ref-Cuenca2017" role="doc-biblioref">31</a></sup></span>.</p>
+<p>Por otro lado, el proyecto IMPaCT-Data (Ciencia de Datos de la Infraestructura de Medicina de Precisión) está construyendo la arquitectura técnica para la investigación genómica y clínica en España<span class="citation" data-cites="Impact2026"><sup><a href="references.html#ref-Impact2026" role="doc-biblioref">32</a></sup></span>. Basado en una nube federada, IMPaCT-Data utiliza herramientas de desidentificación como FAIR4Health y protocolos de interoperabilidad para integrar datos de EHR, imágenes médicas y genómica, asegurando que España lidere el uso secundario de datos en Europa<span class="citation" data-cites="Impact2026"><sup><a href="references.html#ref-Impact2026" role="doc-biblioref">32</a></sup></span>.</p>
+</section>
+</section>
+<section id="conclusiones-técnicas-y-éticas" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="conclusiones-técnicas-y-éticas"><span class="header-section-number">3.7</span> Conclusiones Técnicas y Éticas</h2>
+<p>La transformación de los Registros Electrónicos de Salud es un viaje sin retorno hacia una medicina impulsada por datos. Sin embargo, este progreso exige una responsabilidad ética y técnica sin precedentes. La interoperabilidad lograda mediante HL7 FHIR ha comenzado a derribar los muros de los silos de datos, permitiendo que la información acompañe al paciente. No obstante, los riesgos de re-identificación demostrados por expertos como Latanya Sweeney nos recuerdan que la privacidad no es un estado estático, sino un proceso dinámico de gestión de riesgos<span class="citation" data-cites="Martius2025"><sup><a href="references.html#ref-Martius2025" role="doc-biblioref">10</a></sup></span>.</p>
+<p>El marco legal del RGPD y el futuro EHDS proporcionan la brújula necesaria para navegar este paisaje, pero la clave del éxito reside en la implementación de controles de seguridad de grano fino, la adopción de estándares abiertos y, sobre todo, el mantenimiento de la confianza del paciente a través de la transparencia y el control sobre su propia información de salud<span class="citation" data-cites="European2026"><sup><a href="references.html#ref-European2026" role="doc-biblioref">12</a></sup></span>. La informática biomédica del siglo XXI debe ser capaz de proteger el secreto médico con la misma eficacia con la que explota el potencial del Big Data para salvar vidas.</p>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-adeniji2024twenty" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Chen. Developing Methods for Assessing Mental Activity Using Human-Smartphone Interactions: Comparative Analysis of Activity Levels and Phase Patterns in General Mental Activities, Working Mental Activities, and Physical Activities. <em>Journal of Medical Internet Research</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.2196/56144">10.2196/56144</a></div>
+</div>
+<div id="ref-History2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">The History of Electronic Health Records, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Evolution2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">The Evolution of Electronic Medical Records (EMRs) and What It Means for Healthcare’s Future. Advance online publication 2026.</div>
+</div>
+<div id="ref-evans2016history" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Evans. Electronic Health Records: Then, Now, and in the Future. <em>Yearbook of Medical Informatics</em>. Advance online publication 2016. doi:<a href="https://doi.org/10.15265/IYS-2016-s006">10.15265/IYS-2016-s006</a></div>
+</div>
+<div id="ref-MOHAMMEDFARHAN2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">MOHAMMED FARHAN. History of Medical Records-From Data Collection to Enhanced Patient Outcomes. <em>The Medical Journal of Cairo University</em>. Advance online publication 2021. doi:<a href="https://doi.org/10.21608/mjcu.2021.371114">10.21608/mjcu.2021.371114</a></div>
+</div>
+<div id="ref-Gdpr2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">GDPR Compliance: Why Graph Technology Is the Fastest... Advance online publication 2026.</div>
+</div>
+<div id="ref-Differences2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">What are the Differences Between Anonymisation and Pseudonymisation | Privacy Company Blog, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-CalvoSnchez2011" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Calvo Sánchez. Protección de datos personales a través del secreto profesional en el ámbito de la Administración Sanitaria Local. <em>Revista de Estudios de la Administración Local y Autonómica</em>. Advance online publication 2011. doi:<a href="https://doi.org/10.24965/reala.vi300-301.9301">10.24965/reala.vi300-301.9301</a></div>
+</div>
+<div id="ref-StallaBourdillon2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Stalla-Bourdillon. The EDPB 01/2025 Guidelines on Pseudonymisation: A Step in the Right Direction? <em>European Law Blog</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.21428/9885764c.3d9978a3">10.21428/9885764c.3d9978a3</a></div>
+</div>
+<div id="ref-Martius2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Martius. Out of Sight, Out of Mind? Exploring Data Protection Practices for Personal Data in Usable Security &amp;amp; Privacy Studies. <em>Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1145/3706598.3713654">10.1145/3706598.3713654</a></div>
+</div>
+<div id="ref-Fhir2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">FHIR vs HL7: A Detailed Guide with Practical Examples. Advance online publication 2026.</div>
+</div>
+<div id="ref-European2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">European Health Data Space Regulation (EHDS), fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Fhir2026a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">FHIR vs. HL7: The Pros, Cons, and Use Cases. Advance online publication 2026.</div>
+</div>
+<div id="ref-Interoperability2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">14. </div><div class="csl-right-inline">Interoperability in Healthcare Software: 3 Ways to Overcome Data Integration Challenges, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Cerner2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">15. </div><div class="csl-right-inline">Cerner vs Epic EMR Integration: CTO’s Technical Guide. Advance online publication 2026.</div>
+</div>
+<div id="ref-Cerner2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">16. </div><div class="csl-right-inline">Cerner Vs Epic: The Ultimate 2025 EHR Showdown | Healthcare. Advance online publication 2025.</div>
+</div>
+<div id="ref-Malek2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">17. </div><div class="csl-right-inline">Malek. Unstructured serum electrophoresis data limits real world AI models in multiple myeloma: Evaluation of 384 institutions across United States. <em>Blood</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1182/blood-2025-2809">10.1182/blood-2025-2809</a></div>
+</div>
+<div id="ref-Health2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">18. </div><div class="csl-right-inline">SAP Health Data Services for FHIR, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Pambala2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">19. </div><div class="csl-right-inline">Pambala. The Innovation of SAP in the Healthcare Industry: A Technical Perspective. <em>European Journal of Computer Science and Information Technology</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.37745/ejcsit.2013/vol13n1478101">10.37745/ejcsit.2013/vol13n1478101</a></div>
+</div>
+<div id="ref-Fhir2026b" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div class="csl-right-inline">FHIR Native Fine-Grained Access Control: FHIR Security Labels in ..., fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Fhir2026c" class="csl-entry" role="listitem">
+<div class="csl-left-margin">21. </div><div class="csl-right-inline">FHIR access data model and control system | Cloud Healthcare API, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Jaafa2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">22. </div><div class="csl-right-inline">Jaafa. Real-Time Patient Data Exchange with Blockchain-Backed Consent Layers. <em>2025 International Conference on Intelligent Systems and Pioneering Innovations in Robotics and Electric Mobility (INSPIRE)</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1109/inspire67328.2025.11300606">10.1109/inspire67328.2025.11300606</a></div>
+</div>
+<div id="ref-Caven2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">23. </div><div class="csl-right-inline">Caven. Comparing the Use and Usefulness of Four IoT Security Labels. <em>Proceedings of the CHI Conference on Human Factors in Computing Systems</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.1145/3613904.3642951">10.1145/3613904.3642951</a></div>
+</div>
+<div id="ref-Dolev2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">24. </div><div class="csl-right-inline">Dolev. SodsMPC: FSM based Anonymous and Private Quantum-safe Smart Contracts. <em>2020 IEEE 19th International Symposium on Network Computing and Applications (NCA)</em>. Advance online publication 2020. doi:<a href="https://doi.org/10.1109/nca51143.2020.9306699">10.1109/nca51143.2020.9306699</a></div>
+</div>
+<div id="ref-Identification2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">25. </div><div class="csl-right-inline">The "Re-identification" of Governor William Weld’s Medical Abstract: Advance online publication 2026.</div>
+</div>
+<div id="ref-Retracted2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">26. </div><div class="csl-right-inline">Retracted health records can be used to re-identify patients: study | SBS News, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-Identification2026a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">27. </div><div class="csl-right-inline">Re-identification possible with Australian de-identified Medicare and PBS open data, fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+<div id="ref-functioning2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">28. </div><div class="csl-right-inline">functioning. The role of aerobic exercise in improving functioning and treating the symptoms of individuals with multiple sclerosis. <em>International Journal of Advanced Research in Medicine</em>. Advance online publication 2021. doi:<a href="https://doi.org/10.22271/27069567.2021.v3.i2b.222">10.22271/27069567.2021.v3.i2b.222</a></div>
+</div>
+<div id="ref-Keddar2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">29. </div><div class="csl-right-inline">Keddar. Abstract 5100: Multimodal real world data reveals immunogenomic drivers of acquired and primary resistance to immune checkpoint blockade. <em>Cancer Research</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.1158/1538-7445.am2024-5100">10.1158/1538-7445.am2024-5100</a></div>
+</div>
+<div id="ref-Hussein2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">30. </div><div class="csl-right-inline">Hussein. Getting ready for the European Health Data Space (EHDS): IDERHA’s plan to align with the latest EHDS requirements for the secondary use of health data. <em>Open Research Europe</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.12688/openreseurope.18179.1">10.12688/openreseurope.18179.1</a></div>
+</div>
+<div id="ref-Cuenca2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">31. </div><div class="csl-right-inline">Cuenca. Representación del conocimiento en historia clínica electrónica interoperable: el caso de la Historia Clínica Digital del Sistema Nacional de Salud de España. <em>Scire: representación y organización del conocimiento</em>. Advance online publication 2017. doi:<a href="https://doi.org/10.54886/scire.v23i1.4306">10.54886/scire.v23i1.4306</a></div>
+</div>
+<div id="ref-Impact2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">32. </div><div class="csl-right-inline">IMPaCT-Data, integración de datos médicos para impulsar la ..., fecha de acceso: enero 30, 2026. Advance online publication 2026.</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./Data_Ontology_Architecture_Health_Ecosystem.html" class="pagination-link" aria-label="Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./Health_Information_Architecture_SQL_NoSQL_Vectorial.html" class="pagination-link" aria-label="Arquitectura de la Información en Salud: Análisis Comparativo de Ecosistemas SQL, NoSQL y Vectoriales">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de la Información en Salud: Análisis Comparativo de Ecosistemas SQL, NoSQL y Vectoriales</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

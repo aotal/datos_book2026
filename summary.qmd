@@ -1,0 +1,33 @@
+# Introducción {.unnumbered}
+
+## El Dato como Activo Clínico
+
+Bienvenidos al bloque sobre **Arquitectura y Gobernanza del Dato**. Si la Inteligencia Artificial es el "cerebro" de la nueva medicina, los datos son su sangre. Sin un flujo constante, limpio y seguro de información, la medicina de precisión es imposible.
+
+En la facultad de medicina les enseñaron a palpar un abdomen o auscultar un tórax. En este bloque, aprenderán a "auscultar" la información digital. Descubrirán que el 80% del conocimiento clínico no reside en casillas ordenadas, sino oculto en notas de texto libre, imágenes complejas y señales biológicas ruidosas.
+
+Este módulo no es un curso de informática convencional; es una inmersión en la infraestructura invisible que permite que un hospital funcione. Pasaremos de entender cómo se digitaliza un latido cardíaco a debatir por qué es casi imposible anonimizar un paciente en la era del Big Data.
+
+## Objetivos del Bloque: Estructura, Flujo y Ley
+
+Al finalizar este bloque, dejarán de ver la historia clínica como un simple documento para entenderla como un **ecosistema vivo**.
+
+### 1. La Ontología de la Información
+
+Aprenderán a distinguir los dialectos de la medicina digital. Entenderán por qué una imagen de resonancia (DICOM) y una receta electrónica (FHIR) hablan idiomas distintos y cómo la **Regla del 80/20** determina que la mayor riqueza clínica está en los datos no estructurados (texto narrativo) que son los más difíciles de procesar.
+
+### 2. Ingeniería y Refinamiento
+
+Un modelo de IA es tan bueno como los datos que consume. Analizaremos el **Síndrome DRIP** (Ricos en Datos, Pobres en Información) y cómo transformar datos "sucios" y ruidosos en evidencia clínica válida. Veremos por qué asumir que "falta de dato" equivale a "buena salud" es un error clínico grave.
+
+### 3. Persistencia Políglota
+
+No todos los datos se guardan igual. Descubrirán por qué los datos de facturación viven en tablas rígidas (SQL), mientras que las notas clínicas fluyen en documentos flexibles (NoSQL) y las relaciones genéticas complejas se mapean en **Grafos de Conocimiento**. Introduciremos las **Bases de Datos Vectoriales**, la tecnología clave que permite a la IA buscar por "significado" y no por "palabra clave".
+
+### 4. Interoperabilidad: El Fin de los Silos
+
+El mayor enemigo de la continuidad asistencial es el "Silo de Datos". Estudiaremos cómo el estándar **HL7 FHIR** actúa como el traductor universal que permite que una app de diabetes en el móvil del paciente hable con el servidor del hospital, rompiendo las barreras propietarias.
+
+### 5. Ética y Privacidad en la Era del Big Data
+
+Finalmente, abordaremos la responsabilidad legal. Analizaremos casos reales donde la "anonimización" falló (como el caso del Gobernador Weld) y entenderemos la diferencia crítica entre borrar un nombre (**Seudonimización**) y proteger realmente una identidad. Estudiaremos el **RGPD** y el **Espacio Europeo de Datos de Salud** no como burocracia, sino como salvaguardas de la confianza paciente-médico.

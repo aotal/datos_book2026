@@ -1,0 +1,196 @@
+# Capítulo [@Aviram2025]: El Valor de la Etiqueta (Anotación de Datos)
+
+En la arquitectura de la inteligencia artificial aplicada a la salud, existe una premisa fundamental que a menudo queda ensombrecida por la sofisticación de los modelos de aprendizaje profundo: la calidad del sistema es, en última instancia, un reflejo de la calidad de sus etiquetas. Mientras que en otros dominios del procesamiento de datos el volumen suele compensar la imprecisión, en el ámbito biomédico el error en una etiqueta no es simplemente ruido estadístico, sino una distorsión de la verdad clínica que puede tener consecuencias directas en la seguridad del paciente [@Woodman2023]. Este capítulo aborda la anotación de datos —el proceso de asignar metadatos semánticos o espaciales a la información bruta— como el eslabón crítico que transforma el almacenamiento masivo de datos en conocimiento clínico accionable. La transición hacia una medicina de precisión depende de nuestra capacidad para codificar la experiencia humana en formatos que las máquinas puedan procesar con fidelidad [@Rajkomar2018].
+
+## La crisis de la anotación: El cuello de botella de la IA médica
+
+La actual "era dorada" de la inteligencia artificial en salud se enfrenta a una paradoja estructural conocida como la crisis de la anotación. A pesar de la disponibilidad sin precedentes de datos masivos provenientes de registros electrónicos de salud (EHR), sistemas de archivo y comunicación de imágenes (PACS) y dispositivos portátiles, la inmensa mayoría de esta información carece de las etiquetas necesarias para el aprendizaje supervisado [@httpsdoiorg1048550arxiv230714385]. El aprendizaje supervisado, el paradigma más exitoso en el diagnóstico por imagen y el procesamiento de lenguaje natural clínico, requiere que cada ejemplo de entrenamiento esté acompañado por una "verdad de terreno" (ground truth) validada [@Woodman2023].
+
+Esta falta de datos etiquetados se ha convertido en el principal cuello de botella para la innovación. A diferencia del etiquetado de objetos cotidianos —como identificar peatones en imágenes para vehículos autónomos—, la anotación médica requiere un nivel de especialización que solo poseen profesionales con años de formación académica y clínica [@Aljabri2022]. La interpretación de una resonancia magnética nuclear o la identificación de una displasia en un portaobjetos histológico no son tareas intuitivas; son procesos cognitivos complejos que dependen de la síntesis de conocimientos fisiopatológicos y experiencia visual [@Aviram2025].
+
+### El coste de la experiencia y la paradoja del radiólogo
+
+La dependencia de expertos clínicos para las tareas de etiquetado introduce una barrera económica y operativa masiva. Los radiólogos y patólogos se encuentran entre los profesionales más demandados y costosos del sistema sanitario. En un mercado donde existe una escasez global de estos especialistas —por ejemplo, el Reino Unido reportó un déficit del 33% en su plantilla de radiólogos en 2019—, dedicar su tiempo a etiquetar manualmente miles de imágenes para entrenar un modelo es un uso ineficiente de los recursos humanos [@Rajkomar2018].
+
+::: {.column-margin}
+::: {.callout-note title="La Paradoja de la IA Médica"}
+Para desarrollar una IA que alivie la carga de trabajo de los especialistas, necesitamos que esos mismos especialistas dediquen una gran cantidad de su tiempo a anotar datos [@Rajkomar2018].
+:::
+:::
+
+Esta situación crea lo que algunos analistas denominan un "Catch-22" médico: para desarrollar una IA que alivie la carga de trabajo de los radiólogos, necesitamos que esos mismos radiólogos dediquen una cantidad significativa de su escaso tiempo a anotar datos [@Rajkomar2018]. En proyectos de desarrollo interno, se estima que el etiquetado de datos puede consumir hasta el 80% del tiempo total del proyecto, dejando solo un 20% para el diseño y entrenamiento del modelo [@Rajkomar2018].
+
+| Tipo de Anotador | Coste por Hora (Estimado 2024-2025) | Fiabilidad Diagnóstica | Aplicabilidad |
+| :--- | :--- | :--- | :--- |
+| **Radiólogo Especialista** | $150 - $300+ | Muy Alta | Validación final, casos complejos, patologías raras |
+| **Médico Residente** | $50 - $100 | Alta | Segmentación anatómica, triaje inicial |
+| **Anotador General (No experto)** | $5 - $20 | Baja/Variable | Bounding boxes en estructuras obvias |
+| **Plataformas de Crowdsourcing** | $4 - $12 | Inconsistente | Tareas no médicas, pre-procesamiento masivo |
+
+El uso de personal no experto a través de plataformas de crowdsourcing ha sido explorado como una alternativa de bajo coste, pero su viabilidad en medicina es limitada. Si bien tareas de segmentación visualmente intuitivas pueden ser realizadas por legos tras un entrenamiento básico, la precisión cae drásticamente cuando se requiere discernir matices patológicos sutiles [@Alshehri2023]. La investigación sugiere que el crowdsourcing funciona mejor bajo esquemas gamificados o cuando se combina con la sabiduría de las masas para generar etiquetas de consenso, aunque la "verdad" médica rara vez es una democracia [@Duggan2024].
+
+### Variabilidad inter-observador y ruido en la etiqueta
+
+Un desafío adicional que agrava la crisis de la anotación es que la "verdad de terreno" en medicina es a menudo subjetiva. La variabilidad inter-observador —la discrepancia entre diferentes expertos que evalúan el mismo caso— es una forma intrínseca de ruido de etiqueta que puede degradar el rendimiento del modelo [@Sylolypavan2023]. Esta inconsistencia no siempre se debe a falta de competencia, sino a la naturaleza ambigua de la biología humana y a las diferencias en la formación clínica [@Sylolypavan2023].
+
+::: {.callout-caution title="La Subjetividad de la Verdad Médica"}
+La inconsistencia entre expertos no siempre es falta de competencia; refleja la ambigüedad inherente de la biología humana. Ignorar este desacuerdo lleva a modelos que convergen hacia realidades arbitrarias [@Sylolypavan2023].
+:::
+
+| Especialidad / Tarea | Nivel de Acuerdo (Kappa de Fleiss/Cohen) | Interpretación del Acuerdo |
+| :--- | :--- | :--- |
+| **Diagnóstico de Neumonía (Rayos X)** | 0.085 | Casi nulo |
+| **Psiquiatría (Trastorno Depresivo)** | 0.28 [@Carse2019]. | Pobre |
+| **Patología (Lesiones de Mama)** | 0.35 [@Griot2025]. | Justo |
+| **Cuidados Intensivos (Estado del paciente)** | 0.38 [@Chen2024]. | Justo |
+| **Radiología (Hallazgos en TAC)** | 0.40 - 0.60 [@Luo2025]. | Moderado |
+
+Cuando los expertos no están de acuerdo, el modelo de IA recibe señales contradictorias durante el entrenamiento. Si se ignora esta inconsistencia, el sistema puede converger hacia una versión arbitraria de la realidad, perdiendo su utilidad clínica [@Sylolypavan2023]. Las estrategias actuales para mitigar este efecto incluyen el uso de comités de adjudicación, donde un tercer experto senior resuelve los desacuerdos, o el desarrollo de arquitecturas de aprendizaje que pueden manejar explícitamente la incertidumbre de las etiquetas [@Aviram2025].
+
+## Taxonomías y Ontologías: El marco semántico de la salud
+
+La anotación de datos médicos no consiste simplemente en dibujar cajas en imágenes o resaltar palabras en textos; es un proceso de mapeo de la realidad fenotípica hacia un marco semántico estandarizado. Sin un lenguaje común, las etiquetas generadas en una institución serían incomprensibles para los sistemas de otra, anulando la posibilidad de crear modelos generalizables [@Cartagena2015]. Las ontologías y taxonomías proporcionan la gramática y el vocabulario necesarios para esta estructuración [@Fung2005].
+
+### SNOMED CT: El estándar de oro de la terminología clínica
+
+La Nomenclatura Sistematizada de Medicina - Términos Clínicos (SNOMED CT) es la terminología clínica más completa y multilingüe del mundo. Su diseño está orientado específicamente para ser utilizado en el registro clínico electrónico, proporcionando una estructura jerárquica que permite capturar datos con una granularidad exquisita [@Cartagena2015].
+
+::: {.callout-important title="Razonamiento Terminológico"}
+SNOMED CT permite que un sistema entienda que una anotación de "hepatitis B" es, por definición, una "patología hepática", facilitando el razonamiento de la IA sobre datos estructurados [@Fung2005].
+:::
+
+A diferencia de las clasificaciones simples, SNOMED CT se basa en una lógica de descripción que permite la post-coordinación de conceptos. Esto significa que un anotador puede combinar términos básicos para describir una situación clínica única (por ejemplo, "dolor agudo" + "en el brazo izquierdo" + "causado por quemadura"). Para la IA, esta estructura es vital porque permite el razonamiento terminológico: el sistema puede entender que una anotación de "hepatitis B" es, por definición, un tipo de "enfermedad infecciosa" y una "patología hepática", incluso si esas etiquetas no se aplicaron explícitamente [@Fung2005].
+
+{{< video https://www.youtube.com/watch?v=Eqx21OSrGU0 >}}
+Figura V1: Introducción a SNOMED CT y su importancia en la estandarización de etiquetas clínicas.
+
+### CIE-10 (ICD-10): Clasificación para propósitos estadísticos y de reembolso
+
+Mientras que SNOMED CT se utiliza para la documentación clínica directa, la Clasificación Internacional de Enfermedades (CIE-10 o ICD-10) es el estándar global para la notificación de salud, la epidemiología y, crucialmente, el reembolso financiero. En el proceso de anotación, es común realizar mapeos entre ambos sistemas [@Cartagena2015].
+
+El algoritmo I-MAGIC (Interactive Map-Assisted Generation of ICD Codes) es un ejemplo de cómo la anotación semántica puede automatizarse parcialmente. Al codificar una lista de problemas en SNOMED CT, el sistema utiliza reglas lógicas y el contexto del paciente (edad, género, comorbilidades) para sugerir los códigos CIE-10 correspondientes más probables [@Cartagena2015]. Esta interoperabilidad semántica es la que permite que los modelos de IA entrenados en datos clínicos puedan ser validados frente a bases de datos administrativas masivas [@Cartagena2015].
+
+### UMLS y el problema de la sinonimia
+
+El Sistema de Lenguaje Médico Unificado (UMLS) no es una terminología única, sino un metatesauro que integra más de 150 fuentes de vocabulario diferentes. Su función primordial en la anotación de datos es resolver la sinonimia y la ambigüedad [@Fung2005].
+
+En medicina, una misma entidad puede nombrarse de múltiples formas: "infarto de miocardio", "ataque al corazón" y "AMI" (acute myocardial infarction). El UMLS asigna a todos estos términos un Concept Unique Identifier (CUI), permitiendo que los modelos de procesamiento de lenguaje natural (NLP) traten términos distintos como el mismo concepto fundamental [@Fung2005]. Sin esta integración, un anotador humano y un sistema automático podrían estar hablando de lo mismo utilizando etiquetas diferentes, lo que fragmentaría el conjunto de datos de entrenamiento [@He2018].
+
+## Herramientas y técnicas para la anotación de imágenes médicas
+
+El ecosistema de herramientas para la anotación de imágenes ha evolucionado desde simples editores de dibujo hacia plataformas complejas que integran visualización 3D, algoritmos de segmentación semiautomática y soporte nativo para el estándar DICOM [@Hasan2024].
+
+### 3D Slicer: El motor de la investigación académica
+
+3D Slicer se ha consolidado como la plataforma de referencia para la informática de imágenes médicas en el entorno académico. Es un software de código abierto, altamente extensible mediante módulos y scripts de Python, lo que permite a los investigadores implementar flujos de trabajo de anotación personalizados [@Hasan2024].
+
+Su fortaleza radica en la versatilidad. Permite realizar anotaciones en múltiples planos (axial, sagital, coronal) simultáneamente, lo cual es esencial para segmentar estructuras complejas como tumores cerebrales o vasos sanguíneos [@Hasan2024]. Sin embargo, su principal desventaja es una curva de aprendizaje pronunciada y una interfaz de usuario que puede resultar abrumadora para clínicos que no están familiarizados con el procesamiento de imágenes [@Seyderhelm2025].
+
+### ITK-SNAP: Especialización en segmentación 3D
+
+A diferencia del enfoque generalista de 3D Slicer, ITK-SNAP se diseñó con un objetivo único: facilitar la segmentación manual y semiautomática de estructuras anatómicas en 3D. Es especialmente valorado por su implementación del algoritmo "Snake" o contornos activos [@Hasan2024].
+
+El flujo de trabajo con el método Snake en ITK-SNAP sigue una secuencia lógica de cuatro pasos que optimiza el tiempo del experto:
+1.  **Definición de la región de interés**: El usuario selecciona una caja de delimitación que rodea la estructura.
+2.  **Pre-segmentación**: El sistema genera un mapa de probabilidad basado en la intensidad de los píxeles o en la detección de bordes.
+3.  **Inicialización de burbujas**: El usuario coloca pequeñas esferas dentro de la estructura que actuarán como semillas.
+4.  **Evolución del contorno**: El software expande las burbujas utilizando una lógica de nivel de conjunto (level-set) hasta que encuentran los límites definidos en la pre-segmentación [@Tincopa2022].
+
+Este enfoque permite que un radiólogo segmente una estructura compleja en minutos, una tarea que llevaría horas si se realizara corte a corte de forma manual [@Tincopa2022].
+
+### VGG Image Annotator (VIA) y el auge de las herramientas web
+
+Para proyectos que no requieren la profundidad tridimensional de la tomografía o la resonancia magnética —como la dermatología, la oftalmología o la patología digital—, herramientas basadas en la web como VIA ofrecen una alternativa ágil. VIA es un software extremadamente ligero, escrito en HTML y JavaScript, que se ejecuta directamente en el navegador sin necesidad de instalación [@Aljabri2022].
+
+| Característica | 3D Slicer | ITK-SNAP | VGG Image Annotator (VIA) |
+| :--- | :--- | :--- | :--- |
+| **Arquitectura** | Escritorio (Modular) | Escritorio (Específica) | Web (Ligera) |
+| **Soporte DICOM** | Nativo Completo | Nativo Completo | Limitado (Requiere conversión) |
+| **Segmentación 3D** | Manual y Semiautomática | Semiautomática (Snake) | No disponible |
+| **Anotación de Vídeo** | Limitada | No disponible | Nativa |
+| **Curva de Aprendizaje** | Muy Alta | Media | Muy Baja |
+
+## Técnicas de anotación de texto: NER en informes médicos
+
+El valor de la anotación no se limita a los píxeles; los informes clínicos en texto libre contienen una riqueza de información diagnóstica que a menudo permanece inaccesible para los sistemas automáticos. El Reconocimiento de Entidades Nombradas (NER - Named Entity Recognition) es la técnica fundamental para estructurar este caos textual [@Chang2024].
+
+### Identificación de conceptos y mapeo ontológico
+
+En el NER médico, el objetivo es identificar menciones de fármacos, dosis, síntomas, hallazgos anatómicos y procedimientos dentro de una oración. Esta tarea es notablemente más difícil que el NER genérico debido a la complejidad del lenguaje médico y la prevalencia de la negación y la incertidumbre [@Aviram2025]. Un sistema de anotación de texto debe ser capaz de distinguir entre "el paciente presenta tos" y "el paciente niega tener tos", una distinción semántica que cambia radicalmente el significado de la etiqueta [@Aviram2025].
+
+El proceso de anotación de texto suele seguir un esquema de dos pasos:
+1.  **Detección de Spans**: Identificar la secuencia de caracteres que corresponden a una entidad (por ejemplo, "Aspirina 100mg").
+2.  **Normalización de Conceptos**: Vincular ese fragmento de texto a un código único en una ontología como SNOMED CT o RxNorm [@Cunningham2019].
+
+## Aprendizaje Activo (Active Learning): La estrategia de eficiencia
+
+Ante la imposibilidad de anotar manualmente todos los datos disponibles, el Aprendizaje Activo (Active Learning) propone un cambio de paradigma: en lugar de que el humano trabaje para la IA, el algoritmo indica al humano en qué datos debe centrar su esfuerzo [@Wang2024].
+
+::: {.column-margin}
+::: {.callout-warning title="Duda Epistémica vs. Aleatoria"}
+Es vital distinguir si el modelo duda por falta de conocimiento (epistémica) o por ruido en la imagen (aleatoria), dirigiendo al experto solo hacia la primera [@Sharma2016].
+:::
+:::
+
+### Estrategias de muestreo de incertidumbre
+
+La técnica más común en el aprendizaje activo es el muestreo de incertidumbre. El modelo evalúa los datos no etiquetados y solicita la intervención de un experto para aquellos casos en los que no puede realizar una predicción con confianza [@Sharma2016]. Existen tres métricas principales para cuantificar esta incertidumbre:
+1.  **Least Confidence (Menor Confianza)**: Se seleccionan las muestras cuya clase predicha tiene la probabilidad más baja.
+2.  **Margin Sampling (Muestreo de Margen)**: Se eligen las muestras donde la diferencia entre la clase más probable y la segunda más probable es mínima. Esto identifica ejemplos que están cerca de la frontera de decisión [@Wang2025].
+3.  **Entropy Sampling (Muestreo de Entropía)**: Se utiliza la fórmula de la entropía de Shannon para medir el grado de duda del modelo sobre todas las clases posibles [@Wang2025].
+
+Los sistemas avanzados de aprendizaje activo, como los implementados en la plataforma MONAI Label, utilizan técnicas como el Monte Carlo Dropout o las Test Time Augmentations para estimar la incertidumbre epistémica y dirigir al radiólogo hacia casos que realmente expandirán el conocimiento del algoritmo [@httpsdoiorg1048550arxiv250103914].
+
+{{< video https://www.youtube.com/watch?v=3HTh2dqZqew >}}
+Figura V2: Entrenamiento y anotación mediante Aprendizaje Activo utilizando MONAI Label.
+
+## Integración técnica: DICOM y HL7 FHIR en el proceso de anotación
+
+Para que las anotaciones tengan validez clínica y operativa, deben ser almacenadas y transmitidas utilizando estándares de interoperabilidad. El uso de formatos propietarios para las etiquetas es una de las causas principales de la fragmentación de datos en salud [@Cunningham2019].
+
+### El estándar DICOM para la representación espacial
+
+En el mundo de las imágenes, el estándar DICOM (Digital Imaging and Communications in Medicine) define varios objetos para almacenar anotaciones. Los DICOM Structured Reports (SR) se utilizan para capturar mediciones cuantitativas y observaciones cualitativas vinculadas a coordenadas específicas [@Karras2019]. Por otro lado, los DICOM Segmentation Objects (SEG) permiten almacenar máscaras de bits que definen el contorno exacto de una estructura, preservando la resolución espacial y la orientación del estudio original [@Tincopa2022].
+
+### HL7 FHIR: Transportando la etiqueta al EHR
+
+Mientras DICOM domina la imagen, HL7 FHIR (Fast Healthcare Interoperability Resources) es el lenguaje de la información clínica. En la última versión (R5), el recurso ImagingSelection se ha convertido en la pieza clave para representar anotaciones [@Imagingselection2026].
+
+Un recurso ImagingSelection puede contener:
+*   **imageRegion2D**: Coordenadas (x, y) que definen puntos, polilíneas o círculos en una imagen específica.
+*   **imageRegion3D**: Coordenadas (x, y, z) en milímetros referenciadas al sistema de coordenadas del paciente.
+*   **segmentNumber**: Una referencia a un segmento específico dentro de un archivo DICOM SEG [@Imagingselection2026].
+
+| Recurso FHIR | Función en la Anotación | Elemento Clave |
+| :--- | :--- | :--- |
+| **ImagingSelection** | Define la región física o espacial | imageRegion3D, coordinate |
+| **Observation** | Captura el significado clínico del hallazgo | code (LOINC/SNOMED), value |
+| **Provenance** | Registra quién o qué creó la anotación | agent (Software o Médico), occurred |
+| **DiagnosticReport** | Agrupa todas las anotaciones de un estudio | result, conclusion |
+
+## El modelo Human-in-the-loop: Gobernanza y colaboración
+
+El concepto de "Human-in-the-loop" (humano en el ciclo) no es solo una técnica de optimización, sino un requisito ético y de gobernanza en la medicina. En este modelo, la IA no opera de forma autónoma, sino que actúa como una extensión de la capacidad humana, donde el experto clínico mantiene la supervisión final sobre el proceso de etiquetado y decisión [@Griot2025].
+
+### Sistemas de supervisión y auditoría
+
+Un sistema "Physician-in-the-loop" bien diseñado permite a los clínicos auditar y modificar las salidas de la IA de forma fluida. Esto es vital para la transparencia y la explicabilidad de los modelos [@Griot2025]. En lugar de que el radiólogo dicte un informe desde cero, la IA puede proponer un informe estructurado basado en sus propias anotaciones, y el médico simplemente lo refina. Este enfoque ha demostrado reducir el agotamiento profesional (burnout) al automatizar las tareas repetitivas y permitir que el facultativo se centre en el razonamiento clínico complejo [@PriceII2025].
+
+### Estudios de caso y resultados clínicos reales
+
+La implementación de flujos de trabajo con humanos en el ciclo ha arrojado resultados tangibles en diversas instituciones de salud.
+
+| Institución | Aplicación de IA | Impacto Reportado |
+| :--- | :--- | :--- |
+| **Clínica Mayo** | Integración en Flujo Radiológico | Mejora en la eficiencia operativa y toma de decisiones |
+| **Fundação Instituto (Brasil)** | Triage de Rayos X de Tórax | Reducción del tiempo de respuesta a 2 minutos |
+| **Sistema Nacional de Salud (UK)** | Detección de Fracturas | Ahorro significativo de tiempo en urgencias |
+| **Hospital KMC (India)** | Optimización de Flujo de CT | Incremento de 20-30 pacientes/día [@Luo2025]. |
+
+Estudios recientes de la Universidad de Harvard sugieren que el impacto de la IA varía según el médico: mientras que algunos mejoran significativamente su precisión con asistencia de IA, otros pueden ver su rendimiento degradado si confían ciegamente en anotaciones automáticas erróneas [@Inkpen2020]. Esto subraya la importancia de una formación continua sobre el uso de herramientas de anotación y la necesidad de una vigilancia constante sobre el "drift" o deriva de los datos [@Inkpen2020].
+
+## Conclusiones: El futuro de la anotación de datos en salud
+
+La anotación de datos médicos ha dejado de ser una tarea técnica secundaria para convertirse en el núcleo estratégico del desarrollo de la salud digital. La "crisis de la anotación" no se resolverá simplemente contratando más expertos, sino mediante una síntesis inteligente de herramientas avanzadas, estándares de interoperabilidad y estrategias de aprendizaje activo [@Woodman2023].
+
+El valor de la etiqueta reside en su capacidad para actuar como puente entre la observación clínica y el procesamiento computacional. A medida que avanzamos hacia modelos fundacionales en medicina —grandes modelos de lenguaje y visión entrenados en datos multimodales—, la necesidad de anotaciones de altísima calidad será aún más crítica para ajustar estos sistemas a nichos clínicos específicos [@Chang2024]. La verdadera democratización de la inteligencia artificial en salud vendrá de nuestra capacidad para hacer que el proceso de captura de la experiencia médica sea tan fluido y estandarizado como el propio acto médico. El futuro pertenece a los sistemas que no solo aprenden de los datos, sino que respetan y amplifican la sabiduría codificada en cada etiqueta clínica [@Griot2025].

@@ -1,0 +1,136 @@
+# Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato
+
+Si el dato crudo es el "petróleo" de la inteligencia artificial moderna, la ingeniería de características (feature engineering) es la refinería que lo transforma en combustible utilizable. En el dominio de la salud, este proceso no es meramente técnico, sino profundamente clínico y ético. 
+
+{{< video https://www.youtube.com/watch?v=Bg3CjiJ67Cc >}}
+Figura V1: Transformación de datos crudos en predicciones precisas mediante ingeniería de características.
+
+Un modelo predictivo es tan bueno como la representación de los datos que lo alimentan. Este capítulo desglosa las técnicas avanzadas para limpiar, imputar y transformar datos biomédicos heterogéneos, abordando desde la variabilidad de las señales fisiológicas hasta los sesgos ocultos en los registros electrónicos de salud (EHR). Se explora cómo el aprendizaje profundo está desplazando la ingeniería manual hacia el aprendizaje de representación (representation learning), pero subraya por qué el conocimiento del dominio médico sigue siendo insustituible para evitar modelos espurios.
+
+## Limpieza de Datos y Manejo de Valores Atípicos (Outliers)
+
+La primera línea de defensa contra un modelo de IA defectuoso es una limpieza de datos rigurosa. En medicina, los valores atípicos pueden ser errores de artefacto o señales críticas de una patología extrema. Distinguirlos es vital [@Data2026].
+
+::: {.column-margin}
+::: {.callout-note title="Outliers: ¿Artefacto o Clínica?"}
+Un outlier en salud puede ser un error de sensor o una emergencia médica. La decisión de eliminarlo debe basarse en el conocimiento fisiológico y no solo en criterios estadísticos rígidos.
+:::
+:::
+
+### Tipología de Errores en Datos Clínicos
+
+1.  **Errores de Unidad**: Un clásico en la informática médica. Un sistema registra la altura en centímetros (175) y otro en metros (1.75). Si no se normalizan, un modelo podría interpretar a un paciente como un gigante o una persona diminuta [@Pak2024].
+2.  **Artefactos Fisiológicos**: En un electrocardiograma (ECG), un movimiento brusco del paciente puede generar un pico de voltaje que simula una arritmia ventricular. Algoritmos de filtrado de paso banda y técnicas de descomposición modal empírica (EMD) son necesarios para aislar la señal cardíaca real del ruido muscular [@Malik2022].
+3.  **Datos Imposibles**: Un registro de temperatura corporal de 300°C o una presión arterial sistólica de -20 mmHg. Estos deben ser detectados mediante reglas de rango basadas en la fisiología humana (ej. temperatura válida entre 35°C y 43°C, salvo casos de hipotermia severa controlada) [@Data2026].
+
+### Estrategias de Detección
+
+La identificación precisa de estos valores, como se detalla en la **@fig-outlier-detection**, permite limpiar el dataset sin comprometer la integridad clínica del modelo.
+
+::: {.column-body-outset}
+![Figura 1: Métodos estadísticos (Z-Score e IQR) para la identificación de anomalías y artefactos en datos clínicos.](images/outlier_detection.png){#fig-outlier-detection}
+:::
+
+*   **Método Z-Score**: Identifica valores que se alejan más de 3 desviaciones estándar de la media. Útil para distribuciones gaussianas normales (como la altura en una población sana), pero peligroso en parámetros con distribuciones de "cola larga" como los costos hospitalarios o los niveles de dímero-D en pacientes COVID-19 [@Baykal2024].
+*   **Rango Intercuartílico (IQR)**: Más robusto ante valores extremos. Se definen como outliers aquellos puntos que caen por debajo de Q1 - 1.5*IQR o por encima de Q3 + 1.5*IQR [@Baykal2024].
+*   **Isolation Forests**: Un algoritmo de aprendizaje no supervisado eficaz para detectar anomalías en espacios de alta dimensión, como identificar un perfil de laboratorio "raro" que no encaja con ninguna patología conocida estándar [@MaryShyni2023].
+
+## El Problema de los Datos Faltantes (Missing Data)
+
+En un EHR, la ausencia de evidencia no es evidencia de ausencia. Que no haya un registro de glucosa no significa que el paciente tenga glucosa normal; significa que no se midió [@Feng2019]. 
+
+::: {.callout-caution title="La Ausencia de Registro no es Normalidad"}
+Ignorar el motivo de la falta de un dato (mecanismo MNAR) puede llevar a modelos que asumen que la falta de pruebas equivale a buena salud, introduciendo sesgos graves en la predicción de riesgos.
+:::
+
+Entender el mecanismo de la pérdida es crucial para elegir la estrategia de imputación correcta.
+
+### Mecanismos de Ausencia
+
+1.  **MCAR (Missing Completely At Random)**: La falta del dato no tiene relación con el estado del paciente. Ejemplo: una muestra de sangre se derramó en el laboratorio. Es el escenario ideal pero el menos frecuente [@Wells2013].
+2.  **MAR (Missing At Random)**: La probabilidad de falta depende de otros datos observados. Ejemplo: es menos probable que se registre la presión arterial en pacientes jóvenes y sanos que acuden por una fractura, en comparación con pacientes hipertensos conocidos [@Wells2013].
+3.  **MNAR (Missing Not At Random)**: La falta depende del valor mismo que falta. Ejemplo: un paciente con depresión severa puede no responder a cuestionarios de salud mental precisamente debido a su apatía. Ignorar este mecanismo introduce sesgos graves [@Wells2013].
+
+### Estrategias de Imputación Avanzada
+
+La selección de la estrategia más adecuada depende del mecanismo de ausencia, como se ilustra en el árbol de decisión de la **@fig-imputation-flow**.
+
+::: {.column-body-outset}
+![Figura 2: Árbol de decisión para la selección de estrategias de imputación basadas en el mecanismo de ausencia.](images/imputation_flow.png){#fig-imputation-flow}
+:::
+
+| Método | Descripción | Ventajas/Desventajas | Caso de Uso en Salud |
+| :--- | :--- | :--- | :--- |
+| **Imputación por Media/Mediana** | Reemplazar el nulo por el promedio poblacional. | **Desventaja**: Reduce artificialmente la varianza y distorsiona las correlaciones [@Feng2019]. | Solo para variables auxiliares de bajo impacto en MCAR. |
+| **LOCF (Last Observation Carried Forward)** | Usar el último valor conocido del paciente. | **Ventaja**: Refleja la inercia fisiológica. **Riesgo**: Asume estabilidad en condiciones agudas [@Amin2017]. | Series temporales de signos vitales en UCI estable. |
+| **MICE (Multiple Imputation by Chained Equations)** | Crea múltiples datasets imputados basados en regresiones de otras variables. | **Ventaja**: Captura la incertidumbre de la imputación. **Desventaja**: Computacionalmente costoso [@DhilsathFathima2021]. | Estudios epidemiológicos con variables complejas interrelacionadas. |
+| **KNN Imputation** | Busca los "k" pacientes más similares y promedia sus valores. | **Ventaja**: No asume una distribución lineal. **Desventaja**: Lento en Big Data [@Chan2025]. | Rellenar datos de laboratorio faltantes basados en fenotipos similares. |
+| **GAIN (Generative Adversarial Imputation Nets)** | Usa una GAN donde el generador intenta imputar y el discriminador intenta detectar qué datos son reales o imputados [@Erman2025]. | **Ventaja**: Estado del arte en precisión. Preserva la distribución real [@Erman2025]. | Datasets masivos para entrenamiento de Deep Learning. |
+
+{{< video https://www.youtube.com/watch?v=KWrZ59nLLSg >}}
+Figura V2: Técnicas avanzadas de imputación para mitigar el impacto de los datos faltantes en salud.
+
+## Ingeniería de Características Específica del Dominio
+
+Más allá de limpiar, la ingeniería de características busca crear nuevas variables que capturen mejor la fisiología subyacente [@Zhou2025].
+
+### Datos Tabulares (EHR)
+
+*   **Índice de Comorbilidad de Charlson**: En lugar de usar 20 columnas binarias para enfermedades individuales, se calcula un score único que pondera la gravedad (ej. SIDA tiene más peso que diabetes no complicada). Esto reduce la dimensionalidad y mejora la predicción de mortalidad [@Soos2025].
+*   **Variables de Tiempo**: "Tiempo desde la última admisión" o "Frecuencia de visitas en el último año" son predictores más potentes de reingreso que el diagnóstico en sí mismo [@Sohrabi2019].
+
+### Señales Temporales (Series de Tiempo)
+
+*   **Dominio de la Frecuencia**: Transformar un ECG del dominio del tiempo (voltaje vs tiempo) al dominio de la frecuencia mediante la Transformada Rápida de Fourier (FFT) para analizar la variabilidad de la frecuencia cardíaca (HRV), un biomarcador clave de estrés autonómico [@Gallardo2022].
+*   **Entropía de Muestra**: Medir la complejidad o "caos" de una señal. Una señal cardíaca demasiado regular puede indicar patología (pérdida de adaptabilidad fisiológica) [@Amarantidis2019].
+
+### Imágenes Médicas (Radiómica)
+
+La radiómica extrae características cuantitativas invisibles al ojo humano, como se representa en el proceso de la **@fig-radiomics-extraction**.
+
+::: {.column-body-outset}
+![Figura 3: Proceso de extracción radiómica: transformando imágenes en características cuantitativas de textura y forma.](images/radiomics_extraction.png){#fig-radiomics-extraction}
+:::
+
+*   **Características de Primer Orden**: Histograma de intensidades (media, asimetría, curtosis del tumor) [@Gillies2016].
+*   **Características de Textura (Segundo Orden)**: Matriz de Co-ocurrencia de Niveles de Gris (GLCM). Mide la homogeneidad o el contraste local, útil para diferenciar tumores benignos (homogéneos) de malignos (heterogéneos) [@Vujasinovic2015].
+*   **Características de Forma**: Compacidad, esfericidad y volumen fractal del tumor [@Gillies2016].
+
+## Sesgo Algorítmico y Equidad (Fairness)
+
+El preprocesamiento es el punto donde se introducen o se amplifican los sesgos sociales. Si un modelo se entrena con datos históricos de un sistema de salud que ha discriminado sistemáticamente a una minoría, la IA aprenderá y automatizará esa discriminación [@Algorithmic2026].
+
+::: {.callout-warning title="Automatización de la Discriminación Histórica"}
+Si un dataset refleja discriminación histórica (ej. menor gasto en minorías), el modelo aprenderá a infravalorar la necesidad médica de esos grupos si el costo se usa como proxy de salud [@obermeyer2019dissecting].
+:::
+
+### Fuentes de Sesgo en el Preprocesamiento
+
+1.  **Sesgo de Representación**: Si un dataset de dermatología contiene un 90% de imágenes de piel clara, el modelo tendrá un rendimiento pobre en pieles oscuras, aumentando el riesgo de falsos negativos en diagnósticos de melanoma [@Skin2026].
+2.  **Sesgo de Etiqueta (Label Bias)**: Usar el "costo sanitario" como proxy (sustituto) de la "necesidad médica" es un error fundacional. Un estudio famoso en *Science* (Obermeyer et al., 2019) mostró que un algoritmo infravaloraba la gravedad de pacientes negros porque, a igual nivel de enfermedad, gastaban menos dinero en salud debido a barreras de acceso. Al corregir la etiqueta objetivo de "costo" a "biomarcadores de enfermedad", el sesgo se redujo significativamente [@obermeyer2019dissecting].
+
+### Técnicas de Mitigación
+
+*   **Re-weighting (Reponderación)**: Asignar mayor peso en la función de pérdida a los ejemplos de grupos minoritarios durante el entrenamiento [@Mitigation2026].
+*   **Adversarial De-biasing**: Entrenar el modelo con una "cabeza" adversaria que intenta predecir el atributo protegido (ej. raza o género) a partir de las características latentes. El objetivo es que el modelo principal aprenda características predictivas de la enfermedad pero "ciegas" al atributo protegido [@Kiani2025].
+*   **Fairness through Awareness**: Incluir explícitamente el atributo protegido en el modelo para poder ajustar las predicciones y garantizar la equidad estadística (ej. igualar las tasas de falsos positivos entre grupos) [@Gmez2025].
+
+## Normalización y Estandarización
+
+Las redes neuronales convergen más rápido y mejor si los datos están en una escala similar.
+*   **Min-Max Scaling**: Escala los datos a un rango [0, 1]. Muy sensible a outliers. Útil para imágenes (píxeles 0-255) [@SurendraKumarReddyKoduru2022].
+*   **Z-Score Standardization**: Centra los datos en 0 con desviación estándar de 1. Preferible para la mayoría de algoritmos de Machine Learning (SVM, Regresión Logística, Redes Neuronales) ya que maneja mejor los outliers que Min-Max [@SurendraKumarReddyKoduru2022].
+
+## Datos Sintéticos: La Nueva Frontera
+
+Cuando los datos reales son escasos o demasiado sensibles para compartir (privacidad), la generación de datos sintéticos mediante GANs (Generative Adversarial Networks) o Modelos de Difusión ofrece una solución [@Sharma2025].
+
+::: {.column-margin}
+::: {.callout-important title="Datos Sintéticos y el RGPD"}
+Sistemas como SynTEG (Synthetic Twin Electronic HR Generation) pueden crear cohortes de pacientes virtuales que mantienen las propiedades estadísticas y correlaciones de la población real (ej. prevalencia de diabetes aumenta con la edad) sin corresponder a ningún individuo real, permitiendo compartir datos para investigación abierta sin violar el RGPD [@AbdelKhalek2025].
+:::
+:::
+
+## Conclusión
+
+La ingeniería de características en salud es un acto de traducción: traduce la complejidad biológica y los procesos clínicos a un lenguaje matemático. No es un paso puramente mecanicista; requiere una supervisión clínica constante. Asumir que un valor faltante es cero o que el costo equivale a salud son decisiones de preprocesamiento con profundas implicaciones éticas. En la era del Deep Learning, aunque las redes pueden aprender sus propias características, la preparación cuidadosa de los datos, la imputación consciente y la auditoría de sesgos siguen siendo los pilares de una IA médica segura, justa y eficaz.

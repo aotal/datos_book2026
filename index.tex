@@ -1,0 +1,4069 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode,linktoc=all,pdfwindowui,pdfview=FitBH,pdfstartview=FitB}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  spanish,
+  12pt,
+  B5paper,
+  DIV=11,
+  numbers=noendperiod,
+  oneside]{scrreprt}
+\usepackage{xcolor}
+\usepackage[top=35mm,left=20mm,right=20mm,bottom=35mm,headsep=10mm,heightrounded]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{4}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{ragged2e}
+\usepackage{tocbibind}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % Limpiar todos los campos de encabezado y pie de página
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+\renewcommand{\headrulewidth}{1pt} % Eliminar la línea de separación del encabezado % Configuración del encabezado izquierdo con la imagen
+\fancyhead[L]{\vfill \includegraphics[width=3cm]{header_s.png}}
+\fancyhead[R]{\vfill \leftmark}
+\lfoot{\includegraphics[width=15cm]{footer.png}}
+\rfoot{\thepage}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{sidenotes}{}{\usepackage{sidenotes}}
+\@ifpackageloaded{marginnote}{}{\usepackage{marginnote}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital},
+  pdfauthor={Antonio Otal Palacín},
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema
+de Salud Digital}
+\author{Antonio Otal Palacín}
+\date{febrero 2026}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Tabla de contenidos}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\listoffigures
+\listoftables
+
+\bookmarksetup{startatroot}
+
+\chapter*{Índice}\label{uxedndice}
+\addcontentsline{toc}{chapter}{Índice}
+
+\markboth{Índice}{Índice}
+
+\section*{Módulo 1: Fundamentos y Fisiología de la IA
+Generativa}\label{muxf3dulo-1-fundamentos-y-fisiologuxeda-de-la-ia-generativa}
+\addcontentsline{toc}{section}{Módulo 1: Fundamentos y Fisiología de la
+IA Generativa}
+
+\markright{Módulo 1: Fundamentos y Fisiología de la IA Generativa}
+
+Este módulo establece las bases teóricas, explicando el cambio de
+paradigma desde los sistemas que ``clasifican'' datos a los que
+``generan'' conocimiento.
+
+\begin{itemize}
+\item
+  1.1. De la Inteligencia Discriminativa a la Generativa: Diferencias
+  entre modelos clásicos (como XGBoost) y LLMs.
+\item
+  1.2. Anatomía Técnica I - Tokenización: Cómo el modelo ``digiere'' el
+  vocabulario médico complejo (BPE y MedTPE).
+\item
+  1.3. Anatomía Técnica II - Mecanismos de Atención: La capacidad de
+  procesar dependencias a larga distancia en historias clínicas.
+\item
+  1.4. Inferencia y Temperatura: El control estocástico entre la
+  creatividad y la precisión factual.
+\item
+  1.5. Integración de Datos Estructurados: Desafíos al procesar tablas y
+  valores numéricos con modelos de lenguaje.
+\end{itemize}
+
+\section*{Módulo 2: Ingeniería de Prompts y Arquitectura
+Transformer}\label{muxf3dulo-2-ingenieruxeda-de-prompts-y-arquitectura-transformer}
+\addcontentsline{toc}{section}{Módulo 2: Ingeniería de Prompts y
+Arquitectura Transformer}
+
+\markright{Módulo 2: Ingeniería de Prompts y Arquitectura Transformer}
+
+Una inmersión profunda en cómo interactuar con el modelo (``hablarle'')
+y entender su estructura interna mediante analogías clínicas.
+
+\begin{itemize}
+\item
+  2.1. Anatomía del Transformer: Encoder vs.~Decoder y la analogía de la
+  ``Sesión Clínica'' para explicar el mecanismo de \emph{Multi-Head
+  Attention}.
+\item
+  2.2. Protocolos de Interacción (Prompting):
+
+  \begin{itemize}
+  \item
+    Zero-shot vs.~Few-shot:* La importancia de dar ejemplos.
+  \item
+    Chain-of-Thought (CoT):* Paradojas y riesgos en notas clínicas
+    ruidosas.
+  \item
+    Estrategia ``Summarize-then-Diagnose'':* El enfoque de dos pasos
+    para reducir errores.
+  \end{itemize}
+\item
+  2.3. Arquitecturas Híbridas y Uso de Herramientas: Vision Transformers
+  (ViT) en patología y sistemas \emph{Nested Tool Calling} (MeNTi) para
+  cálculos precisos.
+\end{itemize}
+
+\section*{Módulo 3: Sistemas Clínicos Avanzados (RAG y
+Fine-Tuning)}\label{muxf3dulo-3-sistemas-cluxednicos-avanzados-rag-y-fine-tuning}
+\addcontentsline{toc}{section}{Módulo 3: Sistemas Clínicos Avanzados
+(RAG y Fine-Tuning)}
+
+\markright{Módulo 3: Sistemas Clínicos Avanzados (RAG y Fine-Tuning)}
+
+Este módulo técnico aborda cómo especializar los modelos y conectarlos a
+fuentes de verdad para uso hospitalario real.
+
+\begin{itemize}
+\item
+  3.1. RAG (Retrieval-Augmented Generation): El paradigma del ``Examen a
+  Libro Abierto'' para superar la memoria estática y las alucinaciones.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Embeddings y Espacios Vectoriales: La matemática detrás de la
+    búsqueda semántica clínica.
+  \end{itemize}
+\item
+  3.2. Fine-Tuning (Ajuste Fino): La analogía de la ``Residencia
+  Médica'' para la especialización del comportamiento.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Eficiencia con LoRA: Adaptación de modelos sin reentrenamiento
+    masivo.
+  \end{itemize}
+\item
+  3.3. Grafos de Conocimiento (Knowledge Graphs): Estructurando la
+  verdad médica mediante lógica determinista y tripletas.
+\item
+  3.4. Matriz de Decisión: Cuándo usar RAG vs.~Fine-Tuning en el
+  hospital.
+\end{itemize}
+
+\section*{Módulo 4: Infraestructura Crítica y
+Despliegue}\label{muxf3dulo-4-infraestructura-cruxedtica-y-despliegue}
+\addcontentsline{toc}{section}{Módulo 4: Infraestructura Crítica y
+Despliegue}
+
+\markright{Módulo 4: Infraestructura Crítica y Despliegue}
+
+Enfocado en la ingeniería de sistemas, interoperabilidad y gobernanza de
+datos necesaria para operar LLMs a escala.
+
+\begin{itemize}
+\item
+  4.1. Model Context Protocol (MCP): El nuevo estándar de
+  interoperabilidad (``USB-C de la IA'') para conectar LLMs con
+  servidores FHIR.
+\item
+  4.2. Infraestructura de Hardware: Análisis de costos y beneficios
+  entre Nube (Cloud) y Local (On-Premise/Edge).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Cuantización:} Ejecución de modelos en dispositivos con
+    recursos limitados.
+  \end{itemize}
+\item
+  4.3. Validación Clínica Avanzada: Más allá de las métricas de PNL.
+  Marcos de evaluación como CLEVER y MedHELM.
+\item
+  4.4. Privacidad y Seguridad: Estrategias de ``Air-Gap'', cumplimiento
+  de HIPAA/GDPR y soberanía del dato.
+\end{itemize}
+
+\section*{Módulo 5: Ética, Sesgos y
+Seguridad}\label{muxf3dulo-5-uxe9tica-sesgos-y-seguridad}
+\addcontentsline{toc}{section}{Módulo 5: Ética, Sesgos y Seguridad}
+
+\markright{Módulo 5: Ética, Sesgos y Seguridad}
+
+El módulo final sobre los riesgos existenciales y prácticos, y el futuro
+del rol médico.
+
+\begin{itemize}
+\item
+  5.1. Alucinaciones y Confabulaciones: Taxonomía de errores (centrados
+  en datos vs.~razonamiento) y el problema de las citas falsas.
+\item
+  5.2. Sesgos Algorítmicos: Cómo los datos históricos actúan como
+  ``teratógenos digitales'' y perpetúan inequidades (Caso Obermeyer).
+\item
+  5.3. El Factor Humano: Responsabilidad legal, el concepto de
+  ``Human-in-the-Loop'' y el peligro del \emph{Sesgo de Automatización}.
+\item
+  5.4. Conclusión: Hacia el modelo del ``Médico Aumentado''.
+\end{itemize}
+
+\bookmarksetup{startatroot}
+
+\chapter*{Introducción}\label{introducciuxf3n}
+\addcontentsline{toc}{chapter}{Introducción}
+
+\markboth{Introducción}{Introducción}
+
+\section*{La Nueva Sintaxis de la
+Medicina}\label{la-nueva-sintaxis-de-la-medicina}
+\addcontentsline{toc}{section}{La Nueva Sintaxis de la Medicina}
+
+\markright{La Nueva Sintaxis de la Medicina}
+
+Bienvenidos al bloque sobre \textbf{Grandes Modelos de Lenguaje (LLMs)}.
+Si la invención del estetoscopio permitió ``escuchar'' la patología
+interna y la resonancia magnética nos permitió ``verla'', la
+Inteligencia Artificial Generativa nos ofrece, por primera vez, una
+herramienta capaz de ``leer'' y ``sintetizar'' la complejidad de la
+información médica a una escala sobrehumana.
+
+Históricamente, la informática médica ha sido un contenedor pasivo: un
+lugar donde almacenamos datos. Sin embargo, estamos presenciando un
+cambio ontológico fundamental: el tránsito de la \textbf{IA
+Discriminativa} (que solo sabe clasificar: \emph{¿Es esto cáncer?
+Sí/No}) a la \textbf{IA Generativa} (que sabe construir: \emph{Redacta
+el informe, justifica el diagnóstico y resume la historia clínica}).
+
+Este bloque no trata sobre cómo usar un chatbot para hacer tareas
+administrativas. Trata sobre comprender la anatomía y fisiología de una
+nueva clase de ``organismo digital'' que pronto será inseparable de su
+práctica clínica: el \textbf{Transformer}.
+
+\section*{Objetivos del Bloque: Del Prompt a la
+Arquitectura}\label{objetivos-del-bloque-del-prompt-a-la-arquitectura}
+\addcontentsline{toc}{section}{Objetivos del Bloque: Del Prompt a la
+Arquitectura}
+
+\markright{Objetivos del Bloque: Del Prompt a la Arquitectura}
+
+El objetivo de este módulo no es convertirles en ingenieros de software,
+sino en \textbf{arquitectos de soluciones clínicas}. Un médico del siglo
+XXI debe saber diferenciar cuándo una IA está ``alucinando'' un dato y
+cuándo está razonando correctamente. Para ello, desglosaremos la ``caja
+negra'' de la IA utilizando el lenguaje que ustedes ya dominan: la
+clínica.
+
+A lo largo de este curso, exploraremos cinco dimensiones críticas:
+
+\subsection*{Fundamentos: La Fisiología del
+Modelo}\label{fundamentos-la-fisiologuxeda-del-modelo}
+\addcontentsline{toc}{subsection}{Fundamentos: La Fisiología del Modelo}
+
+Entenderán que los modelos no ``piensan'' como nosotros; calculan
+probabilidades. Analizaremos cómo el modelo fragmenta el lenguaje médico
+mediante la \textbf{Tokenización} (similar a diseccionar un tejido en
+células) y cómo el mecanismo de \textbf{Atención} le permite conectar un
+síntoma en la página 1 de la historia clínica con un diagnóstico en la
+página 50, superando las limitaciones de la memoria humana. Veremos por
+qué un modelo discriminativo es como un patólogo (clasifica), mientras
+que uno generativo es como un cirujano reconstructivo (crea).
+
+\subsection*{Ingeniería de Prompts: La Semiótica
+Computacional}\label{ingenieruxeda-de-prompts-la-semiuxf3tica-computacional}
+\addcontentsline{toc}{subsection}{Ingeniería de Prompts: La Semiótica
+Computacional}
+
+Aprenderán a ``interrogar'' al modelo con la misma precisión con la que
+realizan una anamnesis. Estudiaremos la paradoja del
+\textbf{Chain-of-Thought (Cadena de Pensamiento)}: por qué pedirle al
+modelo que ``piense paso a paso'' es útil en matemáticas, pero puede ser
+contraproducente en notas clínicas ruidosas, y cómo la estrategia de
+``Resumir y luego Diagnosticar'' mimetiza el razonamiento clínico
+experto.
+
+\subsection*{Arquitecturas Avanzadas: RAG y
+Fine-Tuning}\label{arquitecturas-avanzadas-rag-y-fine-tuning}
+\addcontentsline{toc}{subsection}{Arquitecturas Avanzadas: RAG y
+Fine-Tuning}
+
+Responderemos a la pregunta más común en los hospitales: \emph{¿Cómo
+evitamos que la IA invente datos?} Utilizaremos dos analogías centrales
+para entender las soluciones técnicas:
+
+\begin{itemize}
+\item
+  \textbf{RAG (Retrieval-Augmented Generation):} Es el equivalente al
+  \textbf{``Examen a Libro Abierto''}. El modelo no memoriza, sino que
+  consulta una biblioteca confiable en tiempo real.
+\item
+  \textbf{Fine-Tuning (Ajuste Fino):} Es el equivalente a la
+  \textbf{``Residencia Médica''}. Tomamos un modelo generalista y lo
+  especializamos intensivamente en una disciplina (ej. Cardiología) para
+  que aprenda la ``jerga'' y el comportamiento experto.
+\end{itemize}
+
+\subsection*{Infraestructura Crítica: El Sistema Nervioso
+Digital}\label{infraestructura-cruxedtica-el-sistema-nervioso-digital}
+\addcontentsline{toc}{subsection}{Infraestructura Crítica: El Sistema
+Nervioso Digital}
+
+La IA no vive en el vacío. Introduciremos el \textbf{Model Context
+Protocol (MCP)}, el nuevo estándar que actúa como el ``donante
+universal'' (tipo O negativo) de los datos, permitiendo conectar la IA
+con la Historia Clínica Electrónica (FHIR) de manera segura y
+estandarizada. Discutiremos la soberanía de los datos: ¿Cuándo es seguro
+usar la nube y cuándo necesitamos un ``campo estéril'' (Air-Gapped) para
+proteger la privacidad del paciente?.
+
+\subsection*{Ética y Seguridad: El Guardián
+Humano}\label{uxe9tica-y-seguridad-el-guardiuxe1n-humano}
+\addcontentsline{toc}{subsection}{Ética y Seguridad: El Guardián Humano}
+
+Finalmente, abordaremos los riesgos letales. Estudiaremos las
+\textbf{alucinaciones médicas} (invención de hechos plausibles) y los
+\textbf{sesgos algorítmicos} que actúan como ``teratógenos digitales'',
+deformando la equidad en salud desde el entrenamiento del modelo.
+Analizaremos el peligro del \textbf{Sesgo de Automatización}, donde el
+médico, fatigado, acepta la opinión de la IA como un ``sello de goma'',
+renunciando a su juicio crítico.
+
+\section*{Hacia el Médico Aumentado}\label{hacia-el-muxe9dico-aumentado}
+\addcontentsline{toc}{section}{Hacia el Médico Aumentado}
+
+\markright{Hacia el Médico Aumentado}
+
+La visión de este curso es clara: la IA no está aquí para reemplazarlos,
+sino para liberarlos de la carga cognitiva del procesamiento de datos,
+permitiéndoles volver a la esencia de la medicina: la conexión humana y
+el juicio ético.
+
+Sin embargo, para llegar a ser un \textbf{Médico Aumentado}, primero
+deben dominar la herramienta. La tecnología avanza exponencialmente,
+pero la seguridad del paciente sigue siendo su responsabilidad
+inquebrantable. Comencemos a entender cómo funciona su nuevo copiloto.
+
+\bookmarksetup{startatroot}
+
+\chapter{El Ecosistema de Datos en Salud: Arquitectura y
+Transformación}\label{el-ecosistema-de-datos-en-salud-arquitectura-y-transformaciuxf3n}
+
+La industria de la salud está experimentando una metamorfosis digital
+sin precedentes, impulsada por una explosión en la generación de datos
+que redefine la práctica médica, la investigación y la gestión
+sanitaria. Entender este ecosistema no es solo una cuestión de
+tecnología, sino de comprender cómo la información fluye, se almacena y
+se transforma en valor clínico. Este informe analiza la arquitectura
+actual de los datos en salud, desde su volumen y velocidad hasta los
+desafíos de calidad y las soluciones de infraestructura emergentes.
+
+\section{Evolución del Volumen de Datos: De Exabytes a
+Zettabytes}\label{evoluciuxf3n-del-volumen-de-datos-de-exabytes-a-zettabytes}
+
+El crecimiento de los datos en salud es exponencial. Se estima que el
+volumen global de datos de atención médica aumenta a una tasa compuesta
+anual (CAGR) del 36\%, superando a sectores como el financiero o el
+manufacturero\textsuperscript{\citeproc{ref-Exponential2026}{1}}. La
+magnitud de este crecimiento, que nos lleva de Gigabytes a Zettabytes,
+se visualiza en la \textbf{Figura~\ref{fig-data-scale}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/data_scale.png}}
+
+}
+
+\caption{\label{fig-data-scale}Figura 1: Escala comparativa del volumen
+de datos en salud, proyectando el crecimiento hacia la era del
+Zettabyte.}
+
+\end{figure}%
+
+Para el año 2025, se proyecta que el volumen total de datos de salud
+alcanzará los 10 zettabytes (1 zettabyte = 1 billón de
+gigabytes)\textsuperscript{\citeproc{ref-Exponential2026}{1}}.
+
+\marginnote{\begin{footnotesize}
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{La Obsolescencia del Conocimiento}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, left=2mm]
+
+En 1950, el conocimiento médico se duplicaba cada 50 años. En 2020, este
+tiempo se redujo a solo 73
+días\textsuperscript{\citeproc{ref-Harness2026}{2}}. Esta velocidad hace
+que el apoyo de la IA sea indispensable para la práctica clínica.
+
+\end{tcolorbox}
+
+\end{footnotesize}}
+
+Esta avalancha de información presenta desafíos logísticos y
+computacionales masivos. Si en 2010 la duplicación del conocimiento
+médico ocurría cada 3.5 años, en 2020 este tiempo se redujo a 73
+días\textsuperscript{\citeproc{ref-Harness2026}{2}}. Esto significa que
+un estudiante de medicina que comienza su carrera hoy se enfrentará a un
+corpus de conocimiento que se habrá multiplicado varias veces antes de
+que se gradúe, haciendo humanamente imposible mantenerse al día sin el
+apoyo de sistemas de inteligencia
+artificial\textsuperscript{\citeproc{ref-Harness2026}{2}}.
+
+\url{https://www.youtube.com/watch?v=PRvU7oBptUM} Figura V1:
+Introducción a la explosión del Big Data y sus implicaciones en la
+infraestructura moderna.
+
+\subsection{Motores de la Explosión de
+Información}\label{motores-de-la-explosiuxf3n-de-informaciuxf3n}
+
+Tres factores principales impulsan este crecimiento:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Genómica y Medicina de Precisión}: La secuenciación de un solo
+  genoma humano puede generar hasta 200 gigabytes de datos crudos. Con
+  iniciativas poblacionales que buscan secuenciar a millones de
+  personas, la genómica se está convirtiendo en una de las fuentes de
+  datos más voluminosas del
+  planeta\textsuperscript{\citeproc{ref-Lukhele2025}{3}}.
+\item
+  \textbf{Imagenología Médica Avanzada}: La transición de radiografías
+  2D a tomografías computarizadas (CT) volumétricas, resonancias
+  magnéticas (MRI) funcionales y patología digital (donde una sola
+  imagen de biopsia puede pesar varios gigabytes) ha multiplicado la
+  carga de almacenamiento en los
+  hospitales\textsuperscript{\citeproc{ref-Hamlomo2025}{4}}.
+\item
+  \textbf{Internet de las Cosas Médicas (IoMT)}: Dispositivos vestibles
+  (wearables), sensores implantables y monitores remotos generan flujos
+  continuos de telemetría (frecuencia cardíaca, glucosa, actividad) que
+  requieren arquitecturas de ingestión de datos en tiempo
+  real\textsuperscript{\citeproc{ref-Majeed2023}{5}}.
+\end{enumerate}
+
+\section{El Problema del ``Dirty Data'' y el Síndrome
+DRIP}\label{el-problema-del-dirty-data-y-el-suxedndrome-drip}
+
+A pesar de la abundancia de datos, la industria sufre paradójicamente de
+una escasez de información accionable. Este fenómeno se conoce como el
+síndrome DRIP (Data Rich, Information
+Poor)\textsuperscript{\citeproc{ref-Strategies2026}{6}}. El reto de
+transformar estos datos caóticos en información valiosa se ilustra en el
+embudo de interoperabilidad de la
+\textbf{Figura~\ref{fig-interoperability-funnel}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/interoperability_funnel.png}}
+
+}
+
+\caption{\label{fig-interoperability-funnel}Figura 2: El embudo de la
+interoperabilidad: transformando datos caóticos en información clínica
+accionable.}
+
+\end{figure}%
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-caution-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-caution-color}{\faFire}\hspace{0.5em}{El Síndrome DRIP}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-caution-color!10!white, left=2mm]
+
+Las organizaciones están inundadas de datos, pero carecen de capacidad
+para extraer insights significativos debido a la mala calidad y la falta
+de estandarización\textsuperscript{\citeproc{ref-Strategies2026}{6}}.
+
+\end{tcolorbox}
+
+Las organizaciones de salud están inundadas de datos, pero carecen de la
+capacidad para extraer insights significativos debido a la mala calidad
+de los mismos. Los ``datos sucios'' (incompletos, inexactos, duplicados
+o no estandarizados) cuestan a la industria de salud de EE. UU. más de
+300 mil millones de dólares al
+año\textsuperscript{\citeproc{ref-Ghiassi2019}{7}}. Un paciente puede
+tener su nombre escrito de tres formas diferentes en tres departamentos
+del mismo hospital, lo que impide la consolidación de su historial y
+pone en riesgo la seguridad del paciente mediante errores de medicación
+o diagnósticos
+duplicados\textsuperscript{\citeproc{ref-Ghiassi2019}{7}}.
+
+\subsection{Interoperabilidad y Estándares: El Lenguaje
+Común}\label{interoperabilidad-y-estuxe1ndares-el-lenguaje-comuxfan}
+
+La fragmentación de los datos en ``silos'' propietarios ha sido
+históricamente el mayor obstáculo para la continuidad de la
+atención\textsuperscript{\citeproc{ref-PeeyushKhandelwal2025}{8}}. La
+solución reside en la adopción de estándares de interoperabilidad:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{HL7 (Health Level Seven) y FHIR (Fast Healthcare
+  Interoperability Resources)}: FHIR ha revolucionado el intercambio de
+  datos clínicos al utilizar tecnologías web modernas (API RESTful,
+  JSON) para permitir que diferentes sistemas informáticos hablen el
+  mismo idioma\textsuperscript{\citeproc{ref-Bodenreider2018}{9}}.
+  Permite, por ejemplo, que una aplicación móvil de diabetes envíe datos
+  de glucosa directamente al registro electrónico del hospital del
+  médico\textsuperscript{\citeproc{ref-Ohlsen2024}{10}}.
+\item
+  \textbf{DICOM (Digital Imaging and Communications in Medicine)}: Es el
+  estándar universal para el manejo, almacenamiento e impresión de
+  información de imágenes médicas, garantizando que una resonancia hecha
+  en un equipo Siemens pueda ser visualizada en una estación de trabajo
+  GE\textsuperscript{\citeproc{ref-Dicom2026}{11}}.
+\item
+  \textbf{SNOMED CT y LOINC}: Son vocabularios controlados que
+  estandarizan el significado clínico. LOINC se especializa en códigos
+  de laboratorio (asegurando que ``Hemoglobina'' tenga el mismo código
+  en todos los laboratorios), mientras que SNOMED CT cubre diagnósticos,
+  procedimientos y hallazgos clínicos con una estructura ontológica
+  polijerárquica\textsuperscript{\citeproc{ref-Bodenreider2018}{9}}.
+\end{itemize}
+
+\section{Machine Learning: Hitos y Lecciones Aprendidas (El Caso de IBM
+Watson)}\label{machine-learning-hitos-y-lecciones-aprendidas-el-caso-de-ibm-watson}
+
+La inteligencia artificial prometió transformar la salud mediante el
+aprendizaje automático (Machine Learning), pero la historia temprana
+está marcada por expectativas infladas y fracasos costosos. Un caso de
+estudio crítico es el de \textbf{IBM Watson for Oncology}, un proyecto
+que tras una inversión masiva de 62 millones de dólares, no logró
+integrarse rutinariamente en la
+clínica\textsuperscript{\citeproc{ref-Billion2026}{12}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-warning-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{El Límite de la IA: Datos No Curados}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-warning-color!10!white, left=2mm]
+
+Watson tuvo dificultades críticas para procesar notas clínicas no
+estructuradas y la jerga médica de la vida real, demostrando que la IA
+no puede aprender de datos no
+curados\textsuperscript{\citeproc{ref-Billion2026}{12}}.
+
+\end{tcolorbox}
+
+Las lecciones de este fracaso son fundamentales para la arquitectura de
+datos actual: 1. \textbf{La IA no puede aprender de datos no curados}:
+Watson tuvo dificultades para procesar las notas clínicas no
+estructuradas y la jerga médica compleja de los registros reales, a
+diferencia de los casos de libro de texto con los que fue entrenado
+inicialmente\textsuperscript{\citeproc{ref-Billion2026}{12}}. 2.
+\textbf{Contexto Local vs.~Evidencia Global}: Las recomendaciones de
+tratamiento de Watson, basadas a menudo en guías estadounidenses, no
+siempre eran aplicables en otros países con diferentes fármacos
+aprobados o protocolos locales, como se vio en implementaciones en
+Dinamarca\textsuperscript{\citeproc{ref-Billion2026}{12}}. 3.
+\textbf{Caja Negra}: Los médicos desconfiaban de las recomendaciones de
+``caja negra'' donde la IA no podía explicar el razonamiento detrás de
+una sugerencia de
+tratamiento\textsuperscript{\citeproc{ref-Watson2026}{13}}.
+
+Hoy en día, el enfoque ha cambiado hacia una ``IA centrada en los
+datos'' (Data-Centric AI), donde el énfasis se pone en mejorar la
+calidad de los datos de entrenamiento antes de refinar los
+algoritmos\textsuperscript{\citeproc{ref-httpsdoiorg1048550arxiv250110555}{14}}.
+
+\url{https://www.youtube.com/watch?v=DIhWurJYNkE} Figura V2: Análisis
+crítico de los fallos en proyectos de IA de alto nivel como IBM Watson
+Health.
+
+\section{Gestión de Datos Moderna: La Arquitectura Data
+Lakehouse}\label{gestiuxf3n-de-datos-moderna-la-arquitectura-data-lakehouse}
+
+Para superar las limitaciones de los almacenes de datos tradicionales
+(Data Warehouses) y de los lagos de datos (Data Lakes), ha surgido la
+arquitectura \textbf{Data Lakehouse}, cuya estructura de tres capas se
+detalla en la \textbf{Figura~\ref{fig-lakehouse-structure}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/lakehouse_structure.png}}
+
+}
+
+\caption{\label{fig-lakehouse-structure}Figura 3: Arquitectura unificada
+Data Lakehouse, combinando la flexibilidad del Data Lake con el rigor
+del Data Warehouse.}
+
+\end{figure}%
+
+El Lakehouse combina lo mejor de ambos mundos: * Mantiene el
+almacenamiento de bajo costo y la flexibilidad para guardar datos no
+estructurados (imágenes, texto) de los Data
+Lakes\textsuperscript{\citeproc{ref-Lakehouse2026}{15}}. * Añade la capa
+de gestión, transacciones ACID (Atomicidad, Consistencia, Aislamiento,
+Durabilidad) y calidad de datos de los Data
+Warehouses\textsuperscript{\citeproc{ref-Lakehouse2026}{15}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Ventajas del Data Lakehouse}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-important-color!10!white, left=2mm]
+
+Esta arquitectura elimina la necesidad de duplicar datos, permitiendo
+tanto reportes administrativos SQL como entrenamiento nativo de modelos
+de Machine Learning sobre un único
+repositorio\textsuperscript{\citeproc{ref-Lakehouse2026}{15}}.
+
+\end{tcolorbox}
+
+Plataformas como Databricks o Snowflake permiten a los hospitales
+ingerir datos en tiempo real, ejecutar análisis de SQL clásicos para
+reportes administrativos y, sobre los mismos datos, entrenar modelos de
+Machine Learning para predecir reingresos o sepsis, eliminando la
+necesidad de duplicar los datos en sistemas
+separados\textsuperscript{\citeproc{ref-Lakehouse2026}{15}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Característica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Data Warehouse
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Data Lake
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Data Lakehouse
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Tipo de Datos} & Estructurados (SQL) & Todos (Estructurados + No
+estructura.) & Todos \\
+\textbf{Costo de Almacenamiento} & Alto & Bajo & Bajo \\
+\textbf{Calidad de Datos} & Alta (Curada) & Baja (Cruda) & Alta (Curada
+y validada) \\
+\textbf{Usuarios Principales} & Analistas de Negocio & Científicos de
+Datos & Ambos \\
+\textbf{Soporte IA/ML} & Limitado & Nativo & Nativo y Optimizado \\
+\end{longtable}
+
+\section{Conclusión}\label{conclusiuxf3n}
+
+La arquitectura Data Lakehouse es el cimiento sobre el cual se
+construirán los próximos sistemas de salud cognitiva, permitiendo una
+visión de 360 grados del paciente que integra clínica, genómica y
+determinantes sociales en una visión unificada del paciente.
+
+\bookmarksetup{startatroot}
+
+\chapter{Arquitectura y Ontología de los Datos en el Ecosistema de la
+Salud
+Digital}\label{arquitectura-y-ontologuxeda-de-los-datos-en-el-ecosistema-de-la-salud-digital}
+
+La práctica de la medicina contemporánea ha trascendido el acto clínico
+físico para convertirse en una disciplina impulsada por la información.
+En este contexto, el dato biomédico no es simplemente un subproducto de
+la atención, sino un activo estratégico cuya estructura, estandarización
+y flujo determinan la eficacia de los sistemas de salud modernos. La
+informática biomédica y la ciencia de datos en salud se enfrentan al
+reto de gestionar una explosión informativa que crece a un ritmo
+estimado del 47\% anual, impulsada por la proliferación de dispositivos
+médicos, registros electrónicos y tecnologías de imagen de alta
+resolución\textsuperscript{\citeproc{ref-2024}{16}}. Esta vasta
+acumulación de conocimiento digital se manifiesta en una tipología
+heterogénea que abarca desde registros numéricos discretos hasta
+complejas señales bioeléctricas y narrativas clínicas ambiguas.
+
+\section{Tipologías de Datos Médicos: La Dicotomía entre Estructura y
+Narrativa}\label{tipologuxedas-de-datos-muxe9dicos-la-dicotomuxeda-entre-estructura-y-narrativa}
+
+La clasificación fundamental de los datos en salud se divide entre datos
+estructurados y no estructurados. Esta distinción no es solo técnica,
+sino que define el potencial de análisis y la carga computacional
+necesaria para extraer conocimiento. Los datos estructurados son
+aquellos que se ajustan a un modelo predefinido y se almacenan en campos
+específicos de bases de datos relacionales, como los resultados de
+laboratorio (valores numéricos y unidades), constantes vitales (presión
+arterial, temperatura) y códigos diagnósticos estandarizados
+(ICD-10)\textsuperscript{\citeproc{ref-2024}{16}}. Estos datos permiten
+una recuperación inmediata y una agregación estadística sencilla,
+facilitando la identificación de conflictos de medicación o la
+monitorización de tendencias
+poblacionales\textsuperscript{\citeproc{ref-2024}{16}}.
+
+Sin embargo, el ecosistema sanitario se rige por la denominada ``regla
+del 80/20'', la cual establece que aproximadamente el 80\% de la
+información clínica se genera en formato no
+estructurado\textsuperscript{\citeproc{ref-carter2019managing}{17}}.
+
+\marginnote{\begin{footnotesize}
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{La Regla del 80/20}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, left=2mm]
+
+Aproximadamente el 80\% de la información clínica se genera en formato
+no estructurado\textsuperscript{\citeproc{ref-carter2019managing}{17}}.
+Esta información reside en notas de evolución, resúmenes de alta,
+informes de radiología y descripciones de anatomía
+patológica\textsuperscript{\citeproc{ref-2024}{16}}.
+
+\end{tcolorbox}
+
+\end{footnotesize}}
+
+Esta información reside en notas de evolución, resúmenes de alta,
+informes de radiología y descripciones de anatomía
+patológica\textsuperscript{\citeproc{ref-2024}{16}}. Aunque estos datos
+son los más difíciles de procesar automáticamente, contienen la
+narrativa más rica y el contexto esencial para el juicio clínico,
+capturando matices que los sistemas de ``marcar casillas'' omiten, como
+la gravedad subjetiva de un síntoma o los determinantes sociales de la
+salud de un paciente\textsuperscript{\citeproc{ref-2024}{16}}.
+
+\subsection{Desafíos en la Extracción de Valor de Datos No
+Estructurados}\label{desafuxedos-en-la-extracciuxf3n-de-valor-de-datos-no-estructurados}
+
+La dificultad técnica de trabajar con texto libre clínico radica en la
+ambigüedad lingüística y la falta de metainformación estandarizada.
+Mientras que un nivel de glucosa es un dato atómico vinculado a una
+unidad (mg/dL), una nota clínica puede estar plagada de jerga local,
+abreviaturas ambiguas y variaciones en la descripción de
+síntomas\textsuperscript{\citeproc{ref-Unstructured2026a}{18}}. Por
+ejemplo, un mismo fenómeno neurológico puede ser descrito de formas
+divergentes por diferentes especialistas, lo que dificulta la
+vinculación de datos y el fenotipado
+preciso\textsuperscript{\citeproc{ref-Sedlakova2022}{19}}.
+
+La transformación de este volumen de información en datos accionables
+requiere técnicas avanzadas de Procesamiento de Lenguaje Natural (NLP).
+Las canalizaciones (pipelines) de NLP modernas deben realizar tareas
+complejas como el Reconocimiento de Entidades Nombradas (NER), la
+clasificación de secciones y el análisis de contexto para determinar si
+un síntoma mencionado en una nota está presente, ausente o es una
+sospecha\textsuperscript{\citeproc{ref-Unstructured2026a}{18}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Característica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Datos Estructurados
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Datos No Estructurados
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Formato} & Campos predefinidos, tablas relacionales & Texto
+libre, imágenes, señales, video \\
+\textbf{Almacenamiento} & Bases de datos SQL & Almacenes de objetos,
+sistemas de archivos \\
+\textbf{Ejemplos} & Resultados de laboratorio, códigos ICD-10 & Notas de
+evolución, informes de patología \\
+\textbf{Análisis} & Estadístico directo, SQL & NLP, Visión por
+computador, Deep Learning \\
+\textbf{Volumen} & Relativamente bajo, crecimiento lineal & Masivo (80\%
+del total), crecimiento exponencial \\
+\textbf{Valor Clínico} & Cuantitativo, tendencias claras & Contexto
+narrativo, razonamiento médico \\
+\end{longtable}
+
+El impacto de estas tecnologías se observa en la extracción de estadios
+tumorales a partir de informes de patología quirúrgica. Estudios han
+demostrado que el uso de pipelines de NLP, como el sistema Leo, puede
+alcanzar precisiones superiores al 0.90 en la extracción de categorías
+T, N y M de la clasificación TNM, superando la capacidad de extracción
+manual en términos de
+escalabilidad\textsuperscript{\citeproc{ref-mille2021automated}{20}}.
+Sin embargo, la falta de generalizabilidad entre instituciones sigue
+siendo un obstáculo crítico, ya que las variaciones en las prácticas de
+redacción clínica pueden degradar el rendimiento de los modelos
+entrenados en un solo
+centro\textsuperscript{\citeproc{ref-Sedlakova2022}{19}}.
+
+\section{El Estándar DICOM: Arquitectura del Dato
+Semiestructurado}\label{el-estuxe1ndar-dicom-arquitectura-del-dato-semiestructurado}
+
+En el dominio de la imagenología médica, el estándar DICOM (Digital
+Imaging and Communications in Medicine) es la referencia universal.
+DICOM no es meramente un formato de imagen; es un protocolo de red y una
+arquitectura de datos que garantiza que la imagen nunca se separe de la
+información del
+paciente\textsuperscript{\citeproc{ref-Quesque2024}{21}}. Se clasifica
+como un dato semiestructurado porque, si bien contiene una estructura de
+encabezado rígida con metadatos, el cuerpo del archivo alberga datos de
+píxeles binarios de gran tamaño y complejidad.
+
+\subsection{Arquitectura Técnica y Estructura de
+Archivo}\label{arquitectura-tuxe9cnica-y-estructura-de-archivo}
+
+Un objeto de datos DICOM se construye a partir de un conjunto de
+elementos de datos (Data Elements), cada uno identificado por una
+etiqueta (Tag) compuesta por un número de grupo y un número de elemento
+(p.~ej., 0010,0010 para el nombre del
+paciente)\textsuperscript{\citeproc{ref-Basic2026}{22}}. Esta
+arquitectura, ilustrada en la
+\textbf{Figura~\ref{fig-architecture-dicom}}, asegura la integridad
+entre la clínica y la imagen.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/architecture_dicom.png}}
+
+}
+
+\caption{\label{fig-architecture-dicom}Figura 1: Representación
+isométrica de la arquitectura de un archivo DICOM, integrando metadatos
+y datos de píxeles.}
+
+\end{figure}%
+
+La arquitectura de un archivo DICOM (Parte 10 del estándar) incluye: 1.
+\textbf{File Preamble}: Un bloque de 128 bytes que permite la
+compatibilidad con visualizadores de propósito general. 2. \textbf{DICOM
+Prefix}: Los 4 bytes que contienen la cadena ``DICM'', confirmando que
+el archivo cumple con el estándar. 3. \textbf{File Meta Information}:
+Contiene elementos cruciales como la Sintaxis de Transferencia (Transfer
+Syntax), que define el tipo de compresión y la codificación de bytes
+(Little vs.~Big Endian)\textsuperscript{\citeproc{ref-Basic2026}{22}}.
+4. \textbf{Data Set}: Una secuencia ordenada de elementos que contienen
+la información demográfica, técnica y los píxeles de la imagen.
+
+Cada elemento de datos puede usar una Representación de Valor (VR)
+explícita o implícita. En la VR explícita, el tipo de dato (p.~ej., DA
+para fecha, LO para cadena larga) se incluye en el archivo, mientras que
+en la implícita, el receptor debe consultar un diccionario estándar para
+interpretar el valor\textsuperscript{\citeproc{ref-Basic2026}{22}}.
+
+\subsection{Jerarquía de Información
+DICOM}\label{jerarquuxeda-de-informaciuxf3n-dicom}
+
+DICOM organiza los datos en una jerarquía de cuatro niveles, lo que
+permite una gestión eficiente en los Sistemas de Archivo y Comunicación
+de Imágenes (PACS)\textsuperscript{\citeproc{ref-Dicom2026a}{23}}:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nivel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Identificador (UID)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Paciente} & La entidad biológica que recibe la atención. &
+Patient ID \\
+\textbf{Estudio} & Un procedimiento de imagen específico (p.~ej., TAC de
+abdomen) en una fecha dada. & Study Instance UID \\
+\textbf{Serie} & Subconjunto del estudio (p.~ej., fase arterial vs.~fase
+venosa). & Series Instance UID \\
+\textbf{Instancia} & La imagen individual o ``rebanada'' (slice) de un
+volumen 3D. & SOP Instance UID \\
+\end{longtable}
+
+Esta estructura asegura que cada imagen sea autocontenida. El encabezado
+incluye metadatos exhaustivos sobre los parámetros de adquisición
+(dimensiones, tamaño del vóxel, tiempo de repetición), lo que permite a
+los algoritmos de ciencia de datos reconstruir volúmenes espaciales con
+precisión milimétrica\textsuperscript{\citeproc{ref-Imaging2026}{24}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-warning-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Riesgo de Privacidad (PHI)}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-warning-color!10!white, left=2mm]
+
+Esta riqueza de metadatos incrustados facilita la fuga involuntaria de
+información protegida (PHI), lo que requiere procesos de
+de-identificación rigurosos que modifiquen o eliminen etiquetas
+específicas según el estándar DICOM PS
+3\textsuperscript{\citeproc{ref-Imaging2026}{24}}. Anexo E antes de su
+uso en investigación\textsuperscript{\citeproc{ref-Edrn2026}{25}}.
+
+\end{tcolorbox}
+
+Sin embargo, esta riqueza de metadatos incrustados facilita la fuga
+involuntaria de información protegida (PHI), lo que requiere procesos de
+de-identificación rigurosos que modifiquen o eliminen etiquetas
+específicas según el estándar DICOM PS
+3\textsuperscript{\citeproc{ref-Imaging2026}{24}}. Anexo E antes de su
+uso en investigación\textsuperscript{\citeproc{ref-Edrn2026}{25}}.
+
+\url{https://www.youtube.com/watch?v=uIy2Zp0QDSU} Figura V1:
+Introducción técnica al estándar DICOM y su importancia en la radiología
+moderna.
+
+\section{Datos de Señales y Series Temporales
+Bioeléctricas}\label{datos-de-seuxf1ales-y-series-temporales-bioeluxe9ctricas}
+
+Los datos de señales (ECG, EEG, EMG) representan una categoría única
+debido a su naturaleza continua y su alta frecuencia de muestreo. Estos
+datos capturan fenómenos fisiológicos dinámicos que no pueden ser
+representados por valores discretos simples.
+
+\subsection{Especificaciones Técnicas y Retos de
+Adquisición}\label{especificaciones-tuxe9cnicas-y-retos-de-adquisiciuxf3n}
+
+La calidad de una señal biomédica está determinada por la frecuencia de
+muestreo y la resolución de la cuantificación. Para comprender el
+proceso de digitalización de estas ondas, consulte la
+\textbf{Figura~\ref{fig-signal-digitization}}. Para evitar el aliasing,
+según el teorema de Nyquist-Shannon, la frecuencia de muestreo debe ser
+al menos el doble de la frecuencia máxima de la señal de interés.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/signal_digitization.png}}
+
+}
+
+\caption{\label{fig-signal-digitization}Figura 2: Proceso de
+digitalización de señales biomédicas (muestreo y cuantización) para su
+almacenamiento en formato EDF.}
+
+\end{figure}%
+
+En electrofisiología avanzada, se emplean frecuencias de hasta 32 kHz
+por canal con una resolución de 24
+bits\textsuperscript{\citeproc{ref-Brinkmann2009}{26}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-caution-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-caution-color}{\faFire}\hspace{0.5em}{Escalabilidad de Infraestructura}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-caution-color!10!white, left=2mm]
+
+El volumen de datos generado es masivo: un sistema de 32 kHz y 18 bits
+de resolución genera aproximadamente 3 terabytes de datos
+diarios\textsuperscript{\citeproc{ref-Brinkmann2009}{26}}. Un registro
+clínico típico de una semana para un solo paciente puede requerir 23
+terabytes de espacio en
+disco\textsuperscript{\citeproc{ref-Brinkmann2009}{26}}. Este volumen
+impone una carga significativa sobre la infraestructura de
+almacenamiento.
+
+\end{tcolorbox}
+
+El volumen de datos generado es masivo: un sistema de 32 kHz y 18 bits
+de resolución genera aproximadamente 3 terabytes de datos
+diarios\textsuperscript{\citeproc{ref-Brinkmann2009}{26}}. Un registro
+clínico típico de una semana para un solo paciente puede requerir 23
+terabytes de espacio en
+disco\textsuperscript{\citeproc{ref-Brinkmann2009}{26}}. Este volumen
+impone una carga significativa sobre la infraestructura de
+almacenamiento y requiere sistemas de red capaces de manejar
+transferencias sostenidas de alta velocidad (p.~ej., 40
+MB/s)\textsuperscript{\citeproc{ref-Brinkmann2009}{26}}.
+
+\subsection{Estándares de Formato: EDF y
+BDF}\label{estuxe1ndares-de-formato-edf-y-bdf}
+
+El intercambio de señales se ha estandarizado principalmente a través de
+formatos como EDF (European Data Format) y su evolución, BDF (BioSemi
+Data
+Format)\textsuperscript{\citeproc{ref-httpsdoiorg1048550arxiv240500300}{27}}.
+* \textbf{EDF}: Utiliza un encabezado ASCII de longitud fija seguido de
+muestras de datos binarios de 16 bits. Es el estándar de oro para
+polisomnografía, aunque presenta limitaciones en la representación de
+unidades físicas y detección de
+artefactos\textsuperscript{\citeproc{ref-Data2026}{28}}. * \textbf{BDF}:
+Es una extensión de 24 bits de EDF, diseñada para manejar el mayor rango
+dinámico de los convertidores analógico-digitales modernos, eliminando
+la necesidad de una amplificación analógica excesiva y reduciendo el
+riesgo de saturación de la
+señal\textsuperscript{\citeproc{ref-httpsdoiorg1048550arxiv240500300}{27}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Formato
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolución
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Aplicación Principal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ventajas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{EDF} & 16 bits & Sueño, EEG clínico & Compatibilidad universal,
+simple \\
+\textbf{BDF} & 24 bits & Investigación, ECG de alta densidad & Rango
+dinámico superior, menos ruido \\
+\textbf{MFER} & Variable & Ondas médicas generales & Soporte robusto de
+metadatos de equipo \\
+\textbf{SCP-ECG} & 12-16 bits & Electrocardiografía & Optimizado para
+compresión de ECG \\
+\end{longtable}
+
+El análisis de estas series temporales se complica por la presencia de
+artefactos de movimiento y ruido eléctrico, lo que requiere algoritmos
+de filtrado digital y detección de saturación
+automatizada\textsuperscript{\citeproc{ref-Data2026}{28}}. La
+integración de estas señales con otros datos clínicos mediante
+estándares de interoperabilidad es un área de investigación activa en la
+medicina de precisión.
+
+\section{Interoperabilidad Semántica y Estructural: HL7 y el Paradigma
+FHIR}\label{interoperabilidad-semuxe1ntica-y-estructural-hl7-y-el-paradigma-fhir}
+
+La capacidad de compartir datos entre sistemas heterogéneos es el núcleo
+de la informática biomédica. HL7 (Health Level Seven) ha liderado esta
+evolución desde protocolos de mensajería rígidos hasta arquitecturas web
+modernas.
+
+\subsection{La Evolución de HL7: Del Segmento al
+Recurso}\label{la-evoluciuxf3n-de-hl7-del-segmento-al-recurso}
+
+HL7 v2 ha sido el caballo de batalla de los hospitales durante décadas.
+Se basa en mensajes compuestos por segmentos (p.~ej., PID para
+identificación de paciente, OBR para observación de resultados)
+delimitados por caracteres
+especiales\textsuperscript{\citeproc{ref-httpsdoiorg1048550arxiv251114618}{29}}.
+Aunque es eficiente para comunicaciones internas punto a punto, sufre de
+inconsistencias debido a la excesiva flexibilidad de sus ``segmentos
+Z''\textsuperscript{\citeproc{ref-Fhir2026}{30}}.
+
+FHIR (Fast Healthcare Interoperability Resources) representa un cambio
+de paradigma hacia la orientación a recursos y las APIs
+RESTful\textsuperscript{\citeproc{ref-Kumagai2025}{31}}.
+
+La modularidad de este sistema se detalla en el mapa relacional de la
+\textbf{Figura~\ref{fig-fhir-map}}, donde cada recurso es independiente
+pero interconectado.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/fhir_map.png}}
+
+}
+
+\caption{\label{fig-fhir-map}Figura 3: Mapa relacional de recursos FHIR,
+ilustrando la modularidad y la interconexión de datos clínicos.}
+
+\end{figure}%
+
+En lugar de enviar mensajes completos, FHIR expone ``recursos''
+modulares (Patient, Observation, Medication) que pueden ser consultados
+de forma independiente mediante protocolos HTTP
+estándar\textsuperscript{\citeproc{ref-httpsdoiorg1048550arxiv251114618}{29}}.
+
+\subsection{La Regla del 80/20 en el Diseño de
+FHIR}\label{la-regla-del-8020-en-el-diseuxf1o-de-fhir}
+
+A diferencia de HL7 v3, que intentó modelar toda la complejidad médica
+de forma exhaustiva (resultando en un sistema inmanejable), FHIR aplica
+la regla del 80/20 en su propio diseño: el núcleo del estándar solo
+incluye los elementos de datos que el 80\% de los sistemas de salud
+utilizan actualmente\textsuperscript{\citeproc{ref-Deep2026}{32}}. Para
+el 20\% restante, FHIR proporciona un marco de ``perfilado'' (profiling)
+que permite extender el recurso de manera estandarizada y
+computable\textsuperscript{\citeproc{ref-Gorbunov2025}{33}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Operación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comando HTTP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Acción en FHIR
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Leer} & GET /Patient/123 & Recupera el recurso del paciente con
+ID 123 \\
+\textbf{Crear} & POST /Observation & Envía una nueva observación al
+servidor \\
+\textbf{Actualizar} & PUT /Procedure/456 & Modifica el procedimiento
+existente \\
+\textbf{Buscar} & GET /Observation?patient=123 & Recupera todas las
+observaciones de un paciente \\
+\end{longtable}
+
+La interoperabilidad semántica en FHIR se logra mediante la vinculación
+de elementos de datos a terminologías controladas como SNOMED CT, LOINC
+y RxNorm, asegurando que el concepto ``presión arterial'' signifique lo
+mismo en dos sistemas
+diferentes\textsuperscript{\citeproc{ref-Deep2026}{32}}.
+
+\url{https://www.youtube.com/watch?v=8m_f7S-Jt30} Figura V2: Exploración
+de los recursos de FHIR y su papel en la interoperabilidad semántica.
+
+\section{Niveles de Granularidad: Instancia
+vs.~Encuentro}\label{niveles-de-granularidad-instancia-vs.-encuentro}
+
+La organización de los datos de salud se basa en una jerarquía de
+granularidad que define la unidad de análisis para la investigación y la
+gestión clínica.
+
+\subsection{Niveles de la Jerarquía de
+Información}\label{niveles-de-la-jerarquuxeda-de-informaciuxf3n}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Nivel de Instancia (Ubicación/Observación)}: Es el dato
+  atómico, como una medición individual de temperatura o una sola imagen
+  de un TAC\textsuperscript{\citeproc{ref-Seo2021}{34}}.
+\item
+  \textbf{Nivel de Encuentro (Encounter-Level)}: Agrupa todas las
+  observaciones y procedimientos realizados durante una interacción
+  específica con el sistema de salud, como una visita al servicio de
+  urgencias o una
+  hospitalización\textsuperscript{\citeproc{ref-bentley2012difference}{35}}.
+  Incluye datos transitorios como el peso en ese momento, el motivo de
+  consulta y la ubicación de la
+  cama\textsuperscript{\citeproc{ref-Patient2026}{36}}.
+\item
+  \textbf{Nivel de Paciente (Patient-Level)}: Es el registro
+  longitudinal que abarca toda la historia del individuo a través de
+  múltiples encuentros. Incluye datos estáticos (fecha de nacimiento,
+  raza) y la trayectoria de enfermedades
+  crónicas\textsuperscript{\citeproc{ref-Patient2026}{36}}.
+\end{enumerate}
+
+\subsection{Implicaciones en la Investigación
+Académica}\label{implicaciones-en-la-investigaciuxf3n-acaduxe9mica}
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Unidad de Análisis en Investigación}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-important-color!10!white, left=2mm]
+
+La distinción entre pacientes y encuentros es crucial para evitar sesgos
+en el análisis de utilización de recursos. Un estudio multicéntrico en
+departamentos de urgencias demostró que ``encuentros'' y ``pacientes''
+no son unidades equivalentes: mientras que el censo de encuentros puede
+ser estable, la proporción de pacientes nuevos puede variar
+drásticamente según el tiempo y la configuración del
+hospital\textsuperscript{\citeproc{ref-bentley2012difference}{35}}.
+
+\end{tcolorbox}
+
+La distinción entre pacientes y encuentros es crucial para evitar sesgos
+en el análisis de utilización de recursos. Un estudio multicéntrico en
+departamentos de urgencias demostró que ``encuentros'' y ``pacientes''
+no son unidades equivalentes: mientras que el censo de encuentros puede
+ser estable, la proporción de pacientes nuevos puede variar
+drásticamente según el tiempo y la configuración del hospital (académico
+vs.~comunitario)\textsuperscript{\citeproc{ref-bentley2012difference}{35}}.
+Los investigadores deben decidir cuál es la unidad de análisis
+apropiada: un estudio sobre la prevalencia de diabetes requiere datos a
+nivel de paciente, mientras que un análisis sobre el hacinamiento en
+urgencias requiere datos a nivel de
+encuentro\textsuperscript{\citeproc{ref-bentley2012difference}{35}}.
+
+Los datos longitudinales (a nivel de paciente) permiten construir la
+``trayectoria del paciente'', identificando patrones de adherencia al
+tratamiento y resultados a largo plazo que son invisibles en conjuntos
+de datos episódicos como
+MIMIC\textsuperscript{\citeproc{ref-Advancing2026}{37}}.
+
+\section{Integración de Datos Genómicos y Precisión
+Clínica}\label{integraciuxf3n-de-datos-genuxf3micos-y-precisiuxf3n-cluxednica}
+
+La medicina genómica añade una capa final de complejidad estructural.
+Los datos genómicos son inherentemente longitudinales pero requieren un
+modelado extremadamente denso para ser útiles en el punto de atención.
+
+La guía de implementación FHIR Genomics Reporting define recursos
+específicos para representar variantes genéticas, haplotipos y sus
+implicaciones farmacogenómicas\textsuperscript{\citeproc{ref-2025}{38}}.
+Un principio fundamental es la reutilización del recurso Observation, lo
+que permite que los sistemas de laboratorio convencionales procesen
+informes genómicos básicos sin necesidad de rediseñar toda su
+infraestructura\textsuperscript{\citeproc{ref-Stellmach2023}{39}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Recurso FHIR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Uso en Genómica
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{DiagnosticReport} & Contenedor para el informe completo del test
+genético \\
+\textbf{Observation} & Representa una variante específica o una
+interpretación clínica \\
+\textbf{MolecularSequence} & Contiene o referencia la secuencia cruda de
+nucleótidos \\
+\textbf{Specimen} & Detalla la fuente biológica (sangre, tejido
+tumoral) \\
+\end{longtable}
+
+La integración de estos datos con el fenotipo clínico (datos
+estructurados de EHR y datos no estructurados de notas procesados por
+NLP) es el objetivo final de la informática biomédica, permitiendo una
+visión de 360 grados del paciente que combina la biología molecular con
+la realidad clínica
+observada\textsuperscript{\citeproc{ref-Unstructured2026}{40}}.
+
+\section{Conclusión: La Síntesis del Dato para el Futuro de la
+Salud}\label{conclusiuxf3n-la-suxedntesis-del-dato-para-el-futuro-de-la-salud}
+
+La arquitectura de los datos de salud está en constante evolución,
+moviéndose desde silos aislados de información hacia un ecosistema
+interconectado y semánticamente coherente. La gestión eficaz de la regla
+del 80/20, la implementación rigurosa de estándares como DICOM y FHIR, y
+la comprensión de la granularidad de la información son los pilares que
+permiten transformar el ``ruido'' de los datos masivos en ``señales''
+clínicas accionables. El desafío futuro no reside únicamente en la
+capacidad de almacenamiento, sino en la validación y gobernanza de estos
+datos para asegurar que la inteligencia artificial y los sistemas de
+soporte a la decisión operen sobre una base de información íntegra,
+privada y verdaderamente representativa de la complejidad humana.
+
+\bookmarksetup{startatroot}
+
+\chapter{Ética, Ley y Registros: La Transformación del Dato en el
+Ecosistema Sanitario
+Global}\label{uxe9tica-ley-y-registros-la-transformaciuxf3n-del-dato-en-el-ecosistema-sanitario-global}
+
+La evolución del Registro Electrónico de Salud (EHR, por sus siglas en
+inglés) representa uno de los cambios paradigmáticos más profundos en la
+historia de la medicina moderna. Lo que comenzó como una necesidad
+administrativa de organizar notas manuscritas se ha transformado en un
+ecosistema de datos de alta complejidad que sustenta no solo la atención
+clínica directa, sino también la investigación genómica, la salud
+pública y la inteligencia artificial biomédica. En este contexto, la
+intersección entre la ética, el marco legal y la arquitectura técnica
+del dato se vuelve crítica. El manejo de información de salud ya no es
+una tarea meramente documental; es una actividad regulada bajo estrictos
+estándares de privacidad como el Reglamento General de Protección de
+Datos (RGPD) en Europa, y apoyada en estándares de interoperabilidad
+como HL7 FHIR para romper los silos de información que históricamente
+han fragmentado la atención al paciente. Este informe analiza de manera
+exhaustiva la trayectoria desde los registros analógicos hasta las
+infraestructuras en la nube, desglosando las implicaciones legales de la
+anonimización, los mecanismos técnicos de seguridad y los riesgos
+persistentes de re-identificación en la era del Big Data sanitario.
+
+\section{Evolución del Registro de Salud: De la Documentación Analógica
+a la Inteligencia
+Distribuida}\label{evoluciuxf3n-del-registro-de-salud-de-la-documentaciuxf3n-analuxf3gica-a-la-inteligencia-distribuida}
+
+La práctica de documentar la información del paciente tiene raíces
+milenarias, con evidencias que datan de hace aproximadamente 3.000 años,
+cuando se utilizaban papiros, tablas de arcilla y huesos de animales
+para inscribir historias de casos
+clínicos\textsuperscript{\citeproc{ref-adeniji2024twenty}{41}}. Sin
+embargo, la historia clínica moderna comenzó a consolidarse solo a
+finales del siglo XIX y principios del XX, cuando los proveedores de
+salud adoptaron el uso de registros en papel detallados y mantenidos en
+carpetas divididas por
+secciones\textsuperscript{\citeproc{ref-adeniji2024twenty}{41}}. Durante
+décadas, la ``historia clínica'' fue una entidad física, única y
+custodiada en archivadores de acero, cuyo acceso estaba limitado por la
+presencia física del documento y la legibilidad de la caligrafía
+médica\textsuperscript{\citeproc{ref-History2026}{42}}.
+
+\subsection{Hitos de la Digitalización
+(1960-1990)}\label{hitos-de-la-digitalizaciuxf3n-1960-1990}
+
+El tránsito hacia el soporte digital no fue una actualización de
+software repentina, sino un cambio cultural y tecnológico que comenzó en
+la década de 1960 con experimentos pioneros en informática
+médica\textsuperscript{\citeproc{ref-History2026}{42}}. Un hito
+fundacional ocurrió en 1968, cuando el Dr.~Larry Weed introdujo el
+Registro Médico Orientado a Problemas (POMR). Este sistema propuso un
+enfoque estructurado para la documentación clínica, enfatizando el
+pensamiento organizado sobre la toma de notas caótica. El formato SOAP
+(Subjetivo, Objetivo, Evaluación, Plan) derivado del POMR se convirtió
+en la columna vertebral de los futuros EHR y sigue siendo un estándar
+clínico hoy en día\textsuperscript{\citeproc{ref-History2026}{42}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Periodo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hito Tecnológico / Regulatorio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Impacto en la Gestión de Datos
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{1960s} & Introducción del POMR (Larry Weed) & Estructuración
+lógica de los datos clínicos mediante el formato
+SOAP\textsuperscript{\citeproc{ref-adeniji2024twenty}{41}}. \\
+\textbf{1972} & Primer sistema EMR funcional & Desarrollado por el
+Instituto Regenstrief para recuperar resultados de
+laboratorio\textsuperscript{\citeproc{ref-History2026}{42}}. \\
+\textbf{1980s} & Reducción de costes de hardware & El almacenamiento
+digital se vuelve viable frente a los altos costes previos (1MB = 1.000
+USD)\textsuperscript{\citeproc{ref-History2026}{42}}. \\
+\textbf{1991} & Recomendación del Institute of Medicine & Impulso hacia
+la digitalización total de los registros médicos para el año
+2000\textsuperscript{\citeproc{ref-Evolution2026}{43}}. \\
+\textbf{1996} & Promulgación de HIPAA (EE. UU.) & Establecimiento de los
+primeros estándares de privacidad y seguridad
+digital\textsuperscript{\citeproc{ref-Evolution2026}{43}}. \\
+\end{longtable}
+
+En 1972, el Instituto Regenstrief en Indianápolis creó uno de los
+primeros sistemas de Registro Médico Electrónico (EMR), permitiendo a
+los médicos recuperar resultados de laboratorio y registrar encuentros
+de forma electrónica\textsuperscript{\citeproc{ref-History2026}{42}}.
+Simultáneamente, la Administración de Salud de los Veteranos (VHA) en
+los Estados Unidos comenzó el desarrollo de lo que evolucionaría hacia
+VistA, uno de los marcos de EHR públicos más influyentes del
+mundo\textsuperscript{\citeproc{ref-History2026}{42}}. No obstante, la
+adopción masiva fue lenta debido a que el hardware inicial era
+prohibitivamente caro y
+complejo\textsuperscript{\citeproc{ref-History2026}{42}}.
+
+\subsection{La Revolución de la Nube y la IA
+(2000-Presente)}\label{la-revoluciuxf3n-de-la-nube-y-la-ia-2000-presente}
+
+A partir de la década de 1990, la proliferación de ordenadores
+personales asequibles, el desarrollo de redes de área local (LAN) e
+Internet eliminaron las barreras físicas para el acceso a la información
+médica\textsuperscript{\citeproc{ref-evans2016history}{44}}. La
+transición de registros aislados (EMR) a registros compartidos e
+interoperables (EHR) se consolidó en la década de 2010, impulsada por
+incentivos gubernamentales como la ley HITECH de 2009 en EE. UU., que
+introdujo el programa de ``Uso
+Significativo''\textsuperscript{\citeproc{ref-MOHAMMEDFARHAN2021}{45}}.
+
+En la actualidad, el EHR ha evolucionado hacia sistemas nativos en la
+nube que facilitan el acceso desde dispositivos móviles y la integración
+de herramientas de Inteligencia Artificial (IA) para la detección de
+patrones de riesgo y el soporte a la decisión clínica en tiempo
+real\textsuperscript{\citeproc{ref-MOHAMMEDFARHAN2021}{45}}. La
+digitalización ha permitido incorporar no solo texto, sino también
+imágenes médicas (DICOM), patología digital, datos genómicos y flujos de
+datos provenientes de dispositivos portátiles
+(wearables)\textsuperscript{\citeproc{ref-evans2016history}{44}}.
+
+\section{Marco Legal y Privacidad: El RGPD en el Ámbito
+Sanitario}\label{marco-legal-y-privacidad-el-rgpd-en-el-uxe1mbito-sanitario}
+
+El Reglamento General de Protección de Datos (RGPD) de la Unión Europea
+representa el estándar de oro global para la protección de la
+privacidad, clasificando los datos de salud como ``categorías especiales
+de datos personales''\textsuperscript{\citeproc{ref-Gdpr2026}{46}}.
+
+\marginnote{\begin{footnotesize}
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Dato de Salud como Categoría Especial}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, left=2mm]
+
+Esta clasificación implica que su tratamiento está prohibido por
+defecto, a menos que se cumplan excepciones estrictas definidas en el
+marco normativo\textsuperscript{\citeproc{ref-Gdpr2026}{46}}.
+
+\end{tcolorbox}
+
+\end{footnotesize}}
+
+Esta clasificación implica que su tratamiento está prohibido por
+defecto, a menos que se cumplan excepciones estrictas definidas en el
+marco normativo\textsuperscript{\citeproc{ref-Gdpr2026}{46}}.
+
+\subsection{Artículos Clave del RGPD para Datos de
+Salud}\label{artuxedculos-clave-del-rgpd-para-datos-de-salud}
+
+El tratamiento de información médica bajo el RGPD se fundamenta en
+varios pilares que buscan equilibrar el derecho a la privacidad con la
+necesidad de una atención eficiente y el progreso científico. Estos
+pilares se visualizan en la \textbf{Figura~\ref{fig-gdpr-health}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/gdpr_health.png}}
+
+}
+
+\caption{\label{fig-gdpr-health}Figura 1: Los pilares del RGPD aplicados
+al tratamiento de categorías especiales de datos de salud.}
+
+\end{figure}%
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Artículo 9 (Tratamiento de categorías especiales)}: Prohíbe el
+  tratamiento de datos genéticos, biométricos y relativos a la salud,
+  salvo cuando sea necesario para fines de medicina preventiva,
+  diagnósticos médicos, prestación de asistencia sanitaria o gestión de
+  sistemas de salud (Art.
+  9\textsuperscript{\citeproc{ref-evans2016history}{44}}..h), o por
+  razones de interés público en el ámbito de la salud pública (Art.
+  9\textsuperscript{\citeproc{ref-evans2016history}{44}}..i)\textsuperscript{\citeproc{ref-Gdpr2026}{46}}.
+\item
+  \textbf{Artículo 89 (Garantías para fines de investigación)}:
+  Establece que el tratamiento para fines de investigación científica,
+  histórica o estadística debe estar sujeto a garantías adecuadas para
+  los derechos y libertades de los interesados, favoreciendo la
+  minimización de datos y la
+  seudonimización\textsuperscript{\citeproc{ref-Gdpr2026}{46}}.
+\item
+  \textbf{Recital 26}: Define que los principios de protección de datos
+  no deben aplicarse a la información anónima. La determinación de si
+  una persona es identificable debe considerar todos los medios que
+  razonablemente puedan ser utilizados por el responsable del
+  tratamiento o cualquier otra persona para identificar a la persona
+  física\textsuperscript{\citeproc{ref-Differences2026}{47}}.
+\end{itemize}
+
+En España, la Ley Orgánica 3/2018 (LOPDGDD) refuerza estos principios,
+permitiendo el tratamiento de datos de salud sin consentimiento
+explícito cuando exista una habilitación legal para la gestión de
+servicios sanitarios o en situaciones de riesgo grave para la salud
+pública\textsuperscript{\citeproc{ref-CalvoSnchez2011}{48}}.
+
+\url{https://www.youtube.com/watch?v=NcHSD3fWJiQ} Figura V1: Los 7
+principios fundamentales del RGPD para la gestión de datos personales.
+
+\subsection{Diferencia Técnica y Legal: Seudonimización
+vs.~Anonimización}\label{diferencia-tuxe9cnica-y-legal-seudonimizaciuxf3n-vs.-anonimizaciuxf3n}
+
+Uno de los mayores retos en la ciencia de datos sanitarios es la
+correcta aplicación de técnicas de desidentificación, ya que la
+distinción entre seudonimización y anonimización determina si los datos
+siguen estando sujetos a la rigidez del
+RGPD\textsuperscript{\citeproc{ref-Differences2026}{47}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Concepto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definición Técnica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estatus Legal bajo RGPD
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Seudonimización} & Sustitución de identificadores directos por
+pseudónimos (códigos). La re-identificación es posible mediante
+información adicional mantenida por
+separado\textsuperscript{\citeproc{ref-StallaBourdillon2025}{49}}. &
+Dato Personal. Sigue sujeto a todas las obligaciones del
+RGPD\textsuperscript{\citeproc{ref-StallaBourdillon2025}{49}}. \\
+\textbf{Anonimización} & Proceso irreversible que elimina la posibilidad
+de identificar a una persona natural utilizando todos los medios
+razonables\textsuperscript{\citeproc{ref-Differences2026}{47}}. & Dato
+No Personal. Queda fuera del ámbito de aplicación del
+RGPD\textsuperscript{\citeproc{ref-Differences2026}{47}}. \\
+\end{longtable}
+
+La seudonimización es una medida de seguridad que reduce el riesgo, pero
+no elimina la naturaleza ``personal'' del dato. Es especialmente útil en
+estudios longitudinales donde es necesario vincular registros del mismo
+paciente a lo largo del tiempo sin exponer su identidad
+directamente\textsuperscript{\citeproc{ref-StallaBourdillon2025}{49}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-caution-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-caution-color}{\faFire}\hspace{0.5em}{Limitaciones de la Anonimización en Imágenes}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-caution-color!10!white, left=2mm]
+
+La anonimización absoluta es un ideal técnico difícil de alcanzar,
+especialmente con datos complejos como las imágenes de resonancia
+magnética que contienen características anatómicas
+únicas\textsuperscript{\citeproc{ref-Martius2025}{50}}. Por ello, la
+tendencia regulatoria actual se desplaza hacia la anonimización basada
+en el riesgo.
+
+\end{tcolorbox}
+
+Por el contrario, la anonimización absoluta es un ideal técnico difícil
+de alcanzar, especialmente con datos complejos como las imágenes de
+resonancia magnética que contienen características anatómicas
+únicas\textsuperscript{\citeproc{ref-Martius2025}{50}}. Por ello, la
+tendencia regulatoria actual se desplaza hacia la anonimización basada
+en el riesgo, que evalúa la probabilidad razonable de re-identificación
+considerando el contexto y los recursos tecnológicos
+disponibles\textsuperscript{\citeproc{ref-Martius2025}{50}}.
+
+\section{Interoperabilidad y el Problema de los Silos de
+Datos}\label{interoperabilidad-y-el-problema-de-los-silos-de-datos}
+
+Históricamente, los sistemas de EHR han operado como ``silos de datos'',
+infraestructuras cerradas donde la información del paciente queda
+atrapada en formatos propietarios que impiden la comunicación fluida
+entre diferentes
+instituciones\textsuperscript{\citeproc{ref-Fhir2026}{30}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-warning-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Riesgo Clínico de los Silos de Datos}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-warning-color!10!white, left=2mm]
+
+Esta fragmentación no solo aumenta los costes por la duplicidad de
+pruebas, sino que compromete la seguridad del paciente al no ofrecer una
+visión unificada de su historial clínico en el punto de
+atención\textsuperscript{\citeproc{ref-European2026}{51}}.
+
+\end{tcolorbox}
+
+Esta fragmentación no solo aumenta los costes por la duplicidad de
+pruebas, sino que compromete la seguridad del paciente al no ofrecer una
+visión unificada de su historial clínico en el punto de
+atención\textsuperscript{\citeproc{ref-European2026}{51}}.
+
+\subsection{HL7 FHIR como Solución
+Global}\label{hl7-fhir-como-soluciuxf3n-global}
+
+El estándar Fast Healthcare Interoperability Resources (FHIR) de HL7 ha
+surgido como el catalizador para resolver el problema de la
+interoperabilidad. Este flujo seguro de datos se detalla en la
+\textbf{Figura~\ref{fig-interoperability-flow}}, mostrando cómo FHIR
+conecta diferentes plataformas hospitalarias.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/interoperability_flow.png}}
+
+}
+
+\caption{\label{fig-interoperability-flow}Figura 2: Arquitectura de
+interoperabilidad federada rompiendo silos de datos mediante el estándar
+FHIR.}
+
+\end{figure}%
+
+A diferencia de estándares previos como HL7 v2 (basado en mensajes) o
+CDA (basado en documentos), FHIR utiliza una arquitectura basada en
+``Recursos'' y tecnologías web modernas como RESTful APIs, JSON y
+OAuth2\textsuperscript{\citeproc{ref-Fhir2026}{30}}.
+
+Características fundamentales de FHIR: 1. \textbf{Granularidad}: Permite
+intercambiar elementos de datos discretos (ej. una sola observación de
+presión arterial) en lugar de documentos completos, lo que reduce la
+carga computacional y mejora la
+precisión\textsuperscript{\citeproc{ref-Fhir2026a}{52}}. 2.
+\textbf{Facilidad de Implementación}: Utiliza protocolos web estándar
+que son nativos para los desarrolladores de software modernos,
+facilitando la creación de ecosistemas de aplicaciones sobre el
+EHR\textsuperscript{\citeproc{ref-Interoperability2026}{53}}. 3.
+\textbf{SMART on FHIR}: Un marco de aplicaciones que permite que
+herramientas de terceros se integren directamente en la interfaz del EHR
+del médico, garantizando la seguridad mediante el protocolo
+OAuth2\textsuperscript{\citeproc{ref-Fhir2026}{30}}.
+
+\url{https://www.youtube.com/watch?v=vfEZsvuIi1w} Figura V2:
+Introducción al estándar SMART on FHIR y su impacto en la aplicaciones
+clínicas.
+
+\subsection{Comparativa de Implementación: Epic, Cerner y
+SAP}\label{comparativa-de-implementaciuxf3n-epic-cerner-y-sap}
+
+Los principales proveedores de EHR en el mercado han adoptado FHIR con
+diferentes filosofías de apertura y
+rendimiento\textsuperscript{\citeproc{ref-Cerner2026}{54}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Proveedor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Filosofía de Integración
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fortalezas Técnicas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Desafíos
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Epic Systems} & Tightly Managed (``Walled Garden'') & APIs de
+alto rendimiento (20-30\% más rápidas), estandarización profunda en
+centros académicos, ecosistema robusto (App
+Orchard)\textsuperscript{\citeproc{ref-Cerner2026}{54}}. & Rigidez en la
+personalización, costes de implementación
+elevados\textsuperscript{\citeproc{ref-Cerner2025}{55}}. \\
+\textbf{Cerner (Oracle Health)} & Open Interoperability & Enfoque en la
+configurabilidad, fuerte apoyo a alianzas como CommonWell, documentación
+pública y abierta\textsuperscript{\citeproc{ref-Cerner2026}{54}}. &
+Posible inconsistencia en módulos si no hay una gobernanza interna
+fuerte\textsuperscript{\citeproc{ref-Malek2025}{56}}. \\
+\textbf{SAP Health} & Data Space / ERP Integration & Fuerte en
+mensajería FHIR y servicios de datos en la nube (SAP BTP), ideal para
+integración con gestión administrativa
+(IS-H)\textsuperscript{\citeproc{ref-Health2026}{57}}. & Menor presencia
+en el flujo de trabajo clínico directo frente a
+Epic/Cerner\textsuperscript{\citeproc{ref-Pambala2025}{58}}. \\
+\end{longtable}
+
+Mientras que Epic ofrece una experiencia de usuario más integrada y
+predecible, Cerner destaca en entornos multi-vendedor donde la
+flexibilidad es
+prioritaria\textsuperscript{\citeproc{ref-Malek2025}{56}}. SAP, a través
+de sus servicios de datos de salud para FHIR, proporciona una plataforma
+scalabe para almacenar y procesar recursos FHIR, permitiendo la creación
+de aplicaciones personalizadas que extienden las capacidades del ERP
+tradicional\textsuperscript{\citeproc{ref-Health2026}{57}}.
+
+\section{Seguridad Avanzada y Control de Acceso: Etiquetas y
+Consentimiento}\label{seguridad-avanzada-y-control-de-acceso-etiquetas-y-consentimiento}
+
+En un entorno donde los datos fluyen a través de APIs, la seguridad ya
+no puede depender de perímetros físicos. Se requieren mecanismos de
+control de acceso de grano fino (fine-grained access control) que operen
+a nivel de cada recurso
+individual\textsuperscript{\citeproc{ref-Fhir2026b}{59}}.
+
+\subsection{El Recurso FHIR Consent}\label{el-recurso-fhir-consent}
+
+El recurso Consent es la herramienta estándar para capturar y hacer
+cumplir las directivas de privacidad del
+paciente\textsuperscript{\citeproc{ref-Fhir2026c}{60}}. Permite definir
+si un paciente autoriza a un investigador específico a acceder a sus
+datos genómicos para un propósito de investigación oncológica durante un
+periodo limitado\textsuperscript{\citeproc{ref-Fhir2026c}{60}}. Este
+recurso es fundamental para cumplir con los derechos de oposición y
+revocación del consentimiento exigidos por el
+RGPD\textsuperscript{\citeproc{ref-Jaafa2025}{61}}.
+
+\subsection{Etiquetas de Seguridad (Security
+Labels)}\label{etiquetas-de-seguridad-security-labels}
+
+Las etiquetas de seguridad, basadas en el sistema HL7 HCS (Healthcare
+Classification System), permiten clasificar los datos según su
+sensibilidad\textsuperscript{\citeproc{ref-Caven2024}{62}}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Categorización por Sensibilidad}: Los datos pueden marcarse
+  con etiquetas como VIH (Human Immunodeficiency Virus information), SUD
+  (Substance Use Disorder information) o PSY (Psychiatry
+  information)\textsuperscript{\citeproc{ref-Fhir2026b}{59}}.
+\item
+  \textbf{Confidencialidad Jerárquica}: Utiliza niveles como ``Normal'',
+  ``Restringido'' o ``Altamente Confidencial''. Un sistema puede
+  configurarse para que un administrativo solo vea datos de nivel
+  ``Normal'', mientras que un médico acceda a nivel
+  ``Restringido''\textsuperscript{\citeproc{ref-Fhir2026b}{59}}.
+\item
+  \textbf{Etiquetas en Línea (Inline Labeling)}: Esta técnica avanzada
+  permite etiquetar elementos específicos dentro de un recurso (ej. el
+  número de seguridad social o un diagnóstico específico) para
+  enmascararlos dinámicamente según el rol del usuario, sin ocultar todo
+  el registro clínico\textsuperscript{\citeproc{ref-Fhir2026b}{59}}.
+\end{enumerate}
+
+\section{Riesgos de Re-identificación: Casos de Estudio y Ataques de
+Privacidad}\label{riesgos-de-re-identificaciuxf3n-casos-de-estudio-y-ataques-de-privacidad}
+
+La creencia de que eliminar el nombre y el número de identificación es
+suficiente para anonimizar un registro de salud es un mito peligroso que
+ha sido desmentido por diversos casos de estudio
+famosos\textsuperscript{\citeproc{ref-Dolev2020}{63}}. La mecánica de
+este tipo de ataques de vinculación se representa en la
+\textbf{Figura~\ref{fig-reid-attack}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/reid_attack.png}}
+
+}
+
+\caption{\label{fig-reid-attack}Figura 3: Mecánica de un ataque de
+vinculación para la re-identificación de registros desidentificados.}
+
+\end{figure}%
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{El Mito de la Desidentificación Básica}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-important-color!10!white, left=2mm]
+
+La eliminación de identificadores directos no garantiza la anonimización
+real. El cruce con bases de datos públicas permite la re-identificación
+unívoca en una gran proporción de los
+casos\textsuperscript{\citeproc{ref-Dolev2020}{63}}.
+
+\end{tcolorbox}
+
+\subsection{El Caso del Gobernador William Weld
+(1997)}\label{el-caso-del-gobernador-william-weld-1997}
+
+En 1997, Latanya Sweeney, entonces estudiante del MIT, realizó una
+demostración histórica de
+re-identificación\textsuperscript{\citeproc{ref-Dolev2020}{63}}. La
+Comisión de Seguros de Grupo (GIC) de Massachusetts publicó datos de
+hospitalización supuestamente anónimos para investigadores. Sweeney
+sabía que el gobernador William Weld vivía en Cambridge, Massachusetts.
+Por 20 dólares, compró los registros de votación de la ciudad, que
+incluían nombre, dirección, código postal, fecha de nacimiento y
+sexo\textsuperscript{\citeproc{ref-Identification2026}{64}}.
+
+Cruzando ambas bases de datos, descubrió que solo seis personas en
+Cambridge compartían la fecha de nacimiento de Weld; de ellos, solo tres
+eran hombres y solo uno vivía en su código postal específico. Sweeney
+envió el historial médico completo del gobernador (incluyendo
+diagnósticos y prescripciones) a su oficina en un acto que cambió para
+siempre la política de privacidad de salud en EE. UU., influyendo
+directamente en la creación de los estándares de la ley
+HIPAA\textsuperscript{\citeproc{ref-Dolev2020}{63}}.
+
+\subsection{El Incidente de Medicare en Australia
+(2016)}\label{el-incidente-de-medicare-en-australia-2016}
+
+En 2016, el Departamento de Salud de Australia publicó en el portal
+data.gov.au una muestra del 10\% de los registros de facturación de
+Medicare\textsuperscript{\citeproc{ref-Retracted2026}{65}}.
+Investigadores de la Universidad de Melbourne descubrieron que podían
+re-identificar a pacientes destacados, incluyendo parlamentarios y
+deportistas, cruzando los datos con información pública sobre sus
+lesiones y
+cirugías\textsuperscript{\citeproc{ref-Identification2026a}{66}}.
+
+Lecciones de la vulnerabilidad: * \textbf{Ataques de Vinculación}: No es
+necesario ``descifrar'' los datos; basta con vincular partes no
+encriptadas (como año de nacimiento y códigos de procedimientos únicos)
+con registros
+externos\textsuperscript{\citeproc{ref-Retracted2026}{65}}. *
+\textbf{Unicidad en Poblaciones Pequeñas}: Los pacientes con condiciones
+raras o procedimientos poco frecuentes (como madres de edad avanzada o
+atletas de élite) son extremadamente fáciles de aislar en grandes
+conjuntos de
+datos\textsuperscript{\citeproc{ref-Identification2026a}{66}}. *
+\textbf{Consecuencias Legales}: Este fallo llevó a Australia a proponer
+la criminalización de la re-identificación intencionada de datos
+gubernamentales\textsuperscript{\citeproc{ref-Identification2026a}{66}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Caso de Estudio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Datos Originales
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Método de Ataque
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Gobernador Weld (1997)} & Hospitalizaciones GIC
+(Desidentificadas) & Cruce con registros de votación (ZIP, FN,
+Sexo)\textsuperscript{\citeproc{ref-Identification2026}{64}}. &
+Re-identificación del Gobernador de
+Massachusetts\textsuperscript{\citeproc{ref-Dolev2020}{63}}. \\
+\textbf{Homicidios Chicago} & Datos de víctimas (Desidentificados) &
+Cruce con el Índice de Fallecimientos de la Seguridad
+Social\textsuperscript{\citeproc{ref-functioning2021}{67}}. & 35\% de
+las víctimas fueron re-identificadas por
+nombre\textsuperscript{\citeproc{ref-functioning2021}{67}}. \\
+\textbf{Medicare Australia (2016)} & Facturación médica (10\% población)
+& Cruce con noticias de prensa e información pública de
+celebridades\textsuperscript{\citeproc{ref-Identification2026a}{66}}. &
+Identificación de parlamentarios y atletas
+profesionales\textsuperscript{\citeproc{ref-Keddar2024}{68}}. \\
+\textbf{Washington State (Sweeney)} & Altas hospitalarias (Anónimas) &
+Cruce con noticias de prensa que mencionaban
+``hospitalización''\textsuperscript{\citeproc{ref-Dolev2020}{63}}. &
+43\% de los casos analizados fueron identificados
+unívocamente\textsuperscript{\citeproc{ref-Dolev2020}{63}}. \\
+\end{longtable}
+
+\section{El Futuro de la Soberanía del Dato: El Espacio Europeo de Datos
+de Salud
+(EHDS)}\label{el-futuro-de-la-soberanuxeda-del-dato-el-espacio-europeo-de-datos-de-salud-ehds}
+
+El Espacio Europeo de Datos de Salud (EHDS) es la iniciativa más
+ambiciosa de la Unión Europea para crear un mercado único de datos
+sanitarios\textsuperscript{\citeproc{ref-European2026}{51}}. Publicado
+oficialmente en marzo de 2025, el Reglamento EHDS busca empoderar a los
+ciudadanos dándoles control total sobre sus datos de salud para uso
+primario (asistencia médica en cualquier país de la UE) y facilitando su
+uso secundario (investigación y políticas públicas) bajo garantías
+estrictas\textsuperscript{\citeproc{ref-European2026}{51}}.
+
+\subsection{Uso Primario vs.~Secundario (EHDS1 y
+EHDS2)}\label{uso-primario-vs.-secundario-ehds1-y-ehds2}
+
+La arquitectura del EHDS diferencia claramente los propósitos del
+tratamiento de datos para garantizar la confianza del
+ciudadano\textsuperscript{\citeproc{ref-Hussein2024}{69}}: *
+\textbf{EHDS1 (Uso Primario)}: Se enfoca en la continuidad asistencial.
+Un ciudadano español podrá ser atendido en una urgencia en Alemania y el
+médico tendrá acceso inmediato a su resumen de paciente (Patient
+Summary) y recetas electrónicas a través de la infraestructura
+MyHealth@EU\textsuperscript{\citeproc{ref-European2026}{51}}. *
+\textbf{EHDS2 (Uso Secundario)}: Regula el acceso a datos para
+investigación, innovación y salud pública. Los datos se proporcionan de
+forma seudonimizada o anonimizada, y solo pueden ser analizados en
+Entornos de Procesamiento Seguro (SPE), donde los investigadores no
+pueden descargar los datos
+brutos\textsuperscript{\citeproc{ref-European2026}{51}}.
+
+\subsection{Implementación en España: HCDSNS e
+IMPaCT-Data}\label{implementaciuxf3n-en-espauxf1a-hcdsns-e-impact-data}
+
+España ha avanzado significativamente en la alineación con el EHDS a
+través de la Historia Clínica Digital del Sistema Nacional de Salud
+(HCDSNS). Este sistema permite compartir información clínica relevante
+entre comunidades autónomas, garantizando que el ciudadano conozca quién
+ha accedido a su
+historial\textsuperscript{\citeproc{ref-Cuenca2017}{70}}.
+
+Por otro lado, el proyecto IMPaCT-Data (Ciencia de Datos de la
+Infraestructura de Medicina de Precisión) está construyendo la
+arquitectura técnica para la investigación genómica y clínica en
+España\textsuperscript{\citeproc{ref-Impact2026}{71}}. Basado en una
+nube federada, IMPaCT-Data utiliza herramientas de desidentificación
+como FAIR4Health y protocolos de interoperabilidad para integrar datos
+de EHR, imágenes médicas y genómica, asegurando que España lidere el uso
+secundario de datos en
+Europa\textsuperscript{\citeproc{ref-Impact2026}{71}}.
+
+\section{Conclusiones Técnicas y
+Éticas}\label{conclusiones-tuxe9cnicas-y-uxe9ticas}
+
+La transformación de los Registros Electrónicos de Salud es un viaje sin
+retorno hacia una medicina impulsada por datos. Sin embargo, este
+progreso exige una responsabilidad ética y técnica sin precedentes. La
+interoperabilidad lograda mediante HL7 FHIR ha comenzado a derribar los
+muros de los silos de datos, permitiendo que la información acompañe al
+paciente. No obstante, los riesgos de re-identificación demostrados por
+expertos como Latanya Sweeney nos recuerdan que la privacidad no es un
+estado estático, sino un proceso dinámico de gestión de
+riesgos\textsuperscript{\citeproc{ref-Martius2025}{50}}.
+
+El marco legal del RGPD y el futuro EHDS proporcionan la brújula
+necesaria para navegar este paisaje, pero la clave del éxito reside en
+la implementación de controles de seguridad de grano fino, la adopción
+de estándares abiertos y, sobre todo, el mantenimiento de la confianza
+del paciente a través de la transparencia y el control sobre su propia
+información de salud\textsuperscript{\citeproc{ref-European2026}{51}}.
+La informática biomédica del siglo XXI debe ser capaz de proteger el
+secreto médico con la misma eficacia con la que explota el potencial del
+Big Data para salvar vidas.
+
+\bookmarksetup{startatroot}
+
+\chapter{Arquitectura de la Información en Salud: Análisis Comparativo
+de Ecosistemas SQL, NoSQL y
+Vectoriales}\label{arquitectura-de-la-informaciuxf3n-en-salud-anuxe1lisis-comparativo-de-ecosistemas-sql-nosql-y-vectoriales}
+
+La arquitectura de la información en el ecosistema sanitario
+contemporáneo ha dejado de ser una mera infraestructura de soporte para
+convertirse en el núcleo estratégico de la toma de decisiones clínicas y
+la investigación biomédica. La transición hacia una medicina de
+precisión, basada en la evidencia y potenciada por la inteligencia
+artificial, exige un análisis riguroso de las tecnologías de
+persistencia de datos. En este contexto, el manejo de grandes volúmenes
+de información heterogénea exige un enfoque de persistencia políglota.
+La tipología de estas bases de datos se resume en la
+\textbf{Figura~\ref{fig-db-typology}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/db_typology.png}}
+
+}
+
+\caption{\label{fig-db-typology}Figura 1: Tipología de bases de datos
+utilizadas en la informática biomédica moderna según la estructura del
+dato.}
+
+\end{figure}%
+
+El objetivo de este informe es desglosar las capacidades técnicas de las
+arquitecturas relacionales (SQL), las alternativas no relacionales
+(NoSQL) y las emergentes bases de datos vectoriales, evaluando su
+desempeño frente a estándares internacionales como HL7 FHIR y DICOM en
+entornos hospitalarios de alta complejidad.
+
+\section{El Fundamento Relacional: SQL en el Núcleo de la Integridad
+Clínica}\label{el-fundamento-relacional-sql-en-el-nuxfacleo-de-la-integridad-cluxednica}
+
+Las bases de datos relacionales, fundamentadas en el modelo de tablas
+vinculadas y el lenguaje de consulta estructurado (SQL), han sido el
+estándar de oro en los sistemas de información hospitalaria (HIS) y los
+registros de salud electrónicos (EHR) por más de tres
+décadas\textsuperscript{\citeproc{ref-kaur2024comparative}{72}}. Su
+arquitectura se basa en esquemas rígidos y predefinidos que garantizan
+que los datos cumplan con las propiedades ACID: atomicidad,
+consistencia, aislamiento y
+durabilidad\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. Esta
+rigidez, lejos de ser una debilidad, constituye la salvaguarda
+fundamental de la verdad clínica en procesos donde el error en la
+consistencia de los datos puede comprometer la seguridad del
+paciente\textsuperscript{\citeproc{ref-Nosql2026}{74}}.
+
+\subsection{La Relevancia de las Propiedades ACID en la Seguridad del
+Paciente}\label{la-relevancia-de-las-propiedades-acid-en-la-seguridad-del-paciente}
+
+En un entorno hospitalario, la atomicidad garantiza que una transacción
+médica compleja ---como la prescripción de un fármaco que requiere
+verificar simultáneamente el stock en farmacia, actualizar el registro
+de enfermería y generar un cargo administrativo--- se ejecute por
+completo o no se ejecute en
+absoluto\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. Si un
+sistema fallara a mitad de una transacción de este tipo, la atomicidad
+evitaría que el paciente fuera medicado sin que quedara constancia en el
+sistema, o viceversa\textsuperscript{\citeproc{ref-Nosql2026}{74}}. La
+consistencia asegura que el sistema transite de un estado válido a otro,
+respetando todas las reglas de integridad referencial, como impedir que
+una observación clínica se asocie a un identificador de paciente
+inexistente\textsuperscript{\citeproc{ref-Nosql2026}{74}}.
+
+\marginnote{\begin{footnotesize}
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{La Importancia de ACID en Clínica}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, left=2mm]
+
+La propiedad ACID garantiza que un cambio en la medicación de un
+paciente sea atómico y consistente, impidiendo que el sistema quede en
+un estado ambiguo tras un
+fallo\textsuperscript{\citeproc{ref-Villaverde2022}{73}}.
+
+\end{tcolorbox}
+
+\end{footnotesize}}
+
+El aislamiento es crítico en hospitales de gran tamaño, donde miles de
+usuarios acceden de forma concurrente a la misma base de datos.
+Tecnologías como el Control de Concurrencia Multiversión (MVCC) en
+PostgreSQL permiten que un médico lea el historial de un paciente
+mientras un administrativo actualiza los datos de contacto, sin que las
+operaciones se bloqueen mutuamente y garantizando que el médico siempre
+vea una versión coherente de los
+datos\textsuperscript{\citeproc{ref-Makris2020}{75}}. Finalmente, la
+durabilidad asegura que, una vez confirmada la grabación de un resultado
+de laboratorio crítico, esta información persista incluso ante un fallo
+total de energía, gracias a mecanismos como el Registro de Escritura
+Anticipada (WAL)\textsuperscript{\citeproc{ref-Makris2020}{75}}.
+
+\subsection{Implementación del Estándar HL7 FHIR sobre Estructuras
+SQL}\label{implementaciuxf3n-del-estuxe1ndar-hl7-fhir-sobre-estructuras-sql}
+
+El estándar FHIR (Fast Healthcare Interoperability Resources) representa
+la evolución de la interoperabilidad en salud, utilizando una
+arquitectura basada en recursos modulares como Patient, Observation,
+Encounter y Medication\textsuperscript{\citeproc{ref-Nosql2026}{74}}.
+Aunque FHIR se intercambia frecuentemente en formatos JSON o XML, su
+lógica subyacente es profundamente relacional, ya que cada recurso
+contiene referencias cruzadas, versiones históricas y restricciones de
+cardinalidad que deben ser
+respetadas\textsuperscript{\citeproc{ref-Nosql2026}{74}}.
+
+Los servidores FHIR de nivel empresarial, como HAPI FHIR o las
+soluciones de Microsoft e IBM, utilizan motores SQL de forma interna
+para gestionar su repositorio
+principal\textsuperscript{\citeproc{ref-Nosql2026}{74}}. Esto se debe a
+que la gestión de recursos de salud requiere una integridad referencial
+estricta; si la relación entre un paciente y su observación clínica se
+rompe, el médico podría visualizar datos clínicos incorrectos, lo cual
+es inaceptable en la práctica
+médica\textsuperscript{\citeproc{ref-Nosql2026}{74}}. PostgreSQL, en
+particular, se ha posicionado como el motor de elección debido a su
+soporte avanzado para tipos de datos JSONB, lo que permite indexar
+partes de los recursos FHIR manteniendo la estructura relacional para
+las consultas de búsqueda y las pistas de auditoría exigidas por
+normativas como HIPAA\textsuperscript{\citeproc{ref-Makris2020}{75}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Característica Técnica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Implementación Relacional (SQL)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Modelo de Almacenamiento} & Tablas con filas y columnas
+predefinidas
+(Tuplas)\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. \\
+\textbf{Garantía de Datos} & Cumplimiento estricto de
+ACID\textsuperscript{\citeproc{ref-Soumma2025}{76}}. \\
+\textbf{Manejo de Esquema} & Rígido; requiere migraciones formales para
+cambios
+estructurales\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. \\
+\textbf{Escalabilidad} & Principalmente vertical (añadir CPU/RAM);
+escalado horizontal
+limitado\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. \\
+\textbf{Lenguaje de Consulta} & SQL estándar, optimizado para JOINs y
+agregaciones
+complejas\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. \\
+\textbf{Ejemplos Clínicos} & Facturación, gestión de turnos, maestro de
+pacientes (MPI)\textsuperscript{\citeproc{ref-Nosql2026}{74}}. \\
+\end{longtable}
+
+\section{NoSQL y el Desafío de la Variedad y Velocidad en
+Medicina}\label{nosql-y-el-desafuxedo-de-la-variedad-y-velocidad-en-medicina}
+
+A pesar de la solidez de SQL, la informática biomédica actual genera
+volúmenes masivos de datos no estructurados o semiestructurados que
+desafían la arquitectura relacional. La telemetría de dispositivos
+médicos en tiempo real, las notas de evolución médica en lenguaje
+natural y la integración de datos genómicos requieren una flexibilidad
+que los esquemas rígidos no pueden ofrecer de manera
+eficiente\textsuperscript{\citeproc{ref-Challenges2026}{77}}. Las bases
+de datos NoSQL (``Not Only SQL'') surgieron para abordar las
+deficiencias de escalabilidad y agilidad de los sistemas
+tradicionales\textsuperscript{\citeproc{ref-Villaverde2022}{73}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-caution-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-caution-color}{\faFire}\hspace{0.5em}{Pérdida de Consistencia en NoSQL}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-caution-color!10!white, left=2mm]
+
+Muchos sistemas NoSQL operan bajo ``consistencia eventual'', lo que
+significa que un dato puede tardar milisegundos en actualizarse en todos
+los nodos. Esto es aceptable para un log de temperatura, pero no para la
+administración de una dosis
+crítica\textsuperscript{\citeproc{ref-Asiminidis2018}{78}}.
+
+\end{tcolorbox}
+
+\subsection{Arquitecturas Orientadas a Documentos y
+Clave-Valor}\label{arquitecturas-orientadas-a-documentos-y-clave-valor}
+
+En la monitorización remota de pacientes, el flujo de datos es continuo
+y de alta velocidad. Un dispositivo de monitorización continua de
+glucosa o un oxímetro de pulso puede enviar miles de lecturas diarias
+por paciente. Almacenar esta información en una base de datos relacional
+tradicional requeriría una estructura de tabla masiva que podría
+degradar el rendimiento de las consultas
+transaccionales\textsuperscript{\citeproc{ref-Nosql2026}{74}}. Los
+almacenes de documentos, como MongoDB, permiten guardar estos datos como
+documentos JSON o BSON, donde cada registro puede tener una estructura
+ligeramente diferente sin necesidad de alterar el esquema global de la
+base de datos\textsuperscript{\citeproc{ref-Villaverde2022}{73}}.
+
+Esta flexibilidad es vital para integrar datos de diferentes fabricantes
+de dispositivos, ya que permite que el sistema ingiera la información en
+su formato nativo y escale horizontalmente añadiendo nodos al
+clúster\textsuperscript{\citeproc{ref-Challenges2026}{77}}. Por otro
+lado, los almacenes de clave-valor, como Redis, son esenciales en el
+entorno hospitalario para la gestión de cachés de alta velocidad, el
+almacenamiento de sesiones de usuario y la entrega de alertas críticas
+en milisegundos, donde la velocidad de acceso prima sobre la complejidad
+de la relación\textsuperscript{\citeproc{ref-Nosql2026}{74}}.
+
+\subsection{El Uso de Columnas Anchas y el Big Data
+Clínico}\label{el-uso-de-columnas-anchas-y-el-big-data-cluxednico}
+
+Para el análisis de series temporales de larga duración, como los
+registros de electroencefalogramas (EEG) o los logs de auditoría de todo
+un hospital durante cinco años, las bases de datos de columnas anchas
+(Wide-Column Stores) como Cassandra o HBase ofrecen un rendimiento
+superior\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. Estas bases
+de datos organizan la información en columnas en lugar de filas, lo que
+permite realizar lecturas masivas de atributos específicos de forma
+extremadamente
+rápida\textsuperscript{\citeproc{ref-kaur2024comparative}{72}}. Análisis
+comparativos han demostrado que, en el procesamiento de grandes
+volúmenes de registros de salud electrónicos, las tecnologías NoSQL
+pueden superar a las SQL en un rango del 40\% al 69\% en velocidad de
+consulta cuando la estructura de los datos es compleja y la carga de
+trabajo es intensiva\textsuperscript{\citeproc{ref-Soumma2025}{76}}. Un
+clúster de HBase, por ejemplo, ha sido validado para gestionar hasta 19
+millones de registros diarios, permitiendo el manejo de volúmenes de
+datos que alcanzan los 34 terabytes en periodos de cinco años, algo
+difícil de sostener con una arquitectura relacional convencional bajo
+restricciones de infraestructura
+estándar\textsuperscript{\citeproc{ref-Soumma2025}{76}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo de Base de Datos NoSQL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Aplicación Clínica y Biomédica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ventaja Técnica Principal
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Documental (MongoDB)} & Notas médicas en texto libre,
+historiales clínicos
+semiestructurados\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. &
+Esquema flexible; mapeo directo a objetos
+JSON\textsuperscript{\citeproc{ref-Postgres2025}{79}}. \\
+\textbf{Clave-Valor (Redis)} & Gestión de estados de alerta, caché de
+recursos FHIR consultados
+frecuentemente\textsuperscript{\citeproc{ref-Nosql2026}{74}}. & Latencia
+extremadamente baja para lecturas
+directas\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. \\
+\textbf{Columnar (HBase/Cassandra)} & Telemetría de dispositivos de
+cuidados intensivos, analítica de Big
+Data\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. & Alta
+eficiencia en consultas de agregación sobre grandes
+volúmenes\textsuperscript{\citeproc{ref-kaur2024comparative}{72}}. \\
+\textbf{Grafos (Neo4j)} & Epidemiología, rastreo de contactos,
+interacciones
+fármaco-fármaco\textsuperscript{\citeproc{ref-Han2025}{80}}. &
+Optimización para consultas de conectividad y saltos múltiples
+(multi-hop)\textsuperscript{\citeproc{ref-Han2025}{80}}. \\
+\end{longtable}
+
+\section{Grafos de Conocimiento: Navegando la Complejidad Biológica y
+Clínica}\label{grafos-de-conocimiento-navegando-la-complejidad-bioluxf3gica-y-cluxednica}
+
+El paradigma de los grafos de conocimiento ha revolucionado la forma en
+que entendemos las relaciones dentro de los datos médicos. A diferencia
+de las tablas SQL o los documentos NoSQL, donde las relaciones se
+infieren mediante claves externas o se anidan en documentos, en una base
+de datos de grafos las relaciones son ``entidades de primer nivel'' con
+la misma importancia que los datos
+mismos\textsuperscript{\citeproc{ref-Serra2025}{81}}. En el contexto
+clínico, un síntoma no es solo una cadena de texto en un historial; es
+un nodo conectado a posibles diagnósticos, genes, proteínas y
+medicamentos\textsuperscript{\citeproc{ref-Han2025}{80}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Grafos y Descubrimiento Biomédico}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-important-color!10!white, left=2mm]
+
+Los grafos son herramientas fundamentales en la farmacogenómica,
+permitiendo descubrir interacciones imprevistas entre fármacos al mapear
+extensas redes de proteínas y
+patologías\textsuperscript{\citeproc{ref-Ahmed2020}{82}}.
+
+\end{tcolorbox}
+
+\subsection{Neo4j en la Epidemiología y el Rastreo de
+Contactos}\label{neo4j-en-la-epidemiologuxeda-y-el-rastreo-de-contactos}
+
+La utilidad de las bases de datos de grafos, específicamente Neo4j,
+quedó demostrada durante la gestión de la pandemia de COVID-19.
+Instituciones de salud pública en regiones como Ginebra o países como
+Bélgica implementaron sistemas de rastreo de contactos basados en grafos
+para identificar cadenas de
+transmisión\textsuperscript{\citeproc{ref-Ahmed2020}{82}}. Al modelar a
+las personas, los lugares (vuelos, restaurantes, lugares de trabajo) y
+los eventos de exposición como nodos en un grafo, fue posible realizar
+consultas de ``múltiples saltos'' para identificar clusters de infección
+que eran invisibles en bases de datos
+relacionales\textsuperscript{\citeproc{ref-Ahmed2020}{82}}.
+
+Estos sistemas permitieron una respuesta ante la pandemia diez veces más
+rápida, reduciendo el tiempo de triaje y permitiendo a los epidemiólogos
+visualizar cómo una persona infectada en un vuelo podía originar un
+brote en una comunidad escolar distante a través de varios contactos
+intermedios\textsuperscript{\citeproc{ref-Ahmed2020}{82}}. La capacidad
+de Neo4j para manejar millones de propiedades y relaciones con una
+latencia de milisegundos lo convierte en una herramienta indispensable
+para la vigilancia epidemiológica
+moderna\textsuperscript{\citeproc{ref-Ahmed2020}{82}}.
+
+\subsection{Investigación en Enfermedades Raras y Medicina de
+Precisión}\label{investigaciuxf3n-en-enfermedades-raras-y-medicina-de-precisiuxf3n}
+
+En el ámbito de la medicina genómica, la integración de datos
+multiómicos (genómica, transcriptómica, proteómica) es un reto
+monumental. El hospital infantil Dr.~von Hauner, por ejemplo, utiliza
+Neo4j para conectar las historias clínicas de miles de niños con una
+base de conocimientos de más de 8,000 enfermedades
+raras\textsuperscript{\citeproc{ref-2021}{83}}. Al cruzar las
+variaciones en los 3 mil millones de nucleótidos del genoma humano con
+los fenotipos observados, los médicos pueden identificar variantes
+genéticas causales en el 30\% de los pacientes, algo que antes requería
+años de investigación manual\textsuperscript{\citeproc{ref-2021}{83}}.
+
+Este enfoque se extiende al descubrimiento de fármacos mediante grafos
+como PrimeKG (Precision Medicine Knowledge Graph). PrimeKG integra 20
+conjuntos de datos biomédicos de alta calidad, conteniendo 129,375 nodos
+y más de 4 millones de relaciones (aristas) divididas en 30 tipos
+distintos, como asociaciones gen-enfermedad e interacciones
+fármaco-objetivo\textsuperscript{\citeproc{ref-Aamer2025}{84}}. El uso
+de lenguajes como Cypher permite a los investigadores buscar no solo
+coincidencias exactas, sino patrones de asociación que sugieren nuevos
+usos para fármacos existentes (reposicionamiento de fármacos) basándose
+en la proximidad topológica dentro del
+grafo\textsuperscript{\citeproc{ref-Han2025}{80}}.
+
+\section{Bases de Datos Vectoriales: El Pilar de la Inteligencia
+Artificial
+Clínica}\label{bases-de-datos-vectoriales-el-pilar-de-la-inteligencia-artificial-cluxednica}
+
+La llegada de los modelos de lenguaje extensos (LLM) ha introducido una
+nueva categoría de almacenamiento: las bases de datos vectoriales. Estas
+no almacenan datos en formatos legibles por humanos de forma primaria,
+sino como ``embeddings'', que son vectores numéricos de alta
+dimensionalidad (frecuentemente entre 384 y 1536 dimensiones) que
+capturan la esencia semántica de la
+información\textsuperscript{\citeproc{ref-Best2025}{85}}. La revolución
+de la IA generativa y los sistemas RAG (Retrieval-Augmented Generation)
+se sustenta en estas bases, como se ilustra en la
+\textbf{Figura~\ref{fig-vector-search}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/vector_search.png}}
+
+}
+
+\caption{\label{fig-vector-search}Figura 2: Proceso de búsqueda
+semántica en un espacio vectorial para la recuperación de casos clínicos
+similares.}
+
+\end{figure}%
+
+\subsection{Búsqueda Semántica y Mitigación de
+Alucinaciones}\label{buxfasqueda-semuxe1ntica-y-mitigaciuxf3n-de-alucinaciones}
+
+En medicina, la precisión terminológica es vital, pero la variabilidad
+en la documentación es enorme. Un médico puede anotar ``disnea de
+esfuerzo'', mientras que otro escribe ``falta de aire al caminar''. Una
+búsqueda tradicional por palabras clave en SQL o NoSQL fallaría al
+intentar relacionar estos términos si no existe un mapeo ontológico
+previo muy
+riguroso\textsuperscript{\citeproc{ref-httpsdoiorg1048550arxiv250418793}{86}}.
+Las bases de datos vectoriales resuelven esto mediante la búsqueda de
+similitud semántica. Al convertir las notas clínicas en vectores, el
+sistema puede identificar que ambos conceptos están matemáticamente
+``cerca'' en el espacio vectorial, recuperando la información relevante
+sin necesidad de coincidencia exacta de
+términos\textsuperscript{\citeproc{ref-Best2025}{85}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-warning-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{El Reto de la Precisión Vectorial}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-warning-color!10!white, left=2mm]
+
+A diferencia de SQL, la búsqueda vectorial es aproximada. En un contexto
+clínico, es vital ajustar los umbrales de similitud para evitar
+``alucinaciones'' del modelo de
+IA\textsuperscript{\citeproc{ref-Best2025}{85}}.
+
+\end{tcolorbox}
+
+Esta capacidad es el motor de la Generación Aumentada por Recuperación
+(RAG). RAG conecta un LLM a una base de datos vectorial que contiene el
+conocimiento específico del hospital (guías clínicas internas,
+protocolos de tratamiento y literatura médica
+validada)\textsuperscript{\citeproc{ref-Best2025}{85}}. Cuando un
+profesional de la salud realiza una consulta, el sistema recupera los
+fragmentos de información más relevantes semánticamente y los entrega al
+modelo como contexto. Este proceso reduce drásticamente las
+``alucinaciones'' de la IA, asegurando que las respuestas se basen en
+evidencia real y no en probabilidades estadísticas del modelo de
+lenguaje\textsuperscript{\citeproc{ref-Xu2025}{87}}.
+
+\url{https://www.youtube.com/watch?v=_HQ2H_0Ayy0} Figura V2:
+Funcionamiento del paradigma RAG (Retrieval-Augmented Generation)
+mediante bases de datos vectoriales.
+
+\subsection{Evaluación de Motores Vectoriales: Pinecone, Milvus y
+Weaviate}\label{evaluaciuxf3n-de-motores-vectoriales-pinecone-milvus-y-weaviate}
+
+El mercado de bases de datos vectoriales ofrece diversas opciones
+adaptadas a diferentes necesidades hospitalarias. Pinecone destaca como
+un servicio gestionado (SaaS) que permite una puesta en marcha rápida
+con latencias de búsqueda inferiores a 50 milisegundos, ideal para
+prototipado rápido y aplicaciones que no requieren el control absoluto
+de la infraestructura
+física\textsuperscript{\citeproc{ref-Best2025}{85}}. Sin embargo, para
+instituciones que deben mantener la soberanía total de sus datos
+clínicos por razones legales, Milvus y Weaviate ofrecen alternativas
+robustas de código abierto que pueden desplegarse de forma
+privada\textsuperscript{\citeproc{ref-krbal2021}{88}}.
+
+Milvus está diseñado para la escala masiva de nivel empresarial, siendo
+capaz de gestionar trillones de vectores mediante una arquitectura
+distribuida que separa el almacenamiento del
+cómputo\textsuperscript{\citeproc{ref-krbal2021}{88}}. Weaviate, por su
+parte, integra capacidades de búsqueda híbrida que combinan la potencia
+de los vectores con filtros tradicionales de metadatos (ej. ``buscar
+pacientes con síntomas similares pero solo en el rango de edad de 5 a 10
+años''), lo que proporciona un equilibrio ideal para aplicaciones de
+soporte a la decisión
+clínica\textsuperscript{\citeproc{ref-Best2025}{85}}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tecnología Vectorial
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fortalezas en el Ámbito de la Salud
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limitaciones Técnicas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Pinecone} & Implementación inmediata, cero carga operativa, alta
+disponibilidad\textsuperscript{\citeproc{ref-Best2025}{85}}. &
+Dependencia del proveedor (lock-in), los datos residen en la
+nube\textsuperscript{\citeproc{ref-Vector2025}{89}}. \\
+\textbf{Milvus} & Escalabilidad horizontal ilimitada, ideal para
+genómica o grandes PACS de
+imagenología\textsuperscript{\citeproc{ref-Pinecone2026}{90}}. & Alta
+complejidad de despliegue y mantenimiento
+operativo\textsuperscript{\citeproc{ref-Best2025}{85}}. \\
+\textbf{Weaviate} & Excelente integración de esquemas híbridos y
+facilidad para búsquedas
+filtradas\textsuperscript{\citeproc{ref-Best2025}{85}}. & Rendimiento en
+escalas extremas (billones de vectores) ligeramente inferior a
+Milvus\textsuperscript{\citeproc{ref-Pinecone2026}{90}}. \\
+\textbf{FAISS (Library)} & Velocidad de búsqueda pura en memoria,
+latencia mínima\textsuperscript{\citeproc{ref-Vector2025}{89}}. & No es
+una base de datos completa; carece de persistencia y gestión de red
+nativa\textsuperscript{\citeproc{ref-Vector2025}{89}}. \\
+\end{longtable}
+
+\section{Integración de Estándares: El Desafío de DICOM y HL7
+FHIR}\label{integraciuxf3n-de-estuxe1ndares-el-desafuxedo-de-dicom-y-hl7-fhir}
+
+La arquitectura de la información hospitalaria moderna no puede
+considerarse completa sin abordar la integración de los datos de
+imagenología médica (DICOM) con los datos clínicos (HL7/FHIR).
+Históricamente, estos dos mundos han operado en silos: las imágenes en
+el PACS (Picture Archiving and Communication System) y los datos
+clínicos en el EHR\textsuperscript{\citeproc{ref-BENHAMIDA2021}{91}}.
+
+\subsection{Pipelines de Metadatos DICOM a
+FHIR}\label{pipelines-de-metadatos-dicom-a-fhir}
+
+Un avance crítico en la arquitectura de datos es la capacidad de extraer
+metadatos de los archivos DICOM ---como la modalidad del estudio, la
+parte del cuerpo examinada y la dosis de radiación--- para
+transformarlos en recursos ImagingStudy de
+FHIR\textsuperscript{\citeproc{ref-zeng2020large}{92}}. Esto permite que
+la información de imagenología sea accesible mediante APIs REST
+estándar, facilitando la investigación clínica sin necesidad de acceder
+directamente al almacenamiento binario del
+PACS\textsuperscript{\citeproc{ref-zeng2020large}{92}}.
+
+Para lograr esto a gran escala, se utilizan pipelines de procesamiento
+de datos que incluyen componentes como: 1. \textbf{RSNA MIRC CTP
+(Clinical Trial Processor)}: Actúa como endpoint para recibir estudios
+DICOM desde las modalidades
+médicas\textsuperscript{\citeproc{ref-zeng2020large}{92}}. 2.
+\textbf{Convertidores DICOM-to-FHIR}: Herramientas basadas en mapeos
+estandarizados que transforman etiquetas DICOM (como el tag 0008,0060
+para la modalidad) en códigos de terminología estándar como SNOMED-CT o
+LOINC\textsuperscript{\citeproc{ref-zeng2020large}{92}}. 3.
+\textbf{Apache Kafka}: Utilizado como bus de mensajes para gestionar el
+flujo masivo de recursos FHIR generados, permitiendo una integración
+asíncrona y escalable con el servidor de base de datos
+final\textsuperscript{\citeproc{ref-zeng2020large}{92}}.
+
+Este tipo de arquitectura ha demostrado su eficacia procesando más de
+150,000 estudios en menos de un mes, asegurando la seudonimización
+automática de los datos antes de su integración en repositorios de
+investigación\textsuperscript{\citeproc{ref-zeng2020large}{92}}.
+
+\section{MEGA-RAG: Un Framework para la Veracidad en la IA
+Biomédica}\label{mega-rag-un-framework-para-la-veracidad-en-la-ia-biomuxe9dica}
+
+Dada la criticidad de la información médica, el uso de bases de datos
+vectoriales no es suficiente por sí solo si no se acompaña de una
+arquitectura de refinamiento de respuestas. El framework MEGA-RAG
+representa el estado del arte en esta
+área\textsuperscript{\citeproc{ref-Xu2025}{87}}. A diferencia de los
+sistemas RAG convencionales, MEGA-RAG utiliza un proceso de cuatro
+etapas diseñado específicamente para el dominio público y biomédico:
+
+Primero, el módulo de Recuperación Multifuente (MSER) consulta
+simultáneamente bases de datos de literatura (PubMed), bases de
+políticas de salud (OMS) y grafos de conocimiento (CPubMed-KG). Esta
+combinación de búsqueda semántica mediante FAISS, búsqueda léxica
+mediante BM25 y recuperación guiada por grafos maximiza la captura de
+contexto\textsuperscript{\citeproc{ref-Xu2025}{87}}.
+
+Segundo, el sistema genera múltiples respuestas candidatas mediante
+diferentes técnicas de ``prompting'' y las re-clasifica utilizando
+cross-encoders para seleccionar la opción más precisa
+semánticamente\textsuperscript{\citeproc{ref-Xu2025}{87}}. Tercero, un
+módulo de Evaluación de Alineación Semántica-Evidencial (SEAE) verifica
+la consistencia entre la respuesta generada y la evidencia recuperada
+utilizando métricas avanzadas como BERTScore. Finalmente, si se detectan
+discrepancies, el módulo DISC (Discrepancy-Identified
+Self-Clarification) realiza búsquedas secundarias y ediciones guiadas
+por conocimiento para resolver los conflictos de
+información\textsuperscript{\citeproc{ref-Xu2025}{87}}. Los resultados
+experimentales muestran que este enfoque reduce las alucinaciones en más
+de un 40\% en comparación con los modelos estándar, logrando un balance
+superior en la veracidad
+clínica\textsuperscript{\citeproc{ref-Xu2025}{87}}.
+
+\section{Seguridad, Gobernanza y Cumplimiento
+Normativo}\label{seguridad-gobernanza-y-cumplimiento-normativo}
+
+La implementación de cualquier arquitectura de base de datos en salud
+está sujeta a rigurosas normativas de protección de datos. Mientras que
+SQL ofrece mecanismos de seguridad maduros y probados, las nuevas
+arquitecturas NoSQL y vectoriales han tenido que evolucionar rápidamente
+para ofrecer controles
+equivalentes\textsuperscript{\citeproc{ref-MailewaDissanayaka2017}{93}}.
+
+\subsection{Controles Técnicos en un Entorno Multibase de
+Datos}\label{controles-tuxe9cnicos-en-un-entorno-multibase-de-datos}
+
+La gestión de la Identidad y el Acceso (IAM) debe ser transversal. En
+bases de datos SQL como PostgreSQL, se utilizan políticas de seguridad a
+nivel de fila (Row-Level Security) para asegurar que un médico solo
+pueda ver los registros de sus pacientes
+asignados\textsuperscript{\citeproc{ref-Asiminidis2018}{78}}. En
+sistemas NoSQL y vectoriales, esto se traslada frecuentemente a la capa
+de aplicación o mediante el uso de ``namespaces'' y metadatos de
+filtrado obligatorios que limitan el alcance de la búsqueda
+semántica\textsuperscript{\citeproc{ref-MailewaDissanayaka2017}{93}}.
+
+El cumplimiento de GDPR (Europa) impone requisitos estrictos sobre el
+linaje de los datos y el derecho a la explicación. Aquí, las bases de
+datos de grafos ofrecen una ventaja técnica única: permiten mapear y
+visualizar el flujo de la información personal a través de los diversos
+sistemas del hospital, identificando exactamente qué aplicaciones
+procesan qué datos y con qué
+propósito\textsuperscript{\citeproc{ref-Gdpr2026}{46}}. Esta capacidad
+de introspección del grafo facilita enormemente las auditorías de los
+Oficiales de Protección de Datos (DPO) al presentar una ``imagen clara''
+del ciclo de vida del dato\textsuperscript{\citeproc{ref-Gdpr2026}{46}}.
+
+\subsection{Comparativa de Controles de Seguridad: SQL vs.~NoSQL
+vs.~Vector}\label{comparativa-de-controles-de-seguridad-sql-vs.-nosql-vs.-vector}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Control de Seguridad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arquitectura SQL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arquitectura NoSQL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bases de Datos Vectoriales
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Cifrado en Reposo} & Nativo y maduro (TDE,
+AES-256)\textsuperscript{\citeproc{ref-MailewaDissanayaka2017}{93}}. &
+Soportado por motores líderes
+(MongoDB/HBase)\textsuperscript{\citeproc{ref-MailewaDissanayaka2017}{93}}.
+& Dependiente de la infraestructura (Cloud o Volúmenes
+cifrados)\textsuperscript{\citeproc{ref-Best2025}{85}}. \\
+\textbf{Auditoría de Acceso} & Registros detallados de cada sentencia
+SQL (Fine-grained)\textsuperscript{\citeproc{ref-Asiminidis2018}{78}}. &
+Logs de operaciones a nivel de documento o
+colección\textsuperscript{\citeproc{ref-MailewaDissanayaka2017}{93}}. &
+Trazabilidad de consultas API y acceso a
+índices\textsuperscript{\citeproc{ref-Best2025}{85}}. \\
+\textbf{Aislamiento de Datos} & Esquemas lógicos y niveles de
+aislamiento ACID\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. &
+Particionamiento físico (Sharding) y
+Réplicas\textsuperscript{\citeproc{ref-Postgres2025}{79}}. & Espacios
+vectoriales lógicos (Namespaces) y filtrado de
+metadatos\textsuperscript{\citeproc{ref-Does2026}{94}}. \\
+\end{longtable}
+
+\section{Análisis Comparativo y Selección de la Arquitectura de
+Información}\label{anuxe1lisis-comparativo-y-selecciuxf3n-de-la-arquitectura-de-informaciuxf3n}
+
+La elección de una base de datos en el contexto hospitalario no es una
+decisión de ``talla única''. La realidad técnica indica que la
+persistencia políglota es la solución más robusta: utilizar la
+herramienta adecuada para cada tipo de
+dato\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. Este ecosistema
+híbrido se detalla en la \textbf{Figura~\ref{fig-polyglot-arch}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/polyglot_arch.png}}
+
+}
+
+\caption{\label{fig-polyglot-arch}Figura 3: Arquitectura de persistencia
+políglota para un ecosistema de salud integral y resiliente.}
+
+\end{figure}%
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo de Arquitectura
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ventajas Técnicas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Desventajas / Desafíos
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Escenario de Uso Ideal
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{SQL (Relacional)} & Integridad de datos inigualable (ACID),
+soporte total para transacciones financieras y clínicas
+críticas\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. &
+Dificultad para manejar datos no estructurados a gran escala; escalado
+horizontal costoso\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. &
+Core del EHR, Facturación, Maestro de Pacientes (MPI), Inventario de
+Farmacia\textsuperscript{\citeproc{ref-Nosql2026}{74}}. \\
+\textbf{NoSQL (Documental/Columnar)} & Alta velocidad de escritura,
+escalabilidad horizontal barata, flexibilidad de esquema para datos
+cambiantes\textsuperscript{\citeproc{ref-Villaverde2022}{73}}. &
+Sacrificio de la consistencia inmediata (consistencia eventual); falta
+de JOINS complejos
+nativos\textsuperscript{\citeproc{ref-Asiminidis2018}{78}}. & Telemetría
+de dispositivos vestibles, almacenamiento de logs de sistemas,
+repositorios de notas clínicas
+masivos\textsuperscript{\citeproc{ref-Nosql2026}{74}}. \\
+\textbf{Grafos de Conocimiento} & Excelente para el análisis de
+relaciones complejas, descubrimiento de patrones y razonamiento
+biológico\textsuperscript{\citeproc{ref-Han2025}{80}}. & Curva de
+aprendizaje elevada (Cypher/Gremlin); menor rendimiento en inserciones
+transaccionales simples\textsuperscript{\citeproc{ref-Han2025}{80}}. &
+Epidemiología, Medicina Genómica, Redes de Interacción de Fármacos,
+Diagnóstico de Enfermedades
+Raras\textsuperscript{\citeproc{ref-Ahmed2020}{82}}. \\
+\textbf{Bases de Datos Vectoriales} & Habilita la búsqueda semántica
+avanzada y el uso de IA generativa (RAG) con contexto clínico
+real\textsuperscript{\citeproc{ref-Best2025}{85}}. & Precisión
+aproximada (no exacta); requiere gestión experta de modelos de embedding
+y actualizaciones de
+índices\textsuperscript{\citeproc{ref-Best2025}{85}}. & Soporte a la
+decisión clínica mediante lenguaje natural, búsqueda de casos similares
+en imágenes/notas, chatbots
+médicos\textsuperscript{\citeproc{ref-Best2025}{85}}. \\
+\end{longtable}
+
+\url{https://www.youtube.com/watch?v=kkeFE6iRfMM} Figura V1: Criterios
+técnicos para la selección de la arquitectura de base de datos adecuada
+en entornos complejos.
+
+\section{Conclusión}\label{conclusiuxf3n-1}
+
+La arquitectura de la información hospitalaria moderna no puede
+considerarse completa sin abordar la integración de los datos de
+imagenología médica (DICOM) con los datos clínicos (HL7/FHIR). La
+convergencia tecnológica es la tendencia dominante. Estamos presenciando
+cómo las fronteras entre estas arquitecturas se desvanecen. Bases de
+datos como PostgreSQL están integrando capacidades vectoriales
+(pgvector) y soporte avanzado para JSON, mientras que sistemas NoSQL
+como MongoDB están añadiendo soporte para transacciones ACID
+multi-documento y búsqueda vectorial
+nativa\textsuperscript{\citeproc{ref-Postgres2025}{79}}.
+
+Para el experto en informática biomédica, el reto no es elegir ``una''
+base de datos, sino diseñar una orquestación donde el SQL garantice la
+fidelidad del historial clínico, el NoSQL maneje el flujo incesante de
+datos de sensores, los grafos revelen las conexiones biológicas ocultas
+y las bases vectoriales permitan que la inteligencia artificial se
+convierta en un asistente clínico seguro y confiable. Esta arquitectura
+híbrida es el único camino viable para transformar el océano de datos de
+salud en conocimiento accionable que mejore la vida de los pacientes.
+
+\bookmarksetup{startatroot}
+
+\chapter{Ingeniería de Características y Preprocesamiento en Salud: El
+Arte de la Refinación del
+Dato}\label{ingenieruxeda-de-caracteruxedsticas-y-preprocesamiento-en-salud-el-arte-de-la-refinaciuxf3n-del-dato}
+
+Si el dato crudo es el ``petróleo'' de la inteligencia artificial
+moderna, la ingeniería de características (feature engineering) es la
+refinería que lo transforma en combustible utilizable. En el dominio de
+la salud, este proceso no es meramente técnico, sino profundamente
+clínico y ético.
+
+\url{https://www.youtube.com/watch?v=Bg3CjiJ67Cc} Figura V1:
+Transformación de datos crudos en predicciones precisas mediante
+ingeniería de características.
+
+Un modelo predictivo es tan bueno como la representación de los datos
+que lo alimentan. Este capítulo desglosa las técnicas avanzadas para
+limpiar, imputar y transformar datos biomédicos heterogéneos, abordando
+desde la variabilidad de las señales fisiológicas hasta los sesgos
+ocultos en los registros electrónicos de salud (EHR). Se explora cómo el
+aprendizaje profundo está desplazando la ingeniería manual hacia el
+aprendizaje de representación (representation learning), pero subraya
+por qué el conocimiento del dominio médico sigue siendo insustituible
+para evitar modelos espurios.
+
+\section{Limpieza de Datos y Manejo de Valores Atípicos
+(Outliers)}\label{limpieza-de-datos-y-manejo-de-valores-atuxedpicos-outliers}
+
+La primera línea de defensa contra un modelo de IA defectuoso es una
+limpieza de datos rigurosa. En medicina, los valores atípicos pueden ser
+errores de artefacto o señales críticas de una patología extrema.
+Distinguirlos es vital\textsuperscript{\citeproc{ref-Data2026}{28}}.
+
+\marginnote{\begin{footnotesize}
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-note-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Outliers: ¿Artefacto o Clínica?}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, left=2mm]
+
+Un outlier en salud puede ser un error de sensor o una emergencia
+médica. La decisión de eliminarlo debe basarse en el conocimiento
+fisiológico y no solo en criterios estadísticos rígidos.
+
+\end{tcolorbox}
+
+\end{footnotesize}}
+
+\subsection{Tipología de Errores en Datos
+Clínicos}\label{tipologuxeda-de-errores-en-datos-cluxednicos}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Errores de Unidad}: Un clásico en la informática médica. Un
+  sistema registra la altura en centímetros (175) y otro en metros
+  (1.75). Si no se normalizan, un modelo podría interpretar a un
+  paciente como un gigante o una persona
+  diminuta\textsuperscript{\citeproc{ref-Pak2024}{95}}.
+\item
+  \textbf{Artefactos Fisiológicos}: En un electrocardiograma (ECG), un
+  movimiento brusco del paciente puede generar un pico de voltaje que
+  simula una arritmia ventricular. Algoritmos de filtrado de paso banda
+  y técnicas de descomposición modal empírica (EMD) son necesarios para
+  aislar la señal cardíaca real del ruido
+  muscular\textsuperscript{\citeproc{ref-Malik2022}{96}}.
+\item
+  \textbf{Datos Imposibles}: Un registro de temperatura corporal de
+  300°C o una presión arterial sistólica de -20 mmHg. Estos deben ser
+  detectados mediante reglas de rango basadas en la fisiología humana
+  (ej. temperatura válida entre 35°C y 43°C, salvo casos de hipotermia
+  severa controlada)\textsuperscript{\citeproc{ref-Data2026}{28}}.
+\end{enumerate}
+
+\subsection{Estrategias de Detección}\label{estrategias-de-detecciuxf3n}
+
+La identificación precisa de estos valores, como se detalla en la
+\textbf{Figura~\ref{fig-outlier-detection}}, permite limpiar el dataset
+sin comprometer la integridad clínica del modelo.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/outlier_detection.png}}
+
+}
+
+\caption{\label{fig-outlier-detection}Figura 1: Métodos estadísticos
+(Z-Score e IQR) para la identificación de anomalías y artefactos en
+datos clínicos.}
+
+\end{figure}%
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Método Z-Score}: Identifica valores que se alejan más de 3
+  desviaciones estándar de la media. Útil para distribuciones gaussianas
+  normales (como la altura en una población sana), pero peligroso en
+  parámetros con distribuciones de ``cola larga'' como los costos
+  hospitalarios o los niveles de dímero-D en pacientes
+  COVID-19\textsuperscript{\citeproc{ref-Baykal2024}{97}}.
+\item
+  \textbf{Rango Intercuartílico (IQR)}: Más robusto ante valores
+  extremos. Se definen como outliers aquellos puntos que caen por debajo
+  de Q1 - 1.5\emph{IQR o por encima de Q3 +
+  1.5}IQR\textsuperscript{\citeproc{ref-Baykal2024}{97}}.
+\item
+  \textbf{Isolation Forests}: Un algoritmo de aprendizaje no supervisado
+  eficaz para detectar anomalías en espacios de alta dimensión, como
+  identificar un perfil de laboratorio ``raro'' que no encaja con
+  ninguna patología conocida
+  estándar\textsuperscript{\citeproc{ref-MaryShyni2023}{98}}.
+\end{itemize}
+
+\section{El Problema de los Datos Faltantes (Missing
+Data)}\label{el-problema-de-los-datos-faltantes-missing-data}
+
+En un EHR, la ausencia de evidencia no es evidencia de ausencia. Que no
+haya un registro de glucosa no significa que el paciente tenga glucosa
+normal; significa que no se
+midió\textsuperscript{\citeproc{ref-Feng2019}{99}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-caution-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-caution-color}{\faFire}\hspace{0.5em}{La Ausencia de Registro no es Normalidad}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-caution-color!10!white, left=2mm]
+
+Ignorar el motivo de la falta de un dato (mecanismo MNAR) puede llevar a
+modelos que asumen que la falta de pruebas equivale a buena salud,
+introduciendo sesgos graves en la predicción de riesgos.
+
+\end{tcolorbox}
+
+Entender el mecanismo de la pérdida es crucial para elegir la estrategia
+de imputación correcta.
+
+\subsection{Mecanismos de Ausencia}\label{mecanismos-de-ausencia}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{MCAR (Missing Completely At Random)}: La falta del dato no
+  tiene relación con el estado del paciente. Ejemplo: una muestra de
+  sangre se derramó en el laboratorio. Es el escenario ideal pero el
+  menos frecuente\textsuperscript{\citeproc{ref-Wells2013}{100}}.
+\item
+  \textbf{MAR (Missing At Random)}: La probabilidad de falta depende de
+  otros datos observados. Ejemplo: es menos probable que se registre la
+  presión arterial en pacientes jóvenes y sanos que acuden por una
+  fractura, en comparación con pacientes hipertensos
+  conocidos\textsuperscript{\citeproc{ref-Wells2013}{100}}.
+\item
+  \textbf{MNAR (Missing Not At Random)}: La falta depende del valor
+  mismo que falta. Ejemplo: un paciente con depresión severa puede no
+  responder a cuestionarios de salud mental precisamente debido a su
+  apatía. Ignorar este mecanismo introduce sesgos
+  graves\textsuperscript{\citeproc{ref-Wells2013}{100}}.
+\end{enumerate}
+
+\subsection{Estrategias de Imputación
+Avanzada}\label{estrategias-de-imputaciuxf3n-avanzada}
+
+La selección de la estrategia más adecuada depende del mecanismo de
+ausencia, como se ilustra en el árbol de decisión de la
+\textbf{Figura~\ref{fig-imputation-flow}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/imputation_flow.png}}
+
+}
+
+\caption{\label{fig-imputation-flow}Figura 2: Árbol de decisión para la
+selección de estrategias de imputación basadas en el mecanismo de
+ausencia.}
+
+\end{figure}%
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Método
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ventajas/Desventajas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Caso de Uso en Salud
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Imputación por Media/Mediana} & Reemplazar el nulo por el
+promedio poblacional. & \textbf{Desventaja}: Reduce artificialmente la
+varianza y distorsiona las
+correlaciones\textsuperscript{\citeproc{ref-Feng2019}{99}}. & Solo para
+variables auxiliares de bajo impacto en MCAR. \\
+\textbf{LOCF (Last Observation Carried Forward)} & Usar el último valor
+conocido del paciente. & \textbf{Ventaja}: Refleja la inercia
+fisiológica. \textbf{Riesgo}: Asume estabilidad en condiciones
+agudas\textsuperscript{\citeproc{ref-Amin2017}{101}}. & Series
+temporales de signos vitales en UCI estable. \\
+\textbf{MICE (Multiple Imputation by Chained Equations)} & Crea
+múltiples datasets imputados basados en regresiones de otras variables.
+& \textbf{Ventaja}: Captura la incertidumbre de la imputación.
+\textbf{Desventaja}: Computacionalmente
+costoso\textsuperscript{\citeproc{ref-DhilsathFathima2021}{102}}. &
+Estudios epidemiológicos con variables complejas interrelacionadas. \\
+\textbf{KNN Imputation} & Busca los ``k'' pacientes más similares y
+promedia sus valores. & \textbf{Ventaja}: No asume una distribución
+lineal. \textbf{Desventaja}: Lento en Big
+Data\textsuperscript{\citeproc{ref-Chan2025}{103}}. & Rellenar datos de
+laboratorio faltantes basados en fenotipos similares. \\
+\textbf{GAIN (Generative Adversarial Imputation Nets)} & Usa una GAN
+donde el generador intenta imputar y el discriminador intenta detectar
+qué datos son reales o
+imputados\textsuperscript{\citeproc{ref-Erman2025}{104}}. &
+\textbf{Ventaja}: Estado del arte en precisión. Preserva la distribución
+real\textsuperscript{\citeproc{ref-Erman2025}{104}}. & Datasets masivos
+para entrenamiento de Deep Learning. \\
+\end{longtable}
+
+\url{https://www.youtube.com/watch?v=KWrZ59nLLSg} Figura V2: Técnicas
+avanzadas de imputación para mitigar el impacto de los datos faltantes
+en salud.
+
+\section{Ingeniería de Características Específica del
+Dominio}\label{ingenieruxeda-de-caracteruxedsticas-especuxedfica-del-dominio}
+
+Más allá de limpiar, la ingeniería de características busca crear nuevas
+variables que capturen mejor la fisiología
+subyacente\textsuperscript{\citeproc{ref-Zhou2025}{105}}.
+
+\subsection{Datos Tabulares (EHR)}\label{datos-tabulares-ehr}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Índice de Comorbilidad de Charlson}: En lugar de usar 20
+  columnas binarias para enfermedades individuales, se calcula un score
+  único que pondera la gravedad (ej. SIDA tiene más peso que diabetes no
+  complicada). Esto reduce la dimensionalidad y mejora la predicción de
+  mortalidad\textsuperscript{\citeproc{ref-Soos2025}{106}}.
+\item
+  \textbf{Variables de Tiempo}: ``Tiempo desde la última admisión'' o
+  ``Frecuencia de visitas en el último año'' son predictores más
+  potentes de reingreso que el diagnóstico en sí
+  mismo\textsuperscript{\citeproc{ref-Sohrabi2019}{107}}.
+\end{itemize}
+
+\subsection{Señales Temporales (Series de
+Tiempo)}\label{seuxf1ales-temporales-series-de-tiempo}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Dominio de la Frecuencia}: Transformar un ECG del dominio del
+  tiempo (voltaje vs tiempo) al dominio de la frecuencia mediante la
+  Transformada Rápida de Fourier (FFT) para analizar la variabilidad de
+  la frecuencia cardíaca (HRV), un biomarcador clave de estrés
+  autonómico\textsuperscript{\citeproc{ref-Gallardo2022}{108}}.
+\item
+  \textbf{Entropía de Muestra}: Medir la complejidad o ``caos'' de una
+  señal. Una señal cardíaca demasiado regular puede indicar patología
+  (pérdida de adaptabilidad
+  fisiológica)\textsuperscript{\citeproc{ref-Amarantidis2019}{109}}.
+\end{itemize}
+
+\subsection{Imágenes Médicas
+(Radiómica)}\label{imuxe1genes-muxe9dicas-radiuxf3mica}
+
+La radiómica extrae características cuantitativas invisibles al ojo
+humano, como se representa en el proceso de la
+\textbf{Figura~\ref{fig-radiomics-extraction}}.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/radiomics_extraction.png}}
+
+}
+
+\caption{\label{fig-radiomics-extraction}Figura 3: Proceso de extracción
+radiómica: transformando imágenes en características cuantitativas de
+textura y forma.}
+
+\end{figure}%
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Características de Primer Orden}: Histograma de intensidades
+  (media, asimetría, curtosis del
+  tumor)\textsuperscript{\citeproc{ref-Gillies2016}{110}}.
+\item
+  \textbf{Características de Textura (Segundo Orden)}: Matriz de
+  Co-ocurrencia de Niveles de Gris (GLCM). Mide la homogeneidad o el
+  contraste local, útil para diferenciar tumores benignos (homogéneos)
+  de malignos
+  (heterogéneos)\textsuperscript{\citeproc{ref-Vujasinovic2015}{111}}.
+\item
+  \textbf{Características de Forma}: Compacidad, esfericidad y volumen
+  fractal del tumor\textsuperscript{\citeproc{ref-Gillies2016}{110}}.
+\end{itemize}
+
+\section{Sesgo Algorítmico y Equidad
+(Fairness)}\label{sesgo-algoruxedtmico-y-equidad-fairness}
+
+El preprocesamiento es el punto donde se introducen o se amplifican los
+sesgos sociales. Si un modelo se entrena con datos históricos de un
+sistema de salud que ha discriminado sistemáticamente a una minoría, la
+IA aprenderá y automatizará esa
+discriminación\textsuperscript{\citeproc{ref-Algorithmic2026}{112}}.
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-warning-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Automatización de la Discriminación Histórica}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-warning-color!10!white, left=2mm]
+
+Si un dataset refleja discriminación histórica (ej. menor gasto en
+minorías), el modelo aprenderá a infravalorar la necesidad médica de
+esos grupos si el costo se usa como proxy de
+salud\textsuperscript{\citeproc{ref-obermeyer2019dissecting}{113}}.
+
+\end{tcolorbox}
+
+\subsection{Fuentes de Sesgo en el
+Preprocesamiento}\label{fuentes-de-sesgo-en-el-preprocesamiento}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Sesgo de Representación}: Si un dataset de dermatología
+  contiene un 90\% de imágenes de piel clara, el modelo tendrá un
+  rendimiento pobre en pieles oscuras, aumentando el riesgo de falsos
+  negativos en diagnósticos de
+  melanoma\textsuperscript{\citeproc{ref-Skin2026}{114}}.
+\item
+  \textbf{Sesgo de Etiqueta (Label Bias)}: Usar el ``costo sanitario''
+  como proxy (sustituto) de la ``necesidad médica'' es un error
+  fundacional. Un estudio famoso en \emph{Science} (Obermeyer et al.,
+  2019) mostró que un algoritmo infravaloraba la gravedad de pacientes
+  negros porque, a igual nivel de enfermedad, gastaban menos dinero en
+  salud debido a barreras de acceso. Al corregir la etiqueta objetivo de
+  ``costo'' a ``biomarcadores de enfermedad'', el sesgo se redujo
+  significativamente\textsuperscript{\citeproc{ref-obermeyer2019dissecting}{113}}.
+\end{enumerate}
+
+\subsection{Técnicas de Mitigación}\label{tuxe9cnicas-de-mitigaciuxf3n}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Re-weighting (Reponderación)}: Asignar mayor peso en la
+  función de pérdida a los ejemplos de grupos minoritarios durante el
+  entrenamiento\textsuperscript{\citeproc{ref-Mitigation2026}{115}}.
+\item
+  \textbf{Adversarial De-biasing}: Entrenar el modelo con una ``cabeza''
+  adversaria que intenta predecir el atributo protegido (ej. raza o
+  género) a partir de las características latentes. El objetivo es que
+  el modelo principal aprenda características predictivas de la
+  enfermedad pero ``ciegas'' al atributo
+  protegido\textsuperscript{\citeproc{ref-Kiani2025}{116}}.
+\item
+  \textbf{Fairness through Awareness}: Incluir explícitamente el
+  atributo protegido en el modelo para poder ajustar las predicciones y
+  garantizar la equidad estadística (ej. igualar las tasas de falsos
+  positivos entre grupos)\textsuperscript{\citeproc{ref-Gmez2025}{117}}.
+\end{itemize}
+
+\section{Normalización y
+Estandarización}\label{normalizaciuxf3n-y-estandarizaciuxf3n}
+
+Las redes neuronales convergen más rápido y mejor si los datos están en
+una escala similar. * \textbf{Min-Max Scaling}: Escala los datos a un
+rango {[}0, 1{]}. Muy sensible a outliers. Útil para imágenes (píxeles
+0-255)\textsuperscript{\citeproc{ref-SurendraKumarReddyKoduru2022}{118}}.
+* \textbf{Z-Score Standardization}: Centra los datos en 0 con desviación
+estándar de 1. Preferible para la mayoría de algoritmos de Machine
+Learning (SVM, Regresión Logística, Redes Neuronales) ya que maneja
+mejor los outliers que
+Min-Max\textsuperscript{\citeproc{ref-SurendraKumarReddyKoduru2022}{118}}.
+
+\section{Datos Sintéticos: La Nueva
+Frontera}\label{datos-sintuxe9ticos-la-nueva-frontera}
+
+Cuando los datos reales son escasos o demasiado sensibles para compartir
+(privacidad), la generación de datos sintéticos mediante GANs
+(Generative Adversarial Networks) o Modelos de Difusión ofrece una
+solución\textsuperscript{\citeproc{ref-Sharma2025}{119}}.
+
+\marginnote{\begin{footnotesize}
+
+\begin{tcolorbox}[enhanced jigsaw, titlerule=0mm, colframe=quarto-callout-important-color-frame, opacitybacktitle=0.6, toprule=.15mm, opacityback=0, arc=.35mm, bottomtitle=1mm, bottomrule=.15mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Datos Sintéticos y el RGPD}, breakable, toptitle=1mm, leftrule=.75mm, rightrule=.15mm, colback=white, coltitle=black, colbacktitle=quarto-callout-important-color!10!white, left=2mm]
+
+Sistemas como SynTEG (Synthetic Twin Electronic HR Generation) pueden
+crear cohortes de pacientes virtuales que mantienen las propiedades
+estadísticas y correlaciones de la población real (ej. prevalencia de
+diabetes aumenta con la edad) sin corresponder a ningún individuo real,
+permitiendo compartir datos para investigación abierta sin violar el
+RGPD\textsuperscript{\citeproc{ref-AbdelKhalek2025}{120}}.
+
+\end{tcolorbox}
+
+\end{footnotesize}}
+
+\section{Conclusión}\label{conclusiuxf3n-2}
+
+La ingeniería de características en salud es un acto de traducción:
+traduce la complejidad biológica y los procesos clínicos a un lenguaje
+matemático. No es un paso puramente mecanicista; requiere una
+supervisión clínica constante. Asumir que un valor faltante es cero o
+que el costo equivale a salud son decisiones de preprocesamiento con
+profundas implicaciones éticas. En la era del Deep Learning, aunque las
+redes pueden aprender sus propias características, la preparación
+cuidadosa de los datos, la imputación consciente y la auditoría de
+sesgos siguen siendo los pilares de una IA médica segura, justa y
+eficaz.
+
+\bookmarksetup{startatroot}
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\markboth{References}{References}
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{0}{1}
+\bibitem[\citeproctext]{ref-Exponential2026}
+\CSLLeftMargin{1. }%
+\CSLRightInline{The exponential growth of data \textbar{}
+6092b3f1c8418040ac191cf3889010ef, fecha de acceso: enero 30, 2026.
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Harness2026}
+\CSLLeftMargin{2. }%
+\CSLRightInline{How to harness health data to improve patient outcomes,
+fecha de acceso: enero 30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Lukhele2025}
+\CSLLeftMargin{3. }%
+\CSLRightInline{Lukhele. Workforce Development in Genomic Data Science
+for Health: A Worldview. \emph{Annual Review of Genomics and Human
+Genetics}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1146/annurev-genom-012224-122440}{10.1146/annurev-genom-012224-122440}}
+
+\bibitem[\citeproctext]{ref-Hamlomo2025}
+\CSLLeftMargin{4. }%
+\CSLRightInline{Hamlomo. A systematic review of low-rank and local
+low-rank matrix approximation in big data medical imaging. \emph{Neural
+Computing and Applications}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1007/s00521-025-11055-2}{10.1007/s00521-025-11055-2}}
+
+\bibitem[\citeproctext]{ref-Majeed2023}
+\CSLLeftMargin{5. }%
+\CSLRightInline{Majeed. ISA: Internet of Medical Things (IoMT) in Smart
+Healthcare and its Applications: A Review. \emph{2023 3rd International
+Conference on Artificial Intelligence (ICAI)}. Advance online
+publication 2023.
+doi:\href{https://doi.org/10.1109/icai58407.2023.10136661}{10.1109/icai58407.2023.10136661}}
+
+\bibitem[\citeproctext]{ref-Strategies2026}
+\CSLLeftMargin{6. }%
+\CSLRightInline{Strategies to Overcome Data Rich, Information Poor
+(DRIP) Syndrome in Neonatology. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Ghiassi2019}
+\CSLLeftMargin{7. }%
+\CSLRightInline{Ghiassi. Robust (Deep) Learning Framework Against Dirty
+Labels and Beyond. \emph{2019 First IEEE International Conference on
+Trust, Privacy and Security in Intelligent Systems and Applications
+(TPS-ISA)}. Advance online publication 2019.
+doi:\href{https://doi.org/10.1109/tps-isa48467.2019.00038}{10.1109/tps-isa48467.2019.00038}}
+
+\bibitem[\citeproctext]{ref-PeeyushKhandelwal2025}
+\CSLLeftMargin{8. }%
+\CSLRightInline{Peeyush Khandelwal. Healthcare Interoperability:
+Breaking Down Data Silos through Automation. \emph{International Journal
+of Scientific Research in Computer Science, Engineering and Information
+Technology}. Advance online publication 2025.
+doi:\href{https://doi.org/10.32628/cseit251112379}{10.32628/cseit251112379}}
+
+\bibitem[\citeproctext]{ref-Bodenreider2018}
+\CSLLeftMargin{9. }%
+\CSLRightInline{Bodenreider. Recent Developments in Clinical
+Terminologies --- SNOMED CT, LOINC, and RxNorm. \emph{Yearbook of
+Medical Informatics}. Advance online publication 2018.
+doi:\href{https://doi.org/10.1055/s-0038-1667077}{10.1055/s-0038-1667077}}
+
+\bibitem[\citeproctext]{ref-Ohlsen2024}
+\CSLLeftMargin{10. }%
+\CSLRightInline{Ohlsen. PCEtoFHIR: Decomposition of Postcoordinated
+SNOMED CT Expressions for Storage as HL7 FHIR Resources. \emph{JMIR
+Medical Informatics}. Advance online publication 2024.
+doi:\href{https://doi.org/10.2196/57853}{10.2196/57853}}
+
+\bibitem[\citeproctext]{ref-Dicom2026}
+\CSLLeftMargin{11. }%
+\CSLRightInline{DICOM Standard, fecha de acceso: enero 30, 2026. Advance
+online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Billion2026}
+\CSLLeftMargin{12. }%
+\CSLRightInline{Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Watson2026}
+\CSLLeftMargin{13. }%
+\CSLRightInline{Why IBM Watson for Oncology Failed \textbar{} by Dr.
+Varun Gupta. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-httpsdoiorg1048550arxiv250110555}
+\CSLLeftMargin{14. }%
+\CSLRightInline{Dongjie Wang, Yanyong Huang, Wangyang Ying, Haoyue Bai,
+Nanxu Gong, Xinyuan Wang, Sixun Dong, Tao Zhe, Kunpeng Liu, Meng Xiao,
+Pengfei Wang, Pengyang Wang, Hui Xiong, Yanjie Fu. Towards Data-Centric
+AI: A Comprehensive Survey of Traditional, Reinforcement, and Generative
+Approaches for Tabular Data Transformation. Advance online publication
+2025.
+doi:\href{https://doi.org/10.48550/ARXIV.2501.10555}{10.48550/ARXIV.2501.10555}}
+
+\bibitem[\citeproctext]{ref-Lakehouse2026}
+\CSLLeftMargin{15. }%
+\CSLRightInline{Lakehouse: A New Generation of Open Platforms that Unify
+Data Warehousing and AI, fecha de acceso: enero 30, 2026. Advance online
+publication 2026.}
+
+\bibitem[\citeproctext]{ref-2024}
+\CSLLeftMargin{16. }%
+\CSLRightInline{Unknown. 10.B. Scientific session: The European Health
+Data Space (EHDS): A sea of change for health data in Europe.
+\emph{European Journal of Public Health}. Advance online publication
+2024.
+doi:\href{https://doi.org/10.1093/eurpub/ckae144.623}{10.1093/eurpub/ckae144.623}}
+
+\bibitem[\citeproctext]{ref-carter2019managing}
+\CSLLeftMargin{17. }%
+\CSLRightInline{Hyoun-Joong Kong. Managing Unstructured Big Data in
+Healthcare System. \emph{Healthcare Informatics Research}. 2019;25(1):1.
+doi:\href{https://doi.org/10.4258/hir.2019.25.1.1}{10.4258/hir.2019.25.1.1}}
+
+\bibitem[\citeproctext]{ref-Unstructured2026a}
+\CSLLeftMargin{18. }%
+\CSLRightInline{Unstructured data \textbar{} Fast Data Science, fecha de
+acceso: enero 30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Sedlakova2022}
+\CSLLeftMargin{19. }%
+\CSLRightInline{Jana Sedlakova, Paola Daniore, Andrea Horn Wintsch,
+Markus Wolf, Mina Stanikic, Christina Haag, Chloé Sieber, Gerold
+Schneider, Kaspar Staub, Dominik Alois Ettlin, Oliver Grübner, Fabio
+Rinaldi, Viktor von Wyl. Challenges and best practices for digital
+unstructured data enrichment in health research: a systematic narrative
+review. Advance online publication julio de 2022.
+doi:\href{https://doi.org/10.1101/2022.07.28.22278137}{10.1101/2022.07.28.22278137}}
+
+\bibitem[\citeproctext]{ref-mille2021automated}
+\CSLLeftMargin{20. }%
+\CSLRightInline{T. Miller, others. Automated Extraction of Tumor Staging
+and Diagnosis Information From Surgical Pathology Reports. \emph{JCO
+Clinical Cancer Informatics}. 2021;5.
+doi:\href{https://doi.org/10.1200/CCI.21.00045}{10.1200/CCI.21.00045}}
+
+\bibitem[\citeproctext]{ref-Quesque2024}
+\CSLLeftMargin{21. }%
+\CSLRightInline{Quesque. Defining key concepts for mental state
+attribution. \emph{Communications Psychology}. Advance online
+publication 2024.
+doi:\href{https://doi.org/10.1038/s44271-024-00077-6}{10.1038/s44271-024-00077-6}}
+
+\bibitem[\citeproctext]{ref-Basic2026}
+\CSLLeftMargin{22. }%
+\CSLRightInline{Overview: Basic DICOM File Structure \textbar{} An
+Overview of the DICOM File Format \textbar{} DICOM C API Help. Advance
+online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Dicom2026a}
+\CSLLeftMargin{23. }%
+\CSLRightInline{Understanding DICOM \textbar{} Towards Data Science,
+fecha de acceso: enero 30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Imaging2026}
+\CSLLeftMargin{24. }%
+\CSLRightInline{Imaging Data 101 \textbar{} UCSF Radiology, fecha de
+acceso: enero 30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Edrn2026}
+\CSLLeftMargin{25. }%
+\CSLRightInline{EDRN DICOM De-identification Process --- Early Detection
+..., fecha de acceso: enero 30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Brinkmann2009}
+\CSLLeftMargin{26. }%
+\CSLRightInline{Brinkmann. Large-scale electrophysiology: Acquisition,
+compression, encryption, and storage of big data. \emph{Journal of
+Neuroscience Methods}. Advance online publication 2009.
+doi:\href{https://doi.org/10.1016/j.jneumeth.2009.03.022}{10.1016/j.jneumeth.2009.03.022}}
+
+\bibitem[\citeproctext]{ref-httpsdoiorg1048550arxiv240500300}
+\CSLLeftMargin{27. }%
+\CSLRightInline{Fukeng Huang, Jie Shen. On a new class of BDF and IMEX
+schemes for parabolic type equations. Advance online publication 2024.
+doi:\href{https://doi.org/10.48550/ARXIV.2405.00300}{10.48550/ARXIV.2405.00300}}
+
+\bibitem[\citeproctext]{ref-Data2026}
+\CSLLeftMargin{28. }%
+\CSLRightInline{Data Preprocessing in Healthcare: A Guide to Cleaning
+and... Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-httpsdoiorg1048550arxiv251114618}
+\CSLLeftMargin{29. }%
+\CSLRightInline{Severin Kohler, Jordi Piera Jiménez, Michael Anywar,
+Lars Fuhrmann, Heather Leslie, Maximilian Meixner, Julian Saß, Florian
+Kärcher, Diego Boscá, Birger Haarbrandt, Michael Marschollek, Roland
+Eils. FHIRconnect: Towards a seamless integration of openEHR and FHIR.
+Advance online publication 2025.
+doi:\href{https://doi.org/10.48550/ARXIV.2511.14618}{10.48550/ARXIV.2511.14618}}
+
+\bibitem[\citeproctext]{ref-Fhir2026}
+\CSLLeftMargin{30. }%
+\CSLRightInline{FHIR vs HL7: A Detailed Guide with Practical Examples.
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Kumagai2025}
+\CSLLeftMargin{31. }%
+\CSLRightInline{Kumagai. Reconstruction of a Large-Scale Real-World HL7
+v2.5 Database Using HL7 FHIR®. \emph{Studies in Health Technology and
+Informatics}. Advance online publication 2025.
+doi:\href{https://doi.org/10.3233/shti250823}{10.3233/shti250823}}
+
+\bibitem[\citeproctext]{ref-Deep2026}
+\CSLLeftMargin{32. }%
+\CSLRightInline{DEEP DIVE INTO THE FHIR SPECIFICATION. Advance online
+publication 2026.}
+
+\bibitem[\citeproctext]{ref-Gorbunov2025}
+\CSLLeftMargin{33. }%
+\CSLRightInline{Gorbunov. Integration of enhanced qualified electronic
+signature to the fast healthcare interoperability resources (FHIR
+RU-core) protocol. \emph{Scientific and Technical Journal of Information
+Technologies, Mechanics and Optics}. Advance online publication 2025.
+doi:\href{https://doi.org/10.17586/2226-1494-2025-25-2-311-320}{10.17586/2226-1494-2025-25-2-311-320}}
+
+\bibitem[\citeproctext]{ref-Seo2021}
+\CSLLeftMargin{34. }%
+\CSLRightInline{Seo. Mechanical thrombectomy reduces the gap in
+treatment outcomes of ischemic stroke between hospital levels of care:
+analysis of a Korean nationwide data. \emph{Annals of Translational
+Medicine}. Advance online publication 2021.
+doi:\href{https://doi.org/10.21037/atm-21-2342}{10.21037/atm-21-2342}}
+
+\bibitem[\citeproctext]{ref-bentley2012difference}
+\CSLLeftMargin{35. }%
+\CSLRightInline{P. J. Bentley, others. Toward Understanding the
+Difference Between Using Patients or Encounters in the Accounting of
+Emergency Department Utilization. \emph{Journal of Medical Internet
+Research}. 2012;15(12).
+doi:\href{https://doi.org/10.2196/jmir.2234}{10.2196/jmir.2234}}
+
+\bibitem[\citeproctext]{ref-Patient2026}
+\CSLLeftMargin{36. }%
+\CSLRightInline{Patient and Encounter Level Filter Mode -- DataDirect
+User Guide, fecha de acceso: enero 30, 2026. Advance online publication
+2026.}
+
+\bibitem[\citeproctext]{ref-Advancing2026}
+\CSLLeftMargin{37. }%
+\CSLRightInline{Advancing Responsible Healthcare AI with Longitudinal
+EHR Datasets \textbar{} Stanford HAI, fecha de acceso: enero 30, 2026.
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-2025}
+\CSLLeftMargin{38. }%
+\CSLRightInline{Unknown. Home Page. \emph{2025 5th International
+Conference on Intelligent Cybernetics Technology \&amp;amp; Applications
+(ICICyTA)}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1109/icicyta68677.2025.11362870}{10.1109/icicyta68677.2025.11362870}}
+
+\bibitem[\citeproctext]{ref-Stellmach2023}
+\CSLLeftMargin{39. }%
+\CSLRightInline{Stellmach. Creation of a structured molecular genomics
+report for Germany as a local adaption of HL7's Genomic Reporting
+Implementation Guide. \emph{Journal of the American Medical Informatics
+Association}. Advance online publication 2023.
+doi:\href{https://doi.org/10.1093/jamia/ocad061}{10.1093/jamia/ocad061}}
+
+\bibitem[\citeproctext]{ref-Unstructured2026}
+\CSLLeftMargin{40. }%
+\CSLRightInline{Unlocking Unstructured Health Data: Scaling
+eSource-Enabled Clinical Trials, fecha de acceso: enero 30, 2026.
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-adeniji2024twenty}
+\CSLLeftMargin{41. }%
+\CSLRightInline{Chen. Developing Methods for Assessing Mental Activity
+Using Human-Smartphone Interactions: Comparative Analysis of Activity
+Levels and Phase Patterns in General Mental Activities, Working Mental
+Activities, and Physical Activities. \emph{Journal of Medical Internet
+Research}. Advance online publication 2024.
+doi:\href{https://doi.org/10.2196/56144}{10.2196/56144}}
+
+\bibitem[\citeproctext]{ref-History2026}
+\CSLLeftMargin{42. }%
+\CSLRightInline{The History of Electronic Health Records, fecha de
+acceso: enero 30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Evolution2026}
+\CSLLeftMargin{43. }%
+\CSLRightInline{The Evolution of Electronic Medical Records (EMRs) and
+What It Means for Healthcare's Future. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-evans2016history}
+\CSLLeftMargin{44. }%
+\CSLRightInline{Evans. Electronic Health Records: Then, Now, and in the
+Future. \emph{Yearbook of Medical Informatics}. Advance online
+publication 2016.
+doi:\href{https://doi.org/10.15265/IYS-2016-s006}{10.15265/IYS-2016-s006}}
+
+\bibitem[\citeproctext]{ref-MOHAMMEDFARHAN2021}
+\CSLLeftMargin{45. }%
+\CSLRightInline{MOHAMMED FARHAN. History of Medical Records-From Data
+Collection to Enhanced Patient Outcomes. \emph{The Medical Journal of
+Cairo University}. Advance online publication 2021.
+doi:\href{https://doi.org/10.21608/mjcu.2021.371114}{10.21608/mjcu.2021.371114}}
+
+\bibitem[\citeproctext]{ref-Gdpr2026}
+\CSLLeftMargin{46. }%
+\CSLRightInline{GDPR Compliance: Why Graph Technology Is the Fastest...
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Differences2026}
+\CSLLeftMargin{47. }%
+\CSLRightInline{What are the Differences Between Anonymisation and
+Pseudonymisation \textbar{} Privacy Company Blog, fecha de acceso: enero
+30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-CalvoSnchez2011}
+\CSLLeftMargin{48. }%
+\CSLRightInline{Calvo Sánchez. Protección de datos personales a través
+del secreto profesional en el ámbito de la Administración Sanitaria
+Local. \emph{Revista de Estudios de la Administración Local y
+Autonómica}. Advance online publication 2011.
+doi:\href{https://doi.org/10.24965/reala.vi300-301.9301}{10.24965/reala.vi300-301.9301}}
+
+\bibitem[\citeproctext]{ref-StallaBourdillon2025}
+\CSLLeftMargin{49. }%
+\CSLRightInline{Stalla-Bourdillon. The EDPB 01/2025 Guidelines on
+Pseudonymisation: A Step in the Right Direction? \emph{European Law
+Blog}. Advance online publication 2025.
+doi:\href{https://doi.org/10.21428/9885764c.3d9978a3}{10.21428/9885764c.3d9978a3}}
+
+\bibitem[\citeproctext]{ref-Martius2025}
+\CSLLeftMargin{50. }%
+\CSLRightInline{Martius. Out of Sight, Out of Mind? Exploring Data
+Protection Practices for Personal Data in Usable Security \&amp; Privacy
+Studies. \emph{Proceedings of the 2025 CHI Conference on Human Factors
+in Computing Systems}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1145/3706598.3713654}{10.1145/3706598.3713654}}
+
+\bibitem[\citeproctext]{ref-European2026}
+\CSLLeftMargin{51. }%
+\CSLRightInline{European Health Data Space Regulation (EHDS), fecha de
+acceso: enero 30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Fhir2026a}
+\CSLLeftMargin{52. }%
+\CSLRightInline{FHIR vs. HL7: The Pros, Cons, and Use Cases. Advance
+online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Interoperability2026}
+\CSLLeftMargin{53. }%
+\CSLRightInline{Interoperability in Healthcare Software: 3 Ways to
+Overcome Data Integration Challenges, fecha de acceso: enero 30, 2026.
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Cerner2026}
+\CSLLeftMargin{54. }%
+\CSLRightInline{Cerner vs Epic EMR Integration: CTO's Technical Guide.
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Cerner2025}
+\CSLLeftMargin{55. }%
+\CSLRightInline{Cerner Vs Epic: The Ultimate 2025 EHR Showdown
+\textbar{} Healthcare. Advance online publication 2025.}
+
+\bibitem[\citeproctext]{ref-Malek2025}
+\CSLLeftMargin{56. }%
+\CSLRightInline{Malek. Unstructured serum electrophoresis data limits
+real world AI models in multiple myeloma: Evaluation of 384 institutions
+across United States. \emph{Blood}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1182/blood-2025-2809}{10.1182/blood-2025-2809}}
+
+\bibitem[\citeproctext]{ref-Health2026}
+\CSLLeftMargin{57. }%
+\CSLRightInline{SAP Health Data Services for FHIR, fecha de acceso:
+enero 30, 2026. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Pambala2025}
+\CSLLeftMargin{58. }%
+\CSLRightInline{Pambala. The Innovation of SAP in the Healthcare
+Industry: A Technical Perspective. \emph{European Journal of Computer
+Science and Information Technology}. Advance online publication 2025.
+doi:\href{https://doi.org/10.37745/ejcsit.2013/vol13n1478101}{10.37745/ejcsit.2013/vol13n1478101}}
+
+\bibitem[\citeproctext]{ref-Fhir2026b}
+\CSLLeftMargin{59. }%
+\CSLRightInline{FHIR Native Fine-Grained Access Control: FHIR Security
+Labels in ..., fecha de acceso: enero 30, 2026. Advance online
+publication 2026.}
+
+\bibitem[\citeproctext]{ref-Fhir2026c}
+\CSLLeftMargin{60. }%
+\CSLRightInline{FHIR access data model and control system \textbar{}
+Cloud Healthcare API, fecha de acceso: enero 30, 2026. Advance online
+publication 2026.}
+
+\bibitem[\citeproctext]{ref-Jaafa2025}
+\CSLLeftMargin{61. }%
+\CSLRightInline{Jaafa. Real-Time Patient Data Exchange with
+Blockchain-Backed Consent Layers. \emph{2025 International Conference on
+Intelligent Systems and Pioneering Innovations in Robotics and Electric
+Mobility (INSPIRE)}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1109/inspire67328.2025.11300606}{10.1109/inspire67328.2025.11300606}}
+
+\bibitem[\citeproctext]{ref-Caven2024}
+\CSLLeftMargin{62. }%
+\CSLRightInline{Caven. Comparing the Use and Usefulness of Four IoT
+Security Labels. \emph{Proceedings of the CHI Conference on Human
+Factors in Computing Systems}. Advance online publication 2024.
+doi:\href{https://doi.org/10.1145/3613904.3642951}{10.1145/3613904.3642951}}
+
+\bibitem[\citeproctext]{ref-Dolev2020}
+\CSLLeftMargin{63. }%
+\CSLRightInline{Dolev. SodsMPC: FSM based Anonymous and Private
+Quantum-safe Smart Contracts. \emph{2020 IEEE 19th International
+Symposium on Network Computing and Applications (NCA)}. Advance online
+publication 2020.
+doi:\href{https://doi.org/10.1109/nca51143.2020.9306699}{10.1109/nca51143.2020.9306699}}
+
+\bibitem[\citeproctext]{ref-Identification2026}
+\CSLLeftMargin{64. }%
+\CSLRightInline{The "Re-identification" of Governor William Weld's
+Medical Abstract: Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Retracted2026}
+\CSLLeftMargin{65. }%
+\CSLRightInline{Retracted health records can be used to re-identify
+patients: study \textbar{} SBS News, fecha de acceso: enero 30, 2026.
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Identification2026a}
+\CSLLeftMargin{66. }%
+\CSLRightInline{Re-identification possible with Australian de-identified
+Medicare and PBS open data, fecha de acceso: enero 30, 2026. Advance
+online publication 2026.}
+
+\bibitem[\citeproctext]{ref-functioning2021}
+\CSLLeftMargin{67. }%
+\CSLRightInline{functioning. The role of aerobic exercise in improving
+functioning and treating the symptoms of individuals with multiple
+sclerosis. \emph{International Journal of Advanced Research in
+Medicine}. Advance online publication 2021.
+doi:\href{https://doi.org/10.22271/27069567.2021.v3.i2b.222}{10.22271/27069567.2021.v3.i2b.222}}
+
+\bibitem[\citeproctext]{ref-Keddar2024}
+\CSLLeftMargin{68. }%
+\CSLRightInline{Keddar. Abstract 5100: Multimodal real world data
+reveals immunogenomic drivers of acquired and primary resistance to
+immune checkpoint blockade. \emph{Cancer Research}. Advance online
+publication 2024.
+doi:\href{https://doi.org/10.1158/1538-7445.am2024-5100}{10.1158/1538-7445.am2024-5100}}
+
+\bibitem[\citeproctext]{ref-Hussein2024}
+\CSLLeftMargin{69. }%
+\CSLRightInline{Hussein. Getting ready for the European Health Data
+Space (EHDS): IDERHA's plan to align with the latest EHDS requirements
+for the secondary use of health data. \emph{Open Research Europe}.
+Advance online publication 2024.
+doi:\href{https://doi.org/10.12688/openreseurope.18179.1}{10.12688/openreseurope.18179.1}}
+
+\bibitem[\citeproctext]{ref-Cuenca2017}
+\CSLLeftMargin{70. }%
+\CSLRightInline{Cuenca. Representación del conocimiento en historia
+clínica electrónica interoperable: el caso de la Historia Clínica
+Digital del Sistema Nacional de Salud de España. \emph{Scire:
+representación y organización del conocimiento}. Advance online
+publication 2017.
+doi:\href{https://doi.org/10.54886/scire.v23i1.4306}{10.54886/scire.v23i1.4306}}
+
+\bibitem[\citeproctext]{ref-Impact2026}
+\CSLLeftMargin{71. }%
+\CSLRightInline{IMPaCT-Data, integración de datos médicos para impulsar
+la ..., fecha de acceso: enero 30, 2026. Advance online publication
+2026.}
+
+\bibitem[\citeproctext]{ref-kaur2024comparative}
+\CSLLeftMargin{72. }%
+\CSLRightInline{Jaspreet Kaur, others. A Comparative Study of SQL and
+NoSQL Databases for Healthcare Records Management. \emph{International
+Journal of Healthcare Information Systems}. 2024;16(2):45-60.}
+
+\bibitem[\citeproctext]{ref-Villaverde2022}
+\CSLLeftMargin{73. }%
+\CSLRightInline{Villaverde. Commercial vs Homemade Cat Diets: What you
+need to know. \emph{Journal of Feline Medicine and Surgery}. Advance
+online publication 2022.
+doi:\href{https://doi.org/10.1177/1098612x221090389}{10.1177/1098612x221090389}}
+
+\bibitem[\citeproctext]{ref-Nosql2026}
+\CSLLeftMargin{74. }%
+\CSLRightInline{SQL or NoSQL? A Real Story From Building Healthcare
+Software ... Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Makris2020}
+\CSLLeftMargin{75. }%
+\CSLRightInline{Makris. MongoDB Vs PostgreSQL: A comparative study on
+performance aspects. \emph{GeoInformatica}. Advance online publication
+2021.
+doi:\href{https://doi.org/10.1007/s10707-020-00407-w}{10.1007/s10707-020-00407-w}}
+
+\bibitem[\citeproctext]{ref-Soumma2025}
+\CSLLeftMargin{76. }%
+\CSLRightInline{Soumma. Design and Implementation of a Scalable Clinical
+Data Warehouse for Resource-Constrained Healthcare Systems. \emph{2025
+47th Annual International Conference of the IEEE Engineering in Medicine
+and Biology Society (EMBC)}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1109/embc58623.2025.11254202}{10.1109/embc58623.2025.11254202}}
+
+\bibitem[\citeproctext]{ref-Challenges2026}
+\CSLLeftMargin{77. }%
+\CSLRightInline{Challenges in Storage and Retrival of Healthcare
+Data:Review of various NoSQL Technologies. Advance online publication
+2026.}
+
+\bibitem[\citeproctext]{ref-Asiminidis2018}
+\CSLLeftMargin{78. }%
+\CSLRightInline{Asiminidis. Database Systems Performance Evaluation for
+IoT Applications. \emph{International Journal of Database Management
+Systems}. Advance online publication 2018.
+doi:\href{https://doi.org/10.5121/ijdms.2018.10601}{10.5121/ijdms.2018.10601}}
+
+\bibitem[\citeproctext]{ref-Postgres2025}
+\CSLLeftMargin{79. }%
+\CSLRightInline{Postgres vs. MongoDB: a Complete Comparison in 2025.
+Advance online publication 2025.}
+
+\bibitem[\citeproctext]{ref-Han2025}
+\CSLLeftMargin{80. }%
+\CSLRightInline{Han. Storage and Query of Drug Knowledge Graphs Using
+Distributed Graph Databases: A Case Study. \emph{Bioengineering}.
+Advance online publication 2025.
+doi:\href{https://doi.org/10.3390/bioengineering12020115}{10.3390/bioengineering12020115}}
+
+\bibitem[\citeproctext]{ref-Serra2025}
+\CSLLeftMargin{81. }%
+\CSLRightInline{Serra. An update on knowledge graphs and their current
+and potential applications in drug discovery. \emph{Expert Opinion on
+Drug Discovery}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1080/17460441.2025.2490253}{10.1080/17460441.2025.2490253}}
+
+\bibitem[\citeproctext]{ref-Ahmed2020}
+\CSLLeftMargin{82. }%
+\CSLRightInline{Ahmed. A Survey of COVID-19 Contact Tracing Apps.
+\emph{IEEE Access}. Advance online publication 2020.
+doi:\href{https://doi.org/10.1109/access.2020.3010226}{10.1109/access.2020.3010226}}
+
+\bibitem[\citeproctext]{ref-2021}
+\CSLLeftMargin{83. }%
+\CSLRightInline{Шмидт. The Sharing Economy and Social Capital: The
+Fictional Expectations of Sociality in a Time Bank. \emph{Мир России}.
+Advance online publication 2021.
+doi:\href{https://doi.org/10.17323/1811-038x-2021-30-4-128-155}{10.17323/1811-038x-2021-30-4-128-155}}
+
+\bibitem[\citeproctext]{ref-Aamer2025}
+\CSLLeftMargin{84. }%
+\CSLRightInline{Aamer. Bind: large-scale biological interaction network
+discovery through knowledge graph-driven machine learning. \emph{Journal
+of Translational Medicine}. Advance online publication 2025.
+doi:\href{https://doi.org/10.1186/s12967-025-06789-5}{10.1186/s12967-025-06789-5}}
+
+\bibitem[\citeproctext]{ref-Best2025}
+\CSLLeftMargin{85. }%
+\CSLRightInline{Best Vector Databases in 2025: A Complete Comparison
+Guide. Advance online publication 2025.}
+
+\bibitem[\citeproctext]{ref-httpsdoiorg1048550arxiv250418793}
+\CSLLeftMargin{86. }%
+\CSLRightInline{Santosh Bhupathi. Building Scalable AI-Powered
+Applications with Cloud Databases: Architectures, Best Practices and
+Performance Considerations. Advance online publication 2025.
+doi:\href{https://doi.org/10.48550/ARXIV.2504.18793}{10.48550/ARXIV.2504.18793}}
+
+\bibitem[\citeproctext]{ref-Xu2025}
+\CSLLeftMargin{87. }%
+\CSLRightInline{Xu. MEGA-RAG: a retrieval-augmented generation framework
+with multi-evidence guided answer refinement for mitigating
+hallucinations of LLMs in public health. \emph{Frontiers in Public
+Health}. Advance online publication 2025.
+doi:\href{https://doi.org/10.3389/fpubh.2025.1635381}{10.3389/fpubh.2025.1635381}}
+
+\bibitem[\citeproctext]{ref-krbal2021}
+\CSLLeftMargin{88. }%
+\CSLRightInline{Škrábal. Red Kites\textless i\textgreater Milvus
+milvus\textless/i\textgreater wintering in their natal area:
+demographic, environmental, and temporary factors affecting
+spatiotemporal behaviour patterns. \emph{Bird Study}. Advance online
+publication 2021.
+doi:\href{https://doi.org/10.1080/00063657.2022.2103096}{10.1080/00063657.2022.2103096}}
+
+\bibitem[\citeproctext]{ref-Vector2025}
+\CSLLeftMargin{89. }%
+\CSLRightInline{Vector Database Comparison 2025: Pinecone vs Weaviate vs
+Qdrant vs Milvus vs FAISS. Advance online publication 2025.}
+
+\bibitem[\citeproctext]{ref-Pinecone2026}
+\CSLLeftMargin{90. }%
+\CSLRightInline{Pinecone vs Weaviate vs Milvus. Advance online
+publication 2026.}
+
+\bibitem[\citeproctext]{ref-BENHAMIDA2021}
+\CSLLeftMargin{91. }%
+\CSLRightInline{BENHAMIDA. Effective ECG data conversion solution to
+solve ECG data interoperability problems. \emph{2021 IEEE 21st
+International Symposium on Computational Intelligence and Informatics
+(CINTI)}. Advance online publication 2021.
+doi:\href{https://doi.org/10.1109/cinti53070.2021.9668375}{10.1109/cinti53070.2021.9668375}}
+
+\bibitem[\citeproctext]{ref-zeng2020large}
+\CSLLeftMargin{92. }%
+\CSLRightInline{Xiaohong Zeng, others. Large-Scale Integration of DICOM
+Metadata into HL7-FHIR for Medical Research. \emph{Journal of Digital
+Imaging}. 2020;33(3):773-782.
+doi:\href{https://doi.org/10.1007/s10278-019-00271-x}{10.1007/s10278-019-00271-x}}
+
+\bibitem[\citeproctext]{ref-MailewaDissanayaka2017}
+\CSLLeftMargin{93. }%
+\CSLRightInline{Mailewa Dissanayaka. A Review of MongoDB and Singularity
+Container Security in regards to HIPAA Regulations. \emph{Companion
+Proceedings of the10th International Conference on Utility and Cloud
+Computing}. Advance online publication 2017.
+doi:\href{https://doi.org/10.1145/3147234.3148133}{10.1145/3147234.3148133}}
+
+\bibitem[\citeproctext]{ref-Does2026}
+\CSLLeftMargin{94. }%
+\CSLRightInline{How does Milvus compare to other vector databases like
+Pinecone or Weaviate? Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Pak2024}
+\CSLLeftMargin{95. }%
+\CSLRightInline{Pak. The Development of Simple Scoring System to Predict
+Urinary Tract Infection (UTI) in Patients with Stroke.
+\emph{International Journal of Endocrinology}. Advance online
+publication 2024.
+doi:\href{https://doi.org/10.1155/2024/2512824}{10.1155/2024/2512824}}
+
+\bibitem[\citeproctext]{ref-Malik2022}
+\CSLLeftMargin{96. }%
+\CSLRightInline{Malik. Power line noise and baseline wander removal from
+ECG signals using empirical mode decomposition and lifting wavelet
+transform technique. \emph{Health and Technology}. Advance online
+publication 2022.
+doi:\href{https://doi.org/10.1007/s12553-022-00662-x}{10.1007/s12553-022-00662-x}}
+
+\bibitem[\citeproctext]{ref-Baykal2024}
+\CSLLeftMargin{97. }%
+\CSLRightInline{Baykal. Outlier Detection in Wireless Sensor Networks
+Based on Machine Learning: Review. \emph{2024 IEEE 16th International
+Conference on Computational Intelligence and Communication Networks
+(CICN)}. Advance online publication 2024.
+doi:\href{https://doi.org/10.1109/cicn63059.2024.10847563}{10.1109/cicn63059.2024.10847563}}
+
+\bibitem[\citeproctext]{ref-MaryShyni2023}
+\CSLLeftMargin{98. }%
+\CSLRightInline{Mary Shyni. Unsupervised Lung Anomaly Detection from
+Chest Radiographs for Curative Care using Isolation Forest Algorithm.
+\emph{2022 OPJU International Technology Conference on Emerging
+Technologies for Sustainable Development (OTCON)}. Advance online
+publication 2023.
+doi:\href{https://doi.org/10.1109/otcon56053.2023.10113915}{10.1109/otcon56053.2023.10113915}}
+
+\bibitem[\citeproctext]{ref-Feng2019}
+\CSLLeftMargin{99. }%
+\CSLRightInline{Feng. Imputing Missing Data In Large-Scale Multivariate
+Biomedical Wearable Recordings Using Bidirectional Recurrent Neural
+Networks With Temporal Activation Regularization. \emph{2019 41st Annual
+International Conference of the IEEE Engineering in Medicine and Biology
+Society (EMBC)}. Advance online publication 2019.
+doi:\href{https://doi.org/10.1109/embc.2019.8856966}{10.1109/embc.2019.8856966}}
+
+\bibitem[\citeproctext]{ref-Wells2013}
+\CSLLeftMargin{100. }%
+\CSLRightInline{Wells. Strategies for Handling Missing Data in
+Electronic Health Record Derived Data. \emph{eGEMs (Generating Evidence
+\&amp; Methods to improve patient outcomes)}. Advance online publication
+2013.
+doi:\href{https://doi.org/10.13063/2327-9214.1035}{10.13063/2327-9214.1035}}
+
+\bibitem[\citeproctext]{ref-Amin2017}
+\CSLLeftMargin{101. }%
+\CSLRightInline{Amin. Interpreting Clinical Trial Data. \emph{Biologic
+and Systemic Agents in Dermatology}. Advance online publication 2018.
+doi:\href{https://doi.org/10.1007/978-3-319-66884-0_3}{10.1007/978-3-319-66884-0\_3}}
+
+\bibitem[\citeproctext]{ref-DhilsathFathima2021}
+\CSLLeftMargin{102. }%
+\CSLRightInline{Dhilsath Fathima. Multiple Imputation by Chained
+Equations--\textless i\textgreater K\textless/i\textgreater-Nearest
+Neighbors and Deep Neural Network Architecture for Kidney Disease
+Prediction. \emph{International Journal of Image and Graphics}. Advance
+online publication 2023.
+doi:\href{https://doi.org/10.1142/s0219467823500146}{10.1142/s0219467823500146}}
+
+\bibitem[\citeproctext]{ref-Chan2025}
+\CSLLeftMargin{103. }%
+\CSLRightInline{Chan. Abstract A041: A Hybrid Active Learning (AL)
+Random Forest Model with KNN Imputation to Predict Recurrence in Ductal
+Carcinoma In Situ (DCIS) of the Breast. \emph{Clinical Cancer Research}.
+Advance online publication 2025.
+doi:\href{https://doi.org/10.1158/1557-3265.aimachine-a041}{10.1158/1557-3265.aimachine-a041}}
+
+\bibitem[\citeproctext]{ref-Erman2025}
+\CSLLeftMargin{104. }%
+\CSLRightInline{Erman. Missing Data Imputation in Healthcare Datasets
+Using GAIN and KNN. \emph{E3S Web of Conferences}. Advance online
+publication 2025.
+doi:\href{https://doi.org/10.1051/e3sconf/202568000050}{10.1051/e3sconf/202568000050}}
+
+\bibitem[\citeproctext]{ref-Zhou2025}
+\CSLLeftMargin{105. }%
+\CSLRightInline{Zhou. Feature Engineering Toolkit for Predictive
+Analytics in Engineering and Healthcare Informatics. \emph{2025 Annual
+Reliability and Maintainability Symposium (RAMS)}. Advance online
+publication 2025.
+doi:\href{https://doi.org/10.1109/rams48127.2025.10935234}{10.1109/rams48127.2025.10935234}}
+
+\bibitem[\citeproctext]{ref-Soos2025}
+\CSLLeftMargin{106. }%
+\CSLRightInline{Soos. Considerations for selecting and implementing
+comorbidity indices when using secondary data sources: a guide for
+health researchers. \emph{International Journal of Population Data
+Science}. Advance online publication 2025.
+doi:\href{https://doi.org/10.23889/ijpds.v10i3.2973}{10.23889/ijpds.v10i3.2973}}
+
+\bibitem[\citeproctext]{ref-Sohrabi2019}
+\CSLLeftMargin{107. }%
+\CSLRightInline{Sohrabi. Predicting the Readmission of Heart Failure
+Patients through Data Analytics. \emph{Journal of Information \&amp;
+Knowledge Management}. Advance online publication 2019.
+doi:\href{https://doi.org/10.1142/s0219649219500126}{10.1142/s0219649219500126}}
+
+\bibitem[\citeproctext]{ref-Gallardo2022}
+\CSLLeftMargin{108. }%
+\CSLRightInline{Gallardo. Ultra-short-term heart rate variability
+analysis: comparison between Poincare and frequency domain methods.
+\emph{IEEE Latin America Transactions}. Advance online publication 2022.
+doi:\href{https://doi.org/10.1109/tla.2022.9662187}{10.1109/tla.2022.9662187}}
+
+\bibitem[\citeproctext]{ref-Amarantidis2019}
+\CSLLeftMargin{109. }%
+\CSLRightInline{Amarantidis. Interpretation of Entropy Algorithms in the
+Context of Biomedical Signal Analysis and Their Application to EEG
+Analysis in Epilepsy. \emph{Entropy}. Advance online publication 2019.
+doi:\href{https://doi.org/10.3390/e21090840}{10.3390/e21090840}}
+
+\bibitem[\citeproctext]{ref-Gillies2016}
+\CSLLeftMargin{110. }%
+\CSLRightInline{Gillies. Radiomics: Images Are More than Pictures, They
+Are Data. \emph{Radiology}. Advance online publication 2016.
+doi:\href{https://doi.org/10.1148/radiol.2015151169}{10.1148/radiol.2015151169}}
+
+\bibitem[\citeproctext]{ref-Vujasinovic2015}
+\CSLLeftMargin{111. }%
+\CSLRightInline{Vujasinovic. Gray-Level Co-Occurrence Matrix Texture
+Analysis of Breast Tumor Images in Prognosis of Distant Metastasis Risk.
+\emph{Microscopy and Microanalysis}. Advance online publication 2015.
+doi:\href{https://doi.org/10.1017/s1431927615000379}{10.1017/s1431927615000379}}
+
+\bibitem[\citeproctext]{ref-Algorithmic2026}
+\CSLLeftMargin{112. }%
+\CSLRightInline{Algorithmic Bias in Health Care: A Path Forward. Advance
+online publication 2026.}
+
+\bibitem[\citeproctext]{ref-obermeyer2019dissecting}
+\CSLLeftMargin{113. }%
+\CSLRightInline{Ziad Obermeyer, Brian Powers, Christine Vogeli, Sendhil
+Mullainathan. Dissecting racial bias in an algorithm used to manage the
+health of populations. \emph{Science}. 2019;366(6464):447-453.
+doi:\href{https://doi.org/10.1126/science.aax2342}{10.1126/science.aax2342}}
+
+\bibitem[\citeproctext]{ref-Skin2026}
+\CSLLeftMargin{114. }%
+\CSLRightInline{Skin Deep: The Problem of Bias in Dermatology AI.
+Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Mitigation2026}
+\CSLLeftMargin{115. }%
+\CSLRightInline{Mitigation of Bias in Machine Learning Models for
+Healthcare. Advance online publication 2026.}
+
+\bibitem[\citeproctext]{ref-Kiani2025}
+\CSLLeftMargin{116. }%
+\CSLRightInline{Kiani. Enhancing Fairness in Ultrasound Imaging:
+Evaluating Adversarial Debiasing Across Diverse Patient Demographics.
+\emph{2025 47th Annual International Conference of the IEEE Engineering
+in Medicine and Biology Society (EMBC)}. Advance online publication
+2025.
+doi:\href{https://doi.org/10.1109/embc58623.2025.11252877}{10.1109/embc58623.2025.11252877}}
+
+\bibitem[\citeproctext]{ref-Gmez2025}
+\CSLLeftMargin{117. }%
+\CSLRightInline{Gómez. Enhancing recommender systems with provider
+fairness through preference distribution awareness. \emph{International
+Journal of Information Management Data Insights}. Advance online
+publication 2025.
+doi:\href{https://doi.org/10.1016/j.jjimei.2024.100311}{10.1016/j.jjimei.2024.100311}}
+
+\bibitem[\citeproctext]{ref-SurendraKumarReddyKoduru2022}
+\CSLLeftMargin{118. }%
+\CSLRightInline{Surendra Kumar Reddy Koduru. A Comprehensive Analysis Of
+Normalization Approaches For Privacy Protection In Data Mining.
+\emph{International Journal of Scientific Research in Computer Science,
+Engineering and Information Technology}. Advance online publication
+2022.
+doi:\href{https://doi.org/10.32628/cseit1228529}{10.32628/cseit1228529}}
+
+\bibitem[\citeproctext]{ref-Sharma2025}
+\CSLLeftMargin{119. }%
+\CSLRightInline{Sharma. Generative Artificial Intelligence in
+Healthcare: Opportunities, Challenges, and Future Directions.
+\emph{International Journal of Innovative Research in Engineering and
+Management}. Advance online publication 2025.
+doi:\href{https://doi.org/10.55524/ijirem.2025.12.6.4}{10.55524/ijirem.2025.12.6.4}}
+
+\bibitem[\citeproctext]{ref-AbdelKhalek2025}
+\CSLLeftMargin{120. }%
+\CSLRightInline{Abdel-Khalek. Leveraging AI-Generated Content for
+Synthetic Electronic Health Record Generation With Deep Learning-Based
+Diagnosis Model. \emph{IEEE Transactions on Consumer Electronics}.
+Advance online publication 2025.
+doi:\href{https://doi.org/10.1109/tce.2024.3415626}{10.1109/tce.2024.3415626}}
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

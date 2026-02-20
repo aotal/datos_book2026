@@ -1,0 +1,87 @@
+# Índice {.unnumbered}
+
+Este bloque se compone de 5 módulos que cubren el ciclo de vida completo del dato sanitario: desde su generación y almacenamiento hasta su limpieza, intercambio y protección legal.
+
+
+## Módulo 1: Arquitectura y Ontología de los Datos Médicos
+
+Una visión panorámica de los tipos de datos que componen la medicina moderna.
+
+- 1.1. Tipologías de Datos: La dicotomía entre datos Estructurados (Labs) y No Estructurados (Narrativa clínica, Regla del 80/20).
+
+
+- 1.2. El Estándar DICOM: Arquitectura técnica de la imagenología y metadatos.
+
+
+- 1.3. Señales Bioeléctricas: Desafíos de almacenamiento en series temporales (ECG, EEG) y formatos EDF/BDF.
+
+
+- 1.4. Genómica y FHIR: Representación de la complejidad molecular en la clínica.
+
+
+
+## Módulo 2: El Ecosistema de Datos y su Transformación
+
+El desafío de gestionar el volumen masivo y la velocidad de la información en salud.
+
+- 2.1. La Explosión del Zettabyte: Crecimiento exponencial y obsolescencia del conocimiento médico.
+
+
+- 2.2. El Síndrome DRIP y "Dirty Data": Por qué tener muchos datos no significa tener información útil.
+
+
+- 2.3. Lecciones Aprendidas (IBM Watson): El fracaso de la IA cuando se alimenta de datos no curados.
+
+
+- 2.4. Arquitectura Data Lakehouse: Unificando el almacenamiento para analítica e IA.
+
+
+
+## Módulo 3: Ingeniería de Características y Preprocesamiento
+
+Cómo "refinar" el dato crudo para hacerlo apto para el análisis clínico y la IA.
+
+- 3.1. Limpieza y Outliers: Distinguir entre artefacto técnico y emergencia médica.
+
+
+- 3.2. Datos Faltantes (Missing Data): Mecanismos de ausencia (MCAR, MNAR) y riesgos de imputación incorrecta.
+
+
+- 3.3. Ingeniería Específica: Extracción de Radiómica en imágenes y análisis de variabilidad en señales.
+
+
+- 3.4. Sesgo y Equidad: Cómo el preprocesamiento puede amplificar discriminaciones históricas.
+
+
+
+## Módulo 4: Arquitecturas de Almacenamiento (SQL, NoSQL y Vectorial)
+
+Análisis comparativo de las tecnologías de bases de datos para diferentes necesidades clínicas.
+
+- 4.1. El Mundo SQL (Relacional): Garantizando la integridad transaccional (ACID) en facturación y prescripción.
+
+
+- 4.2. El Mundo NoSQL: Flexibilidad y velocidad para telemetría y notas clínicas (MongoDB, Cassandra).
+
+
+- 4.3. Grafos de Conocimiento: Modelando redes complejas en epidemiología y enfermedades raras.
+
+
+- 4.4. Bases de Datos Vectoriales: El motor de la búsqueda semántica y la IA Generativa (RAG).
+
+
+
+## Módulo 5: Ética, Ley y Registros Electrónicos
+
+La evolución histórica del registro médico y el marco legal que lo protege.
+
+- 5.1. Evolución del EHR: Del papel y el sistema SOAP a la nube.
+
+
+- 5.2. Marco Legal (RGPD): Datos de salud como categoría especial y derechos del paciente.
+
+
+- 5.3. Interoperabilidad y FHIR: Rompiendo los silos de datos y conectando sistemas (Epic, Cerner).
+
+
+- 5.4. Privacidad y Re-identificación: La diferencia entre seudonimización y anonimización, y ataques de privacidad famosos.

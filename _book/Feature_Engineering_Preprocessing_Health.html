@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato – Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./Health_Information_Architecture_SQL_NoSQL_Vectorial.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Feature_Engineering_Preprocessing_Health.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital</a> 
+        <div class="sidebar-tools-main">
+    <div class="dropdown">
+      <a href="" title="Descargar" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Descargar"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./Arquitectura-del-Dato,-Interoperabilidad-y-Ética-en-el-Ecosistema-de-Salud-Digital.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Descargar PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./Arquitectura-del-Dato,-Interoperabilidad-y-Ética-en-el-Ecosistema-de-Salud-Digital.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Descargar ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Índice</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Health_Data_Ecosystem_Architecture_Transformation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema de Datos en Salud: Arquitectura y Transformación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Data_Ontology_Architecture_Health_Ecosystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Ethics_Law_Health_Records.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley y Registros: La Transformación del Dato en el Ecosistema Sanitario Global</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Health_Information_Architecture_SQL_NoSQL_Vectorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de la Información en Salud: Análisis Comparativo de Ecosistemas SQL, NoSQL y Vectoriales</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Feature_Engineering_Preprocessing_Health.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#limpieza-de-datos-y-manejo-de-valores-atípicos-outliers" id="toc-limpieza-de-datos-y-manejo-de-valores-atípicos-outliers" class="nav-link active" data-scroll-target="#limpieza-de-datos-y-manejo-de-valores-atípicos-outliers"><span class="header-section-number">5.1</span> Limpieza de Datos y Manejo de Valores Atípicos (Outliers)</a>
+  <ul class="collapse">
+  <li><a href="#tipología-de-errores-en-datos-clínicos" id="toc-tipología-de-errores-en-datos-clínicos" class="nav-link" data-scroll-target="#tipología-de-errores-en-datos-clínicos"><span class="header-section-number">5.1.1</span> Tipología de Errores en Datos Clínicos</a></li>
+  <li><a href="#estrategias-de-detección" id="toc-estrategias-de-detección" class="nav-link" data-scroll-target="#estrategias-de-detección"><span class="header-section-number">5.1.2</span> Estrategias de Detección</a></li>
+  </ul></li>
+  <li><a href="#el-problema-de-los-datos-faltantes-missing-data" id="toc-el-problema-de-los-datos-faltantes-missing-data" class="nav-link" data-scroll-target="#el-problema-de-los-datos-faltantes-missing-data"><span class="header-section-number">5.2</span> El Problema de los Datos Faltantes (Missing Data)</a>
+  <ul class="collapse">
+  <li><a href="#mecanismos-de-ausencia" id="toc-mecanismos-de-ausencia" class="nav-link" data-scroll-target="#mecanismos-de-ausencia"><span class="header-section-number">5.2.1</span> Mecanismos de Ausencia</a></li>
+  <li><a href="#estrategias-de-imputación-avanzada" id="toc-estrategias-de-imputación-avanzada" class="nav-link" data-scroll-target="#estrategias-de-imputación-avanzada"><span class="header-section-number">5.2.2</span> Estrategias de Imputación Avanzada</a></li>
+  </ul></li>
+  <li><a href="#ingeniería-de-características-específica-del-dominio" id="toc-ingeniería-de-características-específica-del-dominio" class="nav-link" data-scroll-target="#ingeniería-de-características-específica-del-dominio"><span class="header-section-number">5.3</span> Ingeniería de Características Específica del Dominio</a>
+  <ul class="collapse">
+  <li><a href="#datos-tabulares-ehr" id="toc-datos-tabulares-ehr" class="nav-link" data-scroll-target="#datos-tabulares-ehr"><span class="header-section-number">5.3.1</span> Datos Tabulares (EHR)</a></li>
+  <li><a href="#señales-temporales-series-de-tiempo" id="toc-señales-temporales-series-de-tiempo" class="nav-link" data-scroll-target="#señales-temporales-series-de-tiempo"><span class="header-section-number">5.3.2</span> Señales Temporales (Series de Tiempo)</a></li>
+  <li><a href="#imágenes-médicas-radiómica" id="toc-imágenes-médicas-radiómica" class="nav-link" data-scroll-target="#imágenes-médicas-radiómica"><span class="header-section-number">5.3.3</span> Imágenes Médicas (Radiómica)</a></li>
+  </ul></li>
+  <li><a href="#sesgo-algorítmico-y-equidad-fairness" id="toc-sesgo-algorítmico-y-equidad-fairness" class="nav-link" data-scroll-target="#sesgo-algorítmico-y-equidad-fairness"><span class="header-section-number">5.4</span> Sesgo Algorítmico y Equidad (Fairness)</a>
+  <ul class="collapse">
+  <li><a href="#fuentes-de-sesgo-en-el-preprocesamiento" id="toc-fuentes-de-sesgo-en-el-preprocesamiento" class="nav-link" data-scroll-target="#fuentes-de-sesgo-en-el-preprocesamiento"><span class="header-section-number">5.4.1</span> Fuentes de Sesgo en el Preprocesamiento</a></li>
+  <li><a href="#técnicas-de-mitigación" id="toc-técnicas-de-mitigación" class="nav-link" data-scroll-target="#técnicas-de-mitigación"><span class="header-section-number">5.4.2</span> Técnicas de Mitigación</a></li>
+  </ul></li>
+  <li><a href="#normalización-y-estandarización" id="toc-normalización-y-estandarización" class="nav-link" data-scroll-target="#normalización-y-estandarización"><span class="header-section-number">5.5</span> Normalización y Estandarización</a></li>
+  <li><a href="#datos-sintéticos-la-nueva-frontera" id="toc-datos-sintéticos-la-nueva-frontera" class="nav-link" data-scroll-target="#datos-sintéticos-la-nueva-frontera"><span class="header-section-number">5.6</span> Datos Sintéticos: La Nueva Frontera</a></li>
+  <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión"><span class="header-section-number">5.7</span> Conclusión</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ingeniería de Características y Preprocesamiento en Salud: El Arte de la Refinación del Dato</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Si el dato crudo es el “petróleo” de la inteligencia artificial moderna, la ingeniería de características (feature engineering) es la refinería que lo transforma en combustible utilizable. En el dominio de la salud, este proceso no es meramente técnico, sino profundamente clínico y ético.</p>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/Bg3CjiJ67Cc" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Figura V1: Transformación de datos crudos en predicciones precisas mediante ingeniería de características.<p></p>
+<p>Un modelo predictivo es tan bueno como la representación de los datos que lo alimentan. Este capítulo desglosa las técnicas avanzadas para limpiar, imputar y transformar datos biomédicos heterogéneos, abordando desde la variabilidad de las señales fisiológicas hasta los sesgos ocultos en los registros electrónicos de salud (EHR). Se explora cómo el aprendizaje profundo está desplazando la ingeniería manual hacia el aprendizaje de representación (representation learning), pero subraya por qué el conocimiento del dominio médico sigue siendo insustituible para evitar modelos espurios.</p>
+<section id="limpieza-de-datos-y-manejo-de-valores-atípicos-outliers" class="level2 page-columns page-full" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="limpieza-de-datos-y-manejo-de-valores-atípicos-outliers"><span class="header-section-number">5.1</span> Limpieza de Datos y Manejo de Valores Atípicos (Outliers)</h2>
+<p>La primera línea de defensa contra un modelo de IA defectuoso es una limpieza de datos rigurosa. En medicina, los valores atípicos pueden ser errores de artefacto o señales críticas de una patología extrema. Distinguirlos es vital<span class="citation" data-cites="Data2026"><sup><a href="references.html#ref-Data2026" role="doc-biblioref">1</a></sup></span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="callout callout-style-default callout-note callout-titled" title="Outliers: ¿Artefacto o Clínica?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Outliers: ¿Artefacto o Clínica?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un outlier en salud puede ser un error de sensor o una emergencia médica. La decisión de eliminarlo debe basarse en el conocimiento fisiológico y no solo en criterios estadísticos rígidos.</p>
+</div>
+</div>
+</div></div><section id="tipología-de-errores-en-datos-clínicos" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="tipología-de-errores-en-datos-clínicos"><span class="header-section-number">5.1.1</span> Tipología de Errores en Datos Clínicos</h3>
+<ol type="1">
+<li><strong>Errores de Unidad</strong>: Un clásico en la informática médica. Un sistema registra la altura en centímetros (175) y otro en metros (1.75). Si no se normalizan, un modelo podría interpretar a un paciente como un gigante o una persona diminuta<span class="citation" data-cites="Pak2024"><sup><a href="references.html#ref-Pak2024" role="doc-biblioref">2</a></sup></span>.</li>
+<li><strong>Artefactos Fisiológicos</strong>: En un electrocardiograma (ECG), un movimiento brusco del paciente puede generar un pico de voltaje que simula una arritmia ventricular. Algoritmos de filtrado de paso banda y técnicas de descomposición modal empírica (EMD) son necesarios para aislar la señal cardíaca real del ruido muscular<span class="citation" data-cites="Malik2022"><sup><a href="references.html#ref-Malik2022" role="doc-biblioref">3</a></sup></span>.</li>
+<li><strong>Datos Imposibles</strong>: Un registro de temperatura corporal de 300°C o una presión arterial sistólica de -20 mmHg. Estos deben ser detectados mediante reglas de rango basadas en la fisiología humana (ej. temperatura válida entre 35°C y 43°C, salvo casos de hipotermia severa controlada)<span class="citation" data-cites="Data2026"><sup><a href="references.html#ref-Data2026" role="doc-biblioref">1</a></sup></span>.</li>
+</ol>
+</section>
+<section id="estrategias-de-detección" class="level3 page-columns page-full" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="estrategias-de-detección"><span class="header-section-number">5.1.2</span> Estrategias de Detección</h3>
+<p>La identificación precisa de estos valores, como se detalla en la <strong><a href="#fig-outlier-detection" class="quarto-xref">Figura&nbsp;<span>5.1</span></a></strong>, permite limpiar el dataset sin comprometer la integridad clínica del modelo.</p>
+<div class="page-columns page-full">
+<div id="fig-outlier-detection" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-outlier-detection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/outlier_detection.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-outlier-detection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.1: Figura 1: Métodos estadísticos (Z-Score e IQR) para la identificación de anomalías y artefactos en datos clínicos.
+</figcaption>
+</figure>
+</div>
+</div>
+<ul>
+<li><strong>Método Z-Score</strong>: Identifica valores que se alejan más de 3 desviaciones estándar de la media. Útil para distribuciones gaussianas normales (como la altura en una población sana), pero peligroso en parámetros con distribuciones de “cola larga” como los costos hospitalarios o los niveles de dímero-D en pacientes COVID-19<span class="citation" data-cites="Baykal2024"><sup><a href="references.html#ref-Baykal2024" role="doc-biblioref">4</a></sup></span>.</li>
+<li><strong>Rango Intercuartílico (IQR)</strong>: Más robusto ante valores extremos. Se definen como outliers aquellos puntos que caen por debajo de Q1 - 1.5<em>IQR o por encima de Q3 + 1.5</em>IQR<span class="citation" data-cites="Baykal2024"><sup><a href="references.html#ref-Baykal2024" role="doc-biblioref">4</a></sup></span>.</li>
+<li><strong>Isolation Forests</strong>: Un algoritmo de aprendizaje no supervisado eficaz para detectar anomalías en espacios de alta dimensión, como identificar un perfil de laboratorio “raro” que no encaja con ninguna patología conocida estándar<span class="citation" data-cites="MaryShyni2023"><sup><a href="references.html#ref-MaryShyni2023" role="doc-biblioref">5</a></sup></span>.</li>
+</ul>
+</section>
+</section>
+<section id="el-problema-de-los-datos-faltantes-missing-data" class="level2 page-columns page-full" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="el-problema-de-los-datos-faltantes-missing-data"><span class="header-section-number">5.2</span> El Problema de los Datos Faltantes (Missing Data)</h2>
+<p>En un EHR, la ausencia de evidencia no es evidencia de ausencia. Que no haya un registro de glucosa no significa que el paciente tenga glucosa normal; significa que no se midió<span class="citation" data-cites="Feng2019"><sup><a href="references.html#ref-Feng2019" role="doc-biblioref">6</a></sup></span>.</p>
+<div class="callout callout-style-default callout-caution callout-titled" title="La Ausencia de Registro no es Normalidad">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>La Ausencia de Registro no es Normalidad
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ignorar el motivo de la falta de un dato (mecanismo MNAR) puede llevar a modelos que asumen que la falta de pruebas equivale a buena salud, introduciendo sesgos graves en la predicción de riesgos.</p>
+</div>
+</div>
+<p>Entender el mecanismo de la pérdida es crucial para elegir la estrategia de imputación correcta.</p>
+<section id="mecanismos-de-ausencia" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="mecanismos-de-ausencia"><span class="header-section-number">5.2.1</span> Mecanismos de Ausencia</h3>
+<ol type="1">
+<li><strong>MCAR (Missing Completely At Random)</strong>: La falta del dato no tiene relación con el estado del paciente. Ejemplo: una muestra de sangre se derramó en el laboratorio. Es el escenario ideal pero el menos frecuente<span class="citation" data-cites="Wells2013"><sup><a href="references.html#ref-Wells2013" role="doc-biblioref">7</a></sup></span>.</li>
+<li><strong>MAR (Missing At Random)</strong>: La probabilidad de falta depende de otros datos observados. Ejemplo: es menos probable que se registre la presión arterial en pacientes jóvenes y sanos que acuden por una fractura, en comparación con pacientes hipertensos conocidos<span class="citation" data-cites="Wells2013"><sup><a href="references.html#ref-Wells2013" role="doc-biblioref">7</a></sup></span>.</li>
+<li><strong>MNAR (Missing Not At Random)</strong>: La falta depende del valor mismo que falta. Ejemplo: un paciente con depresión severa puede no responder a cuestionarios de salud mental precisamente debido a su apatía. Ignorar este mecanismo introduce sesgos graves<span class="citation" data-cites="Wells2013"><sup><a href="references.html#ref-Wells2013" role="doc-biblioref">7</a></sup></span>.</li>
+</ol>
+</section>
+<section id="estrategias-de-imputación-avanzada" class="level3 page-columns page-full" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="estrategias-de-imputación-avanzada"><span class="header-section-number">5.2.2</span> Estrategias de Imputación Avanzada</h3>
+<p>La selección de la estrategia más adecuada depende del mecanismo de ausencia, como se ilustra en el árbol de decisión de la <strong><a href="#fig-imputation-flow" class="quarto-xref">Figura&nbsp;<span>5.2</span></a></strong>.</p>
+<div class="page-columns page-full">
+<div id="fig-imputation-flow" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-imputation-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/imputation_flow.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-imputation-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.2: Figura 2: Árbol de decisión para la selección de estrategias de imputación basadas en el mecanismo de ausencia.
+</figcaption>
+</figure>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Método</th>
+<th style="text-align: left;">Descripción</th>
+<th style="text-align: left;">Ventajas/Desventajas</th>
+<th style="text-align: left;">Caso de Uso en Salud</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Imputación por Media/Mediana</strong></td>
+<td style="text-align: left;">Reemplazar el nulo por el promedio poblacional.</td>
+<td style="text-align: left;"><strong>Desventaja</strong>: Reduce artificialmente la varianza y distorsiona las correlaciones<span class="citation" data-cites="Feng2019"><sup><a href="references.html#ref-Feng2019" role="doc-biblioref">6</a></sup></span>.</td>
+<td style="text-align: left;">Solo para variables auxiliares de bajo impacto en MCAR.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>LOCF (Last Observation Carried Forward)</strong></td>
+<td style="text-align: left;">Usar el último valor conocido del paciente.</td>
+<td style="text-align: left;"><strong>Ventaja</strong>: Refleja la inercia fisiológica. <strong>Riesgo</strong>: Asume estabilidad en condiciones agudas<span class="citation" data-cites="Amin2017"><sup><a href="references.html#ref-Amin2017" role="doc-biblioref">8</a></sup></span>.</td>
+<td style="text-align: left;">Series temporales de signos vitales en UCI estable.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>MICE (Multiple Imputation by Chained Equations)</strong></td>
+<td style="text-align: left;">Crea múltiples datasets imputados basados en regresiones de otras variables.</td>
+<td style="text-align: left;"><strong>Ventaja</strong>: Captura la incertidumbre de la imputación. <strong>Desventaja</strong>: Computacionalmente costoso<span class="citation" data-cites="DhilsathFathima2021"><sup><a href="references.html#ref-DhilsathFathima2021" role="doc-biblioref">9</a></sup></span>.</td>
+<td style="text-align: left;">Estudios epidemiológicos con variables complejas interrelacionadas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>KNN Imputation</strong></td>
+<td style="text-align: left;">Busca los “k” pacientes más similares y promedia sus valores.</td>
+<td style="text-align: left;"><strong>Ventaja</strong>: No asume una distribución lineal. <strong>Desventaja</strong>: Lento en Big Data<span class="citation" data-cites="Chan2025"><sup><a href="references.html#ref-Chan2025" role="doc-biblioref">10</a></sup></span>.</td>
+<td style="text-align: left;">Rellenar datos de laboratorio faltantes basados en fenotipos similares.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>GAIN (Generative Adversarial Imputation Nets)</strong></td>
+<td style="text-align: left;">Usa una GAN donde el generador intenta imputar y el discriminador intenta detectar qué datos son reales o imputados<span class="citation" data-cites="Erman2025"><sup><a href="references.html#ref-Erman2025" role="doc-biblioref">11</a></sup></span>.</td>
+<td style="text-align: left;"><strong>Ventaja</strong>: Estado del arte en precisión. Preserva la distribución real<span class="citation" data-cites="Erman2025"><sup><a href="references.html#ref-Erman2025" role="doc-biblioref">11</a></sup></span>.</td>
+<td style="text-align: left;">Datasets masivos para entrenamiento de Deep Learning.</td>
+</tr>
+</tbody>
+</table>
+<p></p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/KWrZ59nLLSg" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> Figura V2: Técnicas avanzadas de imputación para mitigar el impacto de los datos faltantes en salud.<p></p>
+</section>
+</section>
+<section id="ingeniería-de-características-específica-del-dominio" class="level2 page-columns page-full" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="ingeniería-de-características-específica-del-dominio"><span class="header-section-number">5.3</span> Ingeniería de Características Específica del Dominio</h2>
+<p>Más allá de limpiar, la ingeniería de características busca crear nuevas variables que capturen mejor la fisiología subyacente<span class="citation" data-cites="Zhou2025"><sup><a href="references.html#ref-Zhou2025" role="doc-biblioref">12</a></sup></span>.</p>
+<section id="datos-tabulares-ehr" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="datos-tabulares-ehr"><span class="header-section-number">5.3.1</span> Datos Tabulares (EHR)</h3>
+<ul>
+<li><strong>Índice de Comorbilidad de Charlson</strong>: En lugar de usar 20 columnas binarias para enfermedades individuales, se calcula un score único que pondera la gravedad (ej. SIDA tiene más peso que diabetes no complicada). Esto reduce la dimensionalidad y mejora la predicción de mortalidad<span class="citation" data-cites="Soos2025"><sup><a href="references.html#ref-Soos2025" role="doc-biblioref">13</a></sup></span>.</li>
+<li><strong>Variables de Tiempo</strong>: “Tiempo desde la última admisión” o “Frecuencia de visitas en el último año” son predictores más potentes de reingreso que el diagnóstico en sí mismo<span class="citation" data-cites="Sohrabi2019"><sup><a href="references.html#ref-Sohrabi2019" role="doc-biblioref">14</a></sup></span>.</li>
+</ul>
+</section>
+<section id="señales-temporales-series-de-tiempo" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="señales-temporales-series-de-tiempo"><span class="header-section-number">5.3.2</span> Señales Temporales (Series de Tiempo)</h3>
+<ul>
+<li><strong>Dominio de la Frecuencia</strong>: Transformar un ECG del dominio del tiempo (voltaje vs tiempo) al dominio de la frecuencia mediante la Transformada Rápida de Fourier (FFT) para analizar la variabilidad de la frecuencia cardíaca (HRV), un biomarcador clave de estrés autonómico<span class="citation" data-cites="Gallardo2022"><sup><a href="references.html#ref-Gallardo2022" role="doc-biblioref">15</a></sup></span>.</li>
+<li><strong>Entropía de Muestra</strong>: Medir la complejidad o “caos” de una señal. Una señal cardíaca demasiado regular puede indicar patología (pérdida de adaptabilidad fisiológica)<span class="citation" data-cites="Amarantidis2019"><sup><a href="references.html#ref-Amarantidis2019" role="doc-biblioref">16</a></sup></span>.</li>
+</ul>
+</section>
+<section id="imágenes-médicas-radiómica" class="level3 page-columns page-full" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="imágenes-médicas-radiómica"><span class="header-section-number">5.3.3</span> Imágenes Médicas (Radiómica)</h3>
+<p>La radiómica extrae características cuantitativas invisibles al ojo humano, como se representa en el proceso de la <strong><a href="#fig-radiomics-extraction" class="quarto-xref">Figura&nbsp;<span>5.3</span></a></strong>.</p>
+<div class="page-columns page-full">
+<div id="fig-radiomics-extraction" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-radiomics-extraction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/radiomics_extraction.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-radiomics-extraction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.3: Figura 3: Proceso de extracción radiómica: transformando imágenes en características cuantitativas de textura y forma.
+</figcaption>
+</figure>
+</div>
+</div>
+<ul>
+<li><strong>Características de Primer Orden</strong>: Histograma de intensidades (media, asimetría, curtosis del tumor)<span class="citation" data-cites="Gillies2016"><sup><a href="references.html#ref-Gillies2016" role="doc-biblioref">17</a></sup></span>.</li>
+<li><strong>Características de Textura (Segundo Orden)</strong>: Matriz de Co-ocurrencia de Niveles de Gris (GLCM). Mide la homogeneidad o el contraste local, útil para diferenciar tumores benignos (homogéneos) de malignos (heterogéneos)<span class="citation" data-cites="Vujasinovic2015"><sup><a href="references.html#ref-Vujasinovic2015" role="doc-biblioref">18</a></sup></span>.</li>
+<li><strong>Características de Forma</strong>: Compacidad, esfericidad y volumen fractal del tumor<span class="citation" data-cites="Gillies2016"><sup><a href="references.html#ref-Gillies2016" role="doc-biblioref">17</a></sup></span>.</li>
+</ul>
+</section>
+</section>
+<section id="sesgo-algorítmico-y-equidad-fairness" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sesgo-algorítmico-y-equidad-fairness"><span class="header-section-number">5.4</span> Sesgo Algorítmico y Equidad (Fairness)</h2>
+<p>El preprocesamiento es el punto donde se introducen o se amplifican los sesgos sociales. Si un modelo se entrena con datos históricos de un sistema de salud que ha discriminado sistemáticamente a una minoría, la IA aprenderá y automatizará esa discriminación<span class="citation" data-cites="Algorithmic2026"><sup><a href="references.html#ref-Algorithmic2026" role="doc-biblioref">19</a></sup></span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Automatización de la Discriminación Histórica">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Automatización de la Discriminación Histórica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si un dataset refleja discriminación histórica (ej. menor gasto en minorías), el modelo aprenderá a infravalorar la necesidad médica de esos grupos si el costo se usa como proxy de salud<span class="citation" data-cites="obermeyer2019dissecting"><sup><a href="references.html#ref-obermeyer2019dissecting" role="doc-biblioref">20</a></sup></span>.</p>
+</div>
+</div>
+<section id="fuentes-de-sesgo-en-el-preprocesamiento" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="fuentes-de-sesgo-en-el-preprocesamiento"><span class="header-section-number">5.4.1</span> Fuentes de Sesgo en el Preprocesamiento</h3>
+<ol type="1">
+<li><strong>Sesgo de Representación</strong>: Si un dataset de dermatología contiene un 90% de imágenes de piel clara, el modelo tendrá un rendimiento pobre en pieles oscuras, aumentando el riesgo de falsos negativos en diagnósticos de melanoma<span class="citation" data-cites="Skin2026"><sup><a href="references.html#ref-Skin2026" role="doc-biblioref">21</a></sup></span>.</li>
+<li><strong>Sesgo de Etiqueta (Label Bias)</strong>: Usar el “costo sanitario” como proxy (sustituto) de la “necesidad médica” es un error fundacional. Un estudio famoso en <em>Science</em> (Obermeyer et al., 2019) mostró que un algoritmo infravaloraba la gravedad de pacientes negros porque, a igual nivel de enfermedad, gastaban menos dinero en salud debido a barreras de acceso. Al corregir la etiqueta objetivo de “costo” a “biomarcadores de enfermedad”, el sesgo se redujo significativamente<span class="citation" data-cites="obermeyer2019dissecting"><sup><a href="references.html#ref-obermeyer2019dissecting" role="doc-biblioref">20</a></sup></span>.</li>
+</ol>
+</section>
+<section id="técnicas-de-mitigación" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="técnicas-de-mitigación"><span class="header-section-number">5.4.2</span> Técnicas de Mitigación</h3>
+<ul>
+<li><strong>Re-weighting (Reponderación)</strong>: Asignar mayor peso en la función de pérdida a los ejemplos de grupos minoritarios durante el entrenamiento<span class="citation" data-cites="Mitigation2026"><sup><a href="references.html#ref-Mitigation2026" role="doc-biblioref">22</a></sup></span>.</li>
+<li><strong>Adversarial De-biasing</strong>: Entrenar el modelo con una “cabeza” adversaria que intenta predecir el atributo protegido (ej. raza o género) a partir de las características latentes. El objetivo es que el modelo principal aprenda características predictivas de la enfermedad pero “ciegas” al atributo protegido<span class="citation" data-cites="Kiani2025"><sup><a href="references.html#ref-Kiani2025" role="doc-biblioref">23</a></sup></span>.</li>
+<li><strong>Fairness through Awareness</strong>: Incluir explícitamente el atributo protegido en el modelo para poder ajustar las predicciones y garantizar la equidad estadística (ej. igualar las tasas de falsos positivos entre grupos)<span class="citation" data-cites="Gmez2025"><sup><a href="references.html#ref-Gmez2025" role="doc-biblioref">24</a></sup></span>.</li>
+</ul>
+</section>
+</section>
+<section id="normalización-y-estandarización" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="normalización-y-estandarización"><span class="header-section-number">5.5</span> Normalización y Estandarización</h2>
+<p>Las redes neuronales convergen más rápido y mejor si los datos están en una escala similar. * <strong>Min-Max Scaling</strong>: Escala los datos a un rango [0, 1]. Muy sensible a outliers. Útil para imágenes (píxeles 0-255)<span class="citation" data-cites="SurendraKumarReddyKoduru2022"><sup><a href="references.html#ref-SurendraKumarReddyKoduru2022" role="doc-biblioref">25</a></sup></span>. * <strong>Z-Score Standardization</strong>: Centra los datos en 0 con desviación estándar de 1. Preferible para la mayoría de algoritmos de Machine Learning (SVM, Regresión Logística, Redes Neuronales) ya que maneja mejor los outliers que Min-Max<span class="citation" data-cites="SurendraKumarReddyKoduru2022"><sup><a href="references.html#ref-SurendraKumarReddyKoduru2022" role="doc-biblioref">25</a></sup></span>.</p>
+</section>
+<section id="datos-sintéticos-la-nueva-frontera" class="level2 page-columns page-full" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="datos-sintéticos-la-nueva-frontera"><span class="header-section-number">5.6</span> Datos Sintéticos: La Nueva Frontera</h2>
+<p>Cuando los datos reales son escasos o demasiado sensibles para compartir (privacidad), la generación de datos sintéticos mediante GANs (Generative Adversarial Networks) o Modelos de Difusión ofrece una solución<span class="citation" data-cites="Sharma2025"><sup><a href="references.html#ref-Sharma2025" role="doc-biblioref">26</a></sup></span>.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="callout callout-style-default callout-important callout-titled" title="Datos Sintéticos y el RGPD">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Datos Sintéticos y el RGPD
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sistemas como SynTEG (Synthetic Twin Electronic HR Generation) pueden crear cohortes de pacientes virtuales que mantienen las propiedades estadísticas y correlaciones de la población real (ej. prevalencia de diabetes aumenta con la edad) sin corresponder a ningún individuo real, permitiendo compartir datos para investigación abierta sin violar el RGPD<span class="citation" data-cites="AbdelKhalek2025"><sup><a href="references.html#ref-AbdelKhalek2025" role="doc-biblioref">27</a></sup></span>.</p>
+</div>
+</div>
+</div></div></section>
+<section id="conclusión" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="conclusión"><span class="header-section-number">5.7</span> Conclusión</h2>
+<p>La ingeniería de características en salud es un acto de traducción: traduce la complejidad biológica y los procesos clínicos a un lenguaje matemático. No es un paso puramente mecanicista; requiere una supervisión clínica constante. Asumir que un valor faltante es cero o que el costo equivale a salud son decisiones de preprocesamiento con profundas implicaciones éticas. En la era del Deep Learning, aunque las redes pueden aprender sus propias características, la preparación cuidadosa de los datos, la imputación consciente y la auditoría de sesgos siguen siendo los pilares de una IA médica segura, justa y eficaz.</p>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Data2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Data Preprocessing in Healthcare: A Guide to Cleaning and... Advance online publication 2026.</div>
+</div>
+<div id="ref-Pak2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Pak. The Development of Simple Scoring System to Predict Urinary Tract Infection (UTI) in Patients with Stroke. <em>International Journal of Endocrinology</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.1155/2024/2512824">10.1155/2024/2512824</a></div>
+</div>
+<div id="ref-Malik2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Malik. Power line noise and baseline wander removal from ECG signals using empirical mode decomposition and lifting wavelet transform technique. <em>Health and Technology</em>. Advance online publication 2022. doi:<a href="https://doi.org/10.1007/s12553-022-00662-x">10.1007/s12553-022-00662-x</a></div>
+</div>
+<div id="ref-Baykal2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Baykal. Outlier Detection in Wireless Sensor Networks Based on Machine Learning: Review. <em>2024 IEEE 16th International Conference on Computational Intelligence and Communication Networks (CICN)</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.1109/cicn63059.2024.10847563">10.1109/cicn63059.2024.10847563</a></div>
+</div>
+<div id="ref-MaryShyni2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Mary Shyni. Unsupervised Lung Anomaly Detection from Chest Radiographs for Curative Care using Isolation Forest Algorithm. <em>2022 OPJU International Technology Conference on Emerging Technologies for Sustainable Development (OTCON)</em>. Advance online publication 2023. doi:<a href="https://doi.org/10.1109/otcon56053.2023.10113915">10.1109/otcon56053.2023.10113915</a></div>
+</div>
+<div id="ref-Feng2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Feng. Imputing Missing Data In Large-Scale Multivariate Biomedical Wearable Recordings Using Bidirectional Recurrent Neural Networks With Temporal Activation Regularization. <em>2019 41st Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)</em>. Advance online publication 2019. doi:<a href="https://doi.org/10.1109/embc.2019.8856966">10.1109/embc.2019.8856966</a></div>
+</div>
+<div id="ref-Wells2013" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Wells. Strategies for Handling Missing Data in Electronic Health Record Derived Data. <em>eGEMs (Generating Evidence &amp;amp; Methods to improve patient outcomes)</em>. Advance online publication 2013. doi:<a href="https://doi.org/10.13063/2327-9214.1035">10.13063/2327-9214.1035</a></div>
+</div>
+<div id="ref-Amin2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Amin. Interpreting Clinical Trial Data. <em>Biologic and Systemic Agents in Dermatology</em>. Advance online publication 2018. doi:<a href="https://doi.org/10.1007/978-3-319-66884-0_3">10.1007/978-3-319-66884-0_3</a></div>
+</div>
+<div id="ref-DhilsathFathima2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Dhilsath Fathima. Multiple Imputation by Chained Equations–&lt;i&gt;K&lt;/i&gt;-Nearest Neighbors and Deep Neural Network Architecture for Kidney Disease Prediction. <em>International Journal of Image and Graphics</em>. Advance online publication 2023. doi:<a href="https://doi.org/10.1142/s0219467823500146">10.1142/s0219467823500146</a></div>
+</div>
+<div id="ref-Chan2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Chan. Abstract A041: A Hybrid Active Learning (AL) Random Forest Model with KNN Imputation to Predict Recurrence in Ductal Carcinoma In Situ (DCIS) of the Breast. <em>Clinical Cancer Research</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1158/1557-3265.aimachine-a041">10.1158/1557-3265.aimachine-a041</a></div>
+</div>
+<div id="ref-Erman2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Erman. Missing Data Imputation in Healthcare Datasets Using GAIN and KNN. <em>E3S Web of Conferences</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1051/e3sconf/202568000050">10.1051/e3sconf/202568000050</a></div>
+</div>
+<div id="ref-Zhou2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Zhou. Feature Engineering Toolkit for Predictive Analytics in Engineering and Healthcare Informatics. <em>2025 Annual Reliability and Maintainability Symposium (RAMS)</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1109/rams48127.2025.10935234">10.1109/rams48127.2025.10935234</a></div>
+</div>
+<div id="ref-Soos2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">Soos. Considerations for selecting and implementing comorbidity indices when using secondary data sources: a guide for health researchers. <em>International Journal of Population Data Science</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.23889/ijpds.v10i3.2973">10.23889/ijpds.v10i3.2973</a></div>
+</div>
+<div id="ref-Sohrabi2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">14. </div><div class="csl-right-inline">Sohrabi. Predicting the Readmission of Heart Failure Patients through Data Analytics. <em>Journal of Information &amp;amp; Knowledge Management</em>. Advance online publication 2019. doi:<a href="https://doi.org/10.1142/s0219649219500126">10.1142/s0219649219500126</a></div>
+</div>
+<div id="ref-Gallardo2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">15. </div><div class="csl-right-inline">Gallardo. Ultra-short-term heart rate variability analysis: comparison between Poincare and frequency domain methods. <em>IEEE Latin America Transactions</em>. Advance online publication 2022. doi:<a href="https://doi.org/10.1109/tla.2022.9662187">10.1109/tla.2022.9662187</a></div>
+</div>
+<div id="ref-Amarantidis2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">16. </div><div class="csl-right-inline">Amarantidis. Interpretation of Entropy Algorithms in the Context of Biomedical Signal Analysis and Their Application to EEG Analysis in Epilepsy. <em>Entropy</em>. Advance online publication 2019. doi:<a href="https://doi.org/10.3390/e21090840">10.3390/e21090840</a></div>
+</div>
+<div id="ref-Gillies2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">17. </div><div class="csl-right-inline">Gillies. Radiomics: Images Are More than Pictures, They Are Data. <em>Radiology</em>. Advance online publication 2016. doi:<a href="https://doi.org/10.1148/radiol.2015151169">10.1148/radiol.2015151169</a></div>
+</div>
+<div id="ref-Vujasinovic2015" class="csl-entry" role="listitem">
+<div class="csl-left-margin">18. </div><div class="csl-right-inline">Vujasinovic. Gray-Level Co-Occurrence Matrix Texture Analysis of Breast Tumor Images in Prognosis of Distant Metastasis Risk. <em>Microscopy and Microanalysis</em>. Advance online publication 2015. doi:<a href="https://doi.org/10.1017/s1431927615000379">10.1017/s1431927615000379</a></div>
+</div>
+<div id="ref-Algorithmic2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">19. </div><div class="csl-right-inline">Algorithmic Bias in Health Care: A Path Forward. Advance online publication 2026.</div>
+</div>
+<div id="ref-obermeyer2019dissecting" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div class="csl-right-inline">Ziad Obermeyer, Brian Powers, Christine Vogeli, Sendhil Mullainathan. Dissecting racial bias in an algorithm used to manage the health of populations. <em>Science</em>. 2019;366(6464):447-453. doi:<a href="https://doi.org/10.1126/science.aax2342">10.1126/science.aax2342</a></div>
+</div>
+<div id="ref-Skin2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">21. </div><div class="csl-right-inline">Skin Deep: The Problem of Bias in Dermatology AI. Advance online publication 2026.</div>
+</div>
+<div id="ref-Mitigation2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">22. </div><div class="csl-right-inline">Mitigation of Bias in Machine Learning Models for Healthcare. Advance online publication 2026.</div>
+</div>
+<div id="ref-Kiani2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">23. </div><div class="csl-right-inline">Kiani. Enhancing Fairness in Ultrasound Imaging: Evaluating Adversarial Debiasing Across Diverse Patient Demographics. <em>2025 47th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1109/embc58623.2025.11252877">10.1109/embc58623.2025.11252877</a></div>
+</div>
+<div id="ref-Gmez2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">24. </div><div class="csl-right-inline">Gómez. Enhancing recommender systems with provider fairness through preference distribution awareness. <em>International Journal of Information Management Data Insights</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1016/j.jjimei.2024.100311">10.1016/j.jjimei.2024.100311</a></div>
+</div>
+<div id="ref-SurendraKumarReddyKoduru2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">25. </div><div class="csl-right-inline">Surendra Kumar Reddy Koduru. A Comprehensive Analysis Of Normalization Approaches For Privacy Protection In Data Mining. <em>International Journal of Scientific Research in Computer Science, Engineering and Information Technology</em>. Advance online publication 2022. doi:<a href="https://doi.org/10.32628/cseit1228529">10.32628/cseit1228529</a></div>
+</div>
+<div id="ref-Sharma2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">26. </div><div class="csl-right-inline">Sharma. Generative Artificial Intelligence in Healthcare: Opportunities, Challenges, and Future Directions. <em>International Journal of Innovative Research in Engineering and Management</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.55524/ijirem.2025.12.6.4">10.55524/ijirem.2025.12.6.4</a></div>
+</div>
+<div id="ref-AbdelKhalek2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">27. </div><div class="csl-right-inline">Abdel-Khalek. Leveraging AI-Generated Content for Synthetic Electronic Health Record Generation With Deep Learning-Based Diagnosis Model. <em>IEEE Transactions on Consumer Electronics</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.1109/tce.2024.3415626">10.1109/tce.2024.3415626</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./Health_Information_Architecture_SQL_NoSQL_Vectorial.html" class="pagination-link" aria-label="Arquitectura de la Información en Salud: Análisis Comparativo de Ecosistemas SQL, NoSQL y Vectoriales">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de la Información en Salud: Análisis Comparativo de Ecosistemas SQL, NoSQL y Vectoriales</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

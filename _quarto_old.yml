@@ -1,0 +1,28 @@
+project:
+  type: book
+
+book:
+  title: "quarto_book"
+  author: "Norah Jones"
+  date: "28/1/2026"
+  chapters:
+  - index.qmd
+  - LLM_Fundamentals_Architecture_Medicine.qmd
+  - Advanced_Prompt_Engineering_Transformer_Architectures.qmd
+  - Advanced_Clinical_AI_Systems_RAG_FineTuning.qmd
+  - Critical_Infrastructure_LLM_Deployment_Health.qmd
+  - Ethics_Bias_Security_Generative_AI_Health.qmd
+  - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+  pdf:
+    documentclass: scrreprt
+
+
+

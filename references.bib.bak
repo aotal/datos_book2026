@@ -1,0 +1,840 @@
+
+% Source: Radiómica_Clínica_Aplicada.bib
+@article{RCA_ref1,
+  title = {Development and validation of a multiparametric MRI-based radiomics signature for distinguishing between indolent and aggressive prostate cancer},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC8978240/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref2,
+  title = {Radiomics Beyond the Hype: A Critical Evaluation Toward Oncologic Clinical Use},
+  journal = {Radiology: Artificial Intelligence},
+  doi = {10.1148/ryai.230437},
+  url = {https://pubs.rsna.org/doi/abs/10.1148/ryai.230437},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref3,
+  title = {Personalized diagnosis of radiation pneumonitis in breast cancer patients based on radiomics},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12324165/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref4,
+  title = {A predictive model of radiation-related fibrosis based on the radiomic features of magnetic resonance imaging and computed tomography},
+  journal = {Translational Cancer Research},
+  url = {https://tcr.amegroups.org/article/view/42561/html},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref5,
+  title = {The Role of Radiomics in the Prediction of Clinically Significant Prostate Cancer in the PI-RADS v2 and v2.1 Era: A Systematic Review},
+  journal = {MDPI Cancers},
+  url = {https://www.mdpi.com/2072-6694/16/17/2951},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref6,
+  title = {Radiomics in prostate cancer: an up-to-date review},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC9260602/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref7,
+  title = {Differential diagnosis of breast mucinous carcinoma with an oval shape from fibroadenoma based on ultrasonographic features},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC10838407/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref8,
+  title = {An integrated radiomics nomogram based on conventional ultrasound improves discriminability between fibroadenoma and pure mucinous carcinoma in breast},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/37427125/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref9,
+  title = {Differentiating radiation changes from local recurrence after SBRT for lung cancer: the need for better decision guidelines},
+  journal = {MedCrave Online},
+  url = {https://medcraveonline.com/IJRRT/differentiating-radiation-changes-from-local-recurrence-after-sbrt-for-lung-cancer-the-need-for-better-decision-guidelines.html},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref10,
+  title = {Radiomic analysis for early differentiation of lung cancer recurrence from fibrosis in patients treated with lung stereotactic ablative radiotherapy},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/37164024/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref12,
+  title = {Overview of radiomics in breast cancer diagnosis and prognostication},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC7375670/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref13,
+  title = {Radiomics in PI-RADS 3 Multiparametric MRI for Prostate Cancer Identification: Literature Models Re-Implementation and Proposal of a Clinical–Radiological Model},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2077-0383/11/21/6304},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref14,
+  title = {Detecting Clinically Significant Prostate Cancer in PI-RADS 3 Lesions Using T2w-Derived Radiomics Feature Maps in 3T Prostate MRI},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11592716/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref15,
+  title = {Use of Radiomics to Improve Diagnostic Performance of PI-RADS v2.1 in Prostate Cancer},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC7925826/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref16,
+  title = {Development and Validation of a Radiomics Nomogram for Predicting Clinically Significant Prostate Cancer in PI-RADS 3 Lesions},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/35155214/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref17,
+  title = {MRI-Based Radiomics Nomogram for Predicting Prostate Cancer with Gray-Zone Prostate-Specific Antigen Levels to Reduce Unnecessary Biopsies},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC9776817/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref18,
+  title = {Differentiation between Pure Mucinous Breast Carcinomas and Fibroadenomas with Strong High-Signal Intensity on T2-Weighted Images from Dynamic Contrast-Enhanced Magnetic Resonance Imaging},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC6016057/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref19,
+  title = {Spectrum of Imaging Patterns of Lung Cancer following Radiation Therapy},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2075-4418/13/20/3283},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref20,
+  title = {Radiomic analysis for early differentiation of lung cancer recurrence from fibrosis in patients treated with lung stereotactic ablative radiotherapy},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/370667637_Radiomic_analysis_for_early_differentiation_of_lung_cancer_recurrence_from_fibrosis_in_patients_treated_with_lung_stereotactic_ablative_radiotherapy},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref21,
+  title = {Radiomics Models to Predict Tumor Response and Pneumonitis in Non-Small Cell Lung Cancer Patients Treated with Immunotherapy},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2077-0383/14/12/4330},
+  note = {Accessed: 2026-01-28}
+}
+
+% Source: Radiómica_Decodificando_Paisaje_Invisible.bib
+@article{RDPI_ref1,
+  title = {From images to clinical insights: an educational review on radiomics in lung diseases},
+  journal = {Breathe (ERS)},
+  url = {https://publications.ersnet.org/content/breathe/21/1/230225},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref2,
+  title = {Applications and limitations of radiomics},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC4927328/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref3,
+  title = {Radiomics in Oncology: A Practical Guide},
+  journal = {RadioGraphics},
+  doi = {10.1148/rg.2021210037},
+  url = {https://pubs.rsna.org/doi/abs/10.1148/rg.2021210037},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref5,
+  title = {The impact of radiomics in predicting oncologic behavior of thymic epithelial tumors},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC8794315/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref7,
+  title = {Systematic Review on the Association of Radiomics with Tumor Biological Endpoints},
+  journal = {MDPI Cancers},
+  url = {https://www.mdpi.com/2072-6694/13/12/3015},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref8,
+  title = {Defining the biological basis of radiomic phenotypes in lung cancer},
+  journal = {eLife},
+  url = {https://elifesciences.org/articles/23421},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref9,
+  title = {Assessment of tumor heterogeneity: an emerging imaging tool for clinical practice?},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC3505569/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref11,
+  title = {Introduction to Radiomics},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC9374044/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref12,
+  title = {Spectral Entropic Radiomics Feature Extraction (SERFE): an adaptive approach for glioblastoma disease classification},
+  journal = {Frontiers in Artificial Intelligence},
+  url = {https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1583079/full},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref18,
+  title = {CT texture analysis using the filtration-histogram method: what do the measurements mean?},
+  journal = {PMC},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC3781643/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref19,
+  title = {Image statistics do not explain the perception of gloss and lightness},
+  journal = {Journal of Vision},
+  url = {https://jov.arvojournals.org/article.aspx?articleid=2203946},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref20,
+  title = {CT and MRI of superficial solid tumors},
+  journal = {Quantitative Imaging in Medicine and Surgery},
+  url = {https://qims.amegroups.org/article/view/18870/html},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref21,
+  title = {Tumor Necrosis on Magnetic Resonance Imaging Correlates with Aggressive Histology and Disease Progression in Clear Cell Renal Cell Carcinoma},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC4364293/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref22,
+  title = {Application of radiomics in diagnosis and treatment of lung cancer},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC10646419/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref25,
+  title = {Radiomics: a new application from established techniques},
+  journal = {PMC},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC5193485/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref26,
+  title = {Uncovering the Diagnostic Power of Radiomic Feature Significance in Automated Lung Cancer Detection},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2673-7426/4/4/129},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref27,
+  title = {Limits of radiomic-based entropy as a surrogate of tumor heterogeneity: ROI-area, acquisition protocol and tissue site exert substantial influence},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC5554130/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref28,
+  title = {Prognostic value of radiomic analysis of iodine overlay maps from dual-energy computed tomography in patients with resectable lung cancer},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/30054795/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref31,
+  title = {Spatial assessments in texture analysis: what the radiologist needs to know},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC10484588/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref33,
+  title = {Radiomics at a Glance: A Few Lessons Learned from Learning Approaches},
+  journal = {PMC},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC7563283/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref34,
+  title = {Texture Analysis: A Review of Neurologic MR Imaging Applications},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC7964174/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref35,
+  title = {Development of Radiomic-Based Model to Predict Clinical Outcomes in Non-Small Cell Lung Cancer Patients Treated with Immunotherapy},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2072-6694/14/23/5931},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref36,
+  title = {CT Texture Analysis—Correlations With Histopathology Parameters in Head and Neck Squamous Cell Carcinomas},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC6546809/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref37,
+  title = {Editorial Commentary: Baseline Radiomic Signature to Estimate Overall Survival in Patients With NSCLC},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/370429152_Editorial_Commentary_Baseline_Radiomic_Signature_to_Estimate_Overall_Survival_in_Patients_With_NSCLC},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref38,
+  title = {A Radiomics-Clinical Model Predicts Overall Survival of Non-Small Cell Lung Cancer Patients Treated with Immunotherapy: A Multicenter Study},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC10417039/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref39,
+  title = {Relationship between Glioblastoma Heterogeneity and Survival Time: An MR Imaging Texture Analysis},
+  journal = {American Journal of Neuroradiology},
+  url = {https://www.ajnr.org/content/38/9/1695.abstract},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref40,
+  title = {Relationship between Glioblastoma Heterogeneity and Survival Time: An MR Imaging Texture Analysis},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC7963694/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref41,
+  title = {MRI radiomic signature predicts peritumoral brain edema resolution following meningioma surgery},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12678615/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref42,
+  title = {Radiomic Fingerprinting of the Peritumoral Edema in Brain Tumors},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2072-6694/17/3/478},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref43,
+  title = {Differentiating Radiation Necrosis and Metastatic Progression in Brain Tumors Using Radiomics and Machine Learning},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC10589425/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref44,
+  title = {Texture Descriptors to distinguish Radiation Necrosis from Recurrent Brain Tumors on multi-parametric MRI},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/24910722/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref45,
+  title = {Regarding Computer-Extracted Texture Features to Distinguish Cerebral Radionecrosis from Recurrent Brain Tumors on Multiparametric MRI: A Feasibility Study},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/311348368_Regarding_Computer-Extracted_Texture_Features_to_Distinguish_Cerebral_Radionecrosis_from_Recurrent_Brain_Tumors_on_Multiparametric_MRI_A_Feasibility_Study},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RDPI_ref47,
+  title = {Reproducibility in Radiomics: A Comparison of Feature Extraction Methods and Two Independent Datasets},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2076-3417/13/12/7291},
+  note = {Accessed: 2026-01-28}
+}
+
+% Source: Radiómica_Estandarización_Calidad_Metodológica.bib
+@article{RECM_ref1,
+  title = {Image biomarker standardisation initiative},
+  journal = {arXiv},
+  url = {https://arxiv.org/abs/1612.07003},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref3,
+  title = {The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC7193906/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref4,
+  title = {Radiomics Beyond the Hype: A Critical Evaluation Toward Oncologic Clinical Use},
+  journal = {PMC},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11294952/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref5,
+  title = {Exploring radiomics research quality scoring tools: a comparative analysis of METRICS and RQS},
+  journal = {Diagnostic and Interventional Radiology},
+  url = {https://www.dirjournal.org/pdf/beb8919b-f013-4ea1-b1c8-40332e840fe1/articles/dir.2024.242793/366-369.pdf},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref10,
+  title = {The Image Biomarker Standardization Initiative: Standardized Convolutional Filters for Reproducible Radiomics and Enhanced Clinical Insights},
+  journal = {Radiology},
+  doi = {10.1148/radiol.231319},
+  url = {https://pubs.rsna.org/doi/full/10.1148/radiol.231319},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref11,
+  title = {Standardised convolutional filtering for Radiomics Image Biomarker Standardisation Initiative (IBSI)},
+  journal = {arXiv},
+  url = {https://arxiv.org/html/2006.05470v9},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref13,
+  title = {Exploring radiomics research quality scoring tools: a comparative analysis of METRICS and RQS},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11589524/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref14,
+  title = {Enhancing Transparency and Reporting Standards in Diabetes Prediction Modeling: The Significance of the TRIPOD+AI 2024 Statement},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11307208/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref15,
+  title = {TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/38626948/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref16,
+  title = {TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods},
+  journal = {The BMJ},
+  url = {https://www.bmj.com/content/385/bmj-2023-078378},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref20,
+  title = {Radiomics quality score in renal masses: a systematic assessment on current literature},
+  journal = {British Journal of Radiology},
+  url = {https://academic.oup.com/bjr/article/95/1137/20211211/7451364},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref21,
+  title = {METhodological RadiomICs Score (METRICS): a quality scoring tool for radiomics research endorsed by EuSoMII},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC10792137/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref22,
+  title = {CheckList for EvaluAtion of Radiomics research (CLEAR): a step-by-step reporting guideline for authors and reviewers endorsed by ESR and EuSoMII},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC10160267/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref23,
+  title = {Key concepts, common pitfalls, and best practices in artificial intelligence and machine learning: focus on radiomics},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/36218149/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref24,
+  title = {Key concepts, common pitfalls, and best practices in artificial intelligence and machine learning: focus on radiomics},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC9682557/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref25,
+  title = {The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping},
+  journal = {Radiology},
+  doi = {10.1148/radiol.2020191145},
+  url = {https://pubs.rsna.org/doi/abs/10.1148/radiol.2020191145},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref29,
+  title = {METhodological RadiomICs Score (METRICS): a quality scoring tool for radiomics research endorsed by EuSoMII},
+  journal = {JuSER (European Radiology)},
+  url = {https://juser.fz-juelich.de/record/1022151/files/METhodological%20RadiomICs%20Score%20(METRICS)%20a%20quality%20scoring%20tool%20for%20radiomics%20research%20endorsed%20by%20EuSoMII%20-%20s13244-023-01572-w.pdf},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref30,
+  title = {Quality appraisal of radiomics-based studies on chondrosarcoma using METRICS},
+  journal = {Insights into Imaging (via AIR Unimi)},
+  url = {https://air.unimi.it/retrieve/3b9ced0b-b5bf-4742-bfd9-bc729fca9222/s13244-025-02016-3.pdf},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref31,
+  title = {CheckList for EvaluAtion of Radiomics research (CLEAR): a step-by-step reporting guideline},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/370544223_CheckList_for_EvaluAtion_of_Radiomics_research_CLEAR_a_step-by-step_reporting_guideline_for_authors_and_reviewers_endorsed_by_ESR_and_EuSoMII},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RECM_ref33,
+  title = {Key concepts, common pitfalls, and best practices... focus on radiomics},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/364373582_Key_concepts_common_pitfalls_and_best_practices_in_artificial_intelligence_and_machine_learning_focus_on_radiomics},
+  note = {Accessed: 2026-01-28}
+}
+
+
+% Source: Radiómica_Física_Médica_Estado_Arte.bib
+@article{RFMEA_ref1,
+  title = {Radiomics in Oncology: A Practical Guide},
+  journal = {RadioGraphics},
+  doi = {10.1148/rg.2021210037},
+  url = {https://pubs.rsna.org/doi/abs/10.1148/rg.2021210037},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref2,
+  title = {Insights into radiomics: a comprehensive review for beginners},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12559095/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref3,
+  title = {Radiomics and the Image Biomarker Standardisation Initiative (IBSI): A Narrative Review},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12640658/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref4,
+  title = {Radiomics in neuro-oncological clinical trials},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/363947607_Radiomics_in_neuro-oncological_clinical_trials},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref5,
+  title = {Radiomics-Driven Tumor Prognosis Prediction Across Imaging Modalities: Advances in Sampling, Feature Selection, and Multi-Omics Integration},
+  journal = {MDPI Cancers},
+  url = {https://www.mdpi.com/2072-6694/17/19/3121},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref6,
+  title = {Oncogene-driven lung cancer in the era of radiogenomics: current evidence and future developments},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12364778/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref7,
+  title = {Radiomics Beyond the Hype: A Critical Evaluation Toward Oncologic Clinical Use},
+  journal = {PMC},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11294952/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref9,
+  title = {Radiomics and the Image Biomarker Standardisation Initiative (IBSI)},
+  journal = {Semantic Scholar},
+  url = {https://pdfs.semanticscholar.org/7cf5/3a7f79fe575444dcb6f94b2bc4dad57e1420.pdf},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref13,
+  title = {The Image Biomarker Standardization Initiative: Standardized Convolutional Filters for Reproducible Radiomics and Enhanced Clinical Insights},
+  journal = {Radiology},
+  doi = {10.1148/radiol.231319},
+  url = {https://pubs.rsna.org/doi/full/10.1148/radiol.231319},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref14,
+  title = {The Image Biomarker Standardization Initiative: Standardized Convolutional Filters for Reproducible Radiomics and Enhanced Clinical Insights},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/38319168/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref21,
+  title = {Real-World and Clinical Trial Validation of a Deep Learning Radiomic Biomarker for PD-(L)1 Immune Checkpoint Inhibitor Response in Advanced Non–Small Cell Lung Cancer},
+  journal = {JCO Clinical Cancer Informatics},
+  doi = {10.1200/CCI.24.00133},
+  url = {https://ascopubs.org/doi/10.1200/CCI.24.00133},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref22,
+  title = {Real-World and Clinical Trial Validation of a Deep Learning Radiomic Biomarker for PD-(L)1 Immune Checkpoint Inhibitor Response in Advanced Non-Small Cell Lung Cancer},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/39671539/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref23,
+  title = {Radiomics Beyond the Hype: A Critical Evaluation Toward Oncologic Clinical Use},
+  journal = {Radiology: Artificial Intelligence},
+  doi = {10.1148/ryai.230437},
+  url = {https://pubs.rsna.org/doi/abs/10.1148/ryai.230437},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref25,
+  title = {Radiomics Quality Score 2.0: what changed from version 1.0 and why it matters},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/397389951_Radiomics_Quality_Score_20_what_changed_from_version_10_and_why_it_matters},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref32,
+  title = {Real-World and Clinical Trial Validation of a Deep Learning Radiomic Biomarker for PD-(L)1 Immune Checkpoint Inhibitor Response in Advanced Non–Small Cell Lung Cancer},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/387027362_Real-World_and_Clinical_Trial_Validation_of_a_Deep_Learning_Radiomic_Biomarker_for_PD-L1_Immune_Checkpoint_Inhibitor_Response_in_Advanced_Non-Small_Cell_Lung_Cancer},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref33,
+  title = {Standardized Convolutional Filters for Reproducible Radiomics and Enhanced Clinical Insights},
+  journal = {Radiology (PDF)},
+  doi = {10.1148/radiol.231319},
+  url = {https://pubs.rsna.org/doi/pdf/10.1148/radiol.231319},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref34,
+  title = {Associations between mutations and histologic patterns of mucin in lung adenocarcinoma: invasive mucinous pattern and extracellular mucin are associated with KRAS mutation},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC4666292/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref36,
+  title = {Radiomic features are associated with EGFR mutation status in lung adenocarcinomas},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC5548419/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref37,
+  title = {Prediction of EGFR mutation status in lung adenocarcinoma based on 18F-FDG PET/CT radiomic features},
+  journal = {PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC10656631/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref38,
+  title = {Three-Dimensional Convolutional Neural Network-Based Prediction of Epidermal Growth Factor Receptor Expression Status in Patients With Non-Small Cell Lung Cancer},
+  journal = {Frontiers in Oncology},
+  url = {https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2022.772770/full},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref39,
+  title = {CT-based nomogram for predicting EGFR mutation status in ground-glass nodules of lung adenocarcinoma},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12675380/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref40,
+  title = {Radiomics for identifying lung adenocarcinomas with predominant lepidic growth manifesting as large pure ground-glass nodules on CT images},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC9231804/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref41,
+  title = {Radiomics reveals the biological basis for non-small cell lung cancer prognostic stratification by reflecting tumor immune microenvironment heterogeneity},
+  journal = {Frontiers in Immunology},
+  url = {https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2025.1708692/full},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref42,
+  title = {Radiomics reveals the biological basis for non-small cell lung cancer prognostic stratification by reflecting tumor immune microenvironment heterogeneity},
+  journal = {PubMed},
+  url = {https://pubmed.ncbi.nlm.nih.gov/41293176/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref43,
+  title = {Assessment of MGMT promoter methylation status in glioblastoma using deep learning features from multi-sequence MRI of intratumoral and peritumoral regions},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11667842/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref44,
+  title = {Inflammatory Microenvironment in Early Non-Small Cell Lung Cancer: Exploring the Predictive Value of Radiomics},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2072-6694/14/14/3335},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref45,
+  title = {Radiomics Study for Predicting the Expression of PD-L1 and Tumor Mutation Burden in Non-Small Cell Lung Cancer Based on CT Images and Clinicopathological Features},
+  journal = {Frontiers in Oncology},
+  url = {https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2021.620246/full},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref46,
+  title = {Radiomics reveals the biological basis for non-small cell lung cancer prognostic stratification by reflecting tumor immune microenvironment heterogeneity},
+  journal = {PMC - NIH},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12640975/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref47,
+  title = {Brain Tumor Characterization Using Radiogenomics in Artificial Intelligence Framework},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2072-6694/14/16/4052},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref48,
+  title = {Precision oncology in the era of radiogenomics: the case of D-2HG as an imaging biomarker for mutant IDH gliomas},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC6007304/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref50,
+  title = {Association of partial T2-FLAIR mismatch sign and isocitrate dehydrogenase mutation in WHO grade 4 gliomas},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11058040/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref51,
+  title = {T2/FLAIR-mismatch sign for noninvasive detection of IDH-mutant 1p/19q non-codeleted gliomas: validity and pathophysiology},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC7212872/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref52,
+  title = {Noninvasive Determination of the IDH Status of Gliomas Using MRI and MRI-Based Radiomics: Impact on Diagnosis and Prognosis},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/1718-7729/29/10/542},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref53,
+  title = {Perfusion parameters derived from MRI for preoperative prediction of IDH mutation and MGMT promoter methylation status in glioblastomas},
+  journal = {ResearchGate},
+  url = {https://www.researchgate.net/publication/354440524_Perfusion_parameters_derived_from_MRI_for_preoperative_prediction_of_IDH_mutation_and_MGMT_promoter_methylation_status_in_glioblastomas},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref54,
+  title = {Radiomics and Deep Learning Interplay for Predicting MGMT Methylation in Glioblastoma: The Crucial Role of Segmentation Quality},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2072-6694/17/21/3417},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref55,
+  title = {A novel vascular model yields increased MR perfusion metrics compared to conventional dynamic susceptibility contrast algorithms in untreated glioblastoma},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC12768504/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref56,
+  title = {Dynamic susceptibility contrast‑enhanced perfusion magnetic resonance imaging parameters for predicting MGMT promoter methylation},
+  journal = {Spandidos Publications},
+  url = {https://www.spandidos-publications.com/10.3892/ol.2024.14741},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref57,
+  title = {Clinically Relevant Imaging Features for MGMT Promoter Methylation in Multiple Glioblastoma Studies: A Systematic Review and Meta-Analysis},
+  journal = {PMC},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC7410549/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref58,
+  title = {Radiomics prediction of MGMT promoter methylation in adult diffuse gliomas: a combination of structural MRI, DCE, and DTI},
+  journal = {PMC - PubMed Central},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11813925/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref59,
+  title = {Radiomics Models to Predict Tumor Response and Pneumonitis in Non-Small Cell Lung Cancer Patients Treated with Immunotherapy},
+  journal = {MDPI},
+  url = {https://www.mdpi.com/2077-0383/14/12/4330},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref60,
+  title = {Beyond Data Scarcity: Quality Barriers to Trustworthy AI in Low-Resource Medical Imaging},
+  journal = {NeurIPS},
+  url = {https://neurips.cc/virtual/2025/133815},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RFMEA_ref62,
+  title = {Radiomics in breast cancer: Current advances and future directions},
+  journal = {PMC},
+  url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC11528234/},
+  note = {Accessed: 2026-01-28}
+}
+
+@article{RCA_ref11, title={MISSING CITATION RCA_ref11}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RDPI_ref6, title={MISSING CITATION RDPI_ref6}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RDPI_ref13, title={MISSING CITATION RDPI_ref13}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RDPI_ref16, title={MISSING CITATION RDPI_ref16}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RDPI_ref23, title={MISSING CITATION RDPI_ref23}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RDPI_ref29, title={MISSING CITATION RDPI_ref29}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RDPI_ref46, title={MISSING CITATION RDPI_ref46}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref8, title={MISSING CITATION RFMEA_ref8}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref10, title={MISSING CITATION RFMEA_ref10}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref12, title={MISSING CITATION RFMEA_ref12}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref16, title={MISSING CITATION RFMEA_ref16}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref18, title={MISSING CITATION RFMEA_ref18}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref20, title={MISSING CITATION RFMEA_ref20}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref26, title={MISSING CITATION RFMEA_ref26}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref28, title={MISSING CITATION RFMEA_ref28}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref29, title={MISSING CITATION RFMEA_ref29}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref30, title={MISSING CITATION RFMEA_ref30}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref31, title={MISSING CITATION RFMEA_ref31}, author={Unknown}, year={2025}, journal={To Be Updated}}
+@article{RFMEA_ref49, title={MISSING CITATION RFMEA_ref49}, author={Unknown}, year={2025}, journal={To Be Updated}}
+

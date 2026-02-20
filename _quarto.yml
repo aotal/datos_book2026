@@ -1,0 +1,80 @@
+project:
+  type: book
+number-sections: true
+number-depth: 4
+csl: american-medical-association.csl
+lang: es
+link-citations: true
+execute:
+  echo: false
+jupyter: python3
+book:
+  favicon: MUdL.png
+  title: "Arquitectura del Dato, Interoperabilidad y Ética en el Ecosistema de Salud Digital"
+  author: 
+    - name: "Antonio Otal Palacín"
+      orcid: "0000-0003-2704-7995"
+  date-format: "MMMM YYYY"
+  date: Febrero 2026
+  downloads: [pdf, epub]
+  chapters:
+  - index.qmd
+  - summary.qmd
+  - Health_Data_Ecosystem_Architecture_Transformation.qmd
+  - Data_Ontology_Architecture_Health_Ecosystem.qmd
+  - Ethics_Law_Health_Records.qmd
+  - Health_Information_Architecture_SQL_NoSQL_Vectorial.qmd
+  - Feature_Engineering_Preprocessing_Health.qmd
+  - references.qmd
+  
+bibliography: references.bib
+format:
+  html:
+    cover-image: MUdL.png
+    theme:
+      - cosmo
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: xelatex
+    papersize: B5
+    fontsize: 12pt
+    link-bibliography: true
+    link-citations: true
+    lof: true
+    lot: true
+    template-partials:
+      - before-body.tex
+      - dedication.tex
+    geometry:
+      - top=35mm
+      - left=20mm
+      - right=20mm
+      - bottom=35mm
+      - headsep=10mm
+      - heightrounded
+    hyperrefoptions:
+      - linktoc=all
+      - pdfwindowui
+      - pdfview=FitBH
+      - pdfstartview=FitB
+    include-in-header: 
+      text: |
+            \usepackage{ragged2e}
+            \usepackage{tocbibind}
+            \usepackage{graphicx}
+            \usepackage{fancyhdr}
+            \pagestyle{fancy}
+            \fancyhf{} % Limpiar todos los campos de encabezado y pie de página
+            \renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+            \renewcommand{\headrulewidth}{1pt} % Eliminar la línea de separación del encabezado % Configuración del encabezado izquierdo con la imagen
+            \fancyhead[L]{\vfill \includegraphics[width=3cm]{header_s.png}}
+            \fancyhead[R]{\vfill \leftmark}
+            \lfoot{\includegraphics[width=15cm]{footer.png}}
+            \rfoot{\thepage}
+
+
+  docx:
+    reference-doc: val.docx
+    toc: true
+  epub:
+    toc: true

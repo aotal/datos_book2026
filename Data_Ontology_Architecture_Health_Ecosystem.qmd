@@ -1,0 +1,188 @@
+# Arquitectura y Ontología de los Datos en el Ecosistema de la Salud Digital
+
+La práctica de la medicina contemporánea ha trascendido el acto clínico físico para convertirse en una disciplina impulsada por la información. En este contexto, el dato biomédico no es simplemente un subproducto de la atención, sino un activo estratégico cuya estructura, estandarización y flujo determinan la eficacia de los sistemas de salud modernos. La informática biomédica y la ciencia de datos en salud se enfrentan al reto de gestionar una explosión informativa que crece a un ritmo estimado del 47% anual, impulsada por la proliferación de dispositivos médicos, registros electrónicos y tecnologías de imagen de alta resolución [@2024]. Esta vasta acumulación de conocimiento digital se manifiesta en una tipología heterogénea que abarca desde registros numéricos discretos hasta complejas señales bioeléctricas y narrativas clínicas ambiguas.
+
+## Tipologías de Datos Médicos: La Dicotomía entre Estructura y Narrativa
+
+La clasificación fundamental de los datos en salud se divide entre datos estructurados y no estructurados. Esta distinción no es solo técnica, sino que define el potencial de análisis y la carga computacional necesaria para extraer conocimiento. Los datos estructurados son aquellos que se ajustan a un modelo predefinido y se almacenan en campos específicos de bases de datos relacionales, como los resultados de laboratorio (valores numéricos y unidades), constantes vitales (presión arterial, temperatura) y códigos diagnósticos estandarizados (ICD-10) [@2024]. Estos datos permiten una recuperación inmediata y una agregación estadística sencilla, facilitando la identificación de conflictos de medicación o la monitorización de tendencias poblacionales [@2024].
+
+Sin embargo, el ecosistema sanitario se rige por la denominada "regla del 80/20", la cual establece que aproximadamente el 80% de la información clínica se genera en formato no estructurado [@carter2019managing]. 
+
+::: {.column-margin}
+::: {.callout-note title="La Regla del 80/20"}
+Aproximadamente el 80% de la información clínica se genera en formato no estructurado [@carter2019managing]. Esta información reside en notas de evolución, resúmenes de alta, informes de radiología y descripciones de anatomía patológica [@2024].
+:::
+:::
+
+Esta información reside en notas de evolución, resúmenes de alta, informes de radiología y descripciones de anatomía patológica [@2024]. Aunque estos datos son los más difíciles de procesar automáticamente, contienen la narrativa más rica y el contexto esencial para el juicio clínico, capturando matices que los sistemas de "marcar casillas" omiten, como la gravedad subjetiva de un síntoma o los determinantes sociales de la salud de un paciente [@2024].
+
+### Desafíos en la Extracción de Valor de Datos No Estructurados
+
+La dificultad técnica de trabajar con texto libre clínico radica en la ambigüedad lingüística y la falta de metainformación estandarizada. Mientras que un nivel de glucosa es un dato atómico vinculado a una unidad (mg/dL), una nota clínica puede estar plagada de jerga local, abreviaturas ambiguas y variaciones en la descripción de síntomas [@Unstructured2026a]. Por ejemplo, un mismo fenómeno neurológico puede ser descrito de formas divergentes por diferentes especialistas, lo que dificulta la vinculación de datos y el fenotipado preciso [@Sedlakova2022].
+
+La transformación de este volumen de información en datos accionables requiere técnicas avanzadas de Procesamiento de Lenguaje Natural (NLP). Las canalizaciones (pipelines) de NLP modernas deben realizar tareas complejas como el Reconocimiento de Entidades Nombradas (NER), la clasificación de secciones y el análisis de contexto para determinar si un síntoma mencionado en una nota está presente, ausente o es una sospecha [@Unstructured2026a].
+
+| Característica | Datos Estructurados | Datos No Estructurados |
+| :--- | :--- | :--- |
+| **Formato** | Campos predefinidos, tablas relacionales | Texto libre, imágenes, señales, video |
+| **Almacenamiento** | Bases de datos SQL | Almacenes de objetos, sistemas de archivos |
+| **Ejemplos** | Resultados de laboratorio, códigos ICD-10 | Notas de evolución, informes de patología |
+| **Análisis** | Estadístico directo, SQL | NLP, Visión por computador, Deep Learning |
+| **Volumen** | Relativamente bajo, crecimiento lineal | Masivo (80% del total), crecimiento exponencial |
+| **Valor Clínico** | Cuantitativo, tendencias claras | Contexto narrativo, razonamiento médico |
+
+El impacto de estas tecnologías se observa en la extracción de estadios tumorales a partir de informes de patología quirúrgica. Estudios han demostrado que el uso de pipelines de NLP, como el sistema Leo, puede alcanzar precisiones superiores al 0.90 en la extracción de categorías T, N y M de la clasificación TNM, superando la capacidad de extracción manual en términos de escalabilidad [@mille2021automated]. Sin embargo, la falta de generalizabilidad entre instituciones sigue siendo un obstáculo crítico, ya que las variaciones en las prácticas de redacción clínica pueden degradar el rendimiento de los modelos entrenados en un solo centro [@Sedlakova2022].
+
+## El Estándar DICOM: Arquitectura del Dato Semiestructurado
+
+En el dominio de la imagenología médica, el estándar DICOM (Digital Imaging and Communications in Medicine) es la referencia universal. DICOM no es meramente un formato de imagen; es un protocolo de red y una arquitectura de datos que garantiza que la imagen nunca se separe de la información del paciente [@Quesque2024]. Se clasifica como un dato semiestructurado porque, si bien contiene una estructura de encabezado rígida con metadatos, el cuerpo del archivo alberga datos de píxeles binarios de gran tamaño y complejidad.
+
+### Arquitectura Técnica y Estructura de Archivo
+
+Un objeto de datos DICOM se construye a partir de un conjunto de elementos de datos (Data Elements), cada uno identificado por una etiqueta (Tag) compuesta por un número de grupo y un número de elemento (p. ej., 0010,0010 para el nombre del paciente) [@Basic2026]. Esta arquitectura, ilustrada en la **@fig-architecture-dicom**, asegura la integridad entre la clínica y la imagen.
+
+::: {.column-body-outset}
+![Figura 1: Representación isométrica de la arquitectura de un archivo DICOM, integrando metadatos y datos de píxeles.](images/architecture_dicom.png){#fig-architecture-dicom}
+:::
+
+La arquitectura de un archivo DICOM (Parte 10 del estándar) incluye:
+1.  **File Preamble**: Un bloque de 128 bytes que permite la compatibilidad con visualizadores de propósito general.
+2.  **DICOM Prefix**: Los 4 bytes que contienen la cadena "DICM", confirmando que el archivo cumple con el estándar.
+3.  **File Meta Information**: Contiene elementos cruciales como la Sintaxis de Transferencia (Transfer Syntax), que define el tipo de compresión y la codificación de bytes (Little vs. Big Endian) [@Basic2026].
+4.  **Data Set**: Una secuencia ordenada de elementos que contienen la información demográfica, técnica y los píxeles de la imagen.
+
+Cada elemento de datos puede usar una Representación de Valor (VR) explícita o implícita. En la VR explícita, el tipo de dato (p. ej., DA para fecha, LO para cadena larga) se incluye en el archivo, mientras que en la implícita, el receptor debe consultar un diccionario estándar para interpretar el valor [@Basic2026].
+
+### Jerarquía de Información DICOM
+
+DICOM organiza los datos en una jerarquía de cuatro niveles, lo que permite una gestión eficiente en los Sistemas de Archivo y Comunicación de Imágenes (PACS) [@Dicom2026a]:
+
+| Nivel | Descripción | Identificador (UID) |
+| :--- | :--- | :--- |
+| **Paciente** | La entidad biológica que recibe la atención. | Patient ID |
+| **Estudio** | Un procedimiento de imagen específico (p. ej., TAC de abdomen) en una fecha dada. | Study Instance UID |
+| **Serie** | Subconjunto del estudio (p. ej., fase arterial vs. fase venosa). | Series Instance UID |
+| **Instancia** | La imagen individual o "rebanada" (slice) de un volumen 3D. | SOP Instance UID |
+
+Esta estructura asegura que cada imagen sea autocontenida. El encabezado incluye metadatos exhaustivos sobre los parámetros de adquisición (dimensiones, tamaño del vóxel, tiempo de repetición), lo que permite a los algoritmos de ciencia de datos reconstruir volúmenes espaciales con precisión milimétrica [@Imaging2026].
+
+::: {.callout-warning title="Riesgo de Privacidad (PHI)"}
+Esta riqueza de metadatos incrustados facilita la fuga involuntaria de información protegida (PHI), lo que requiere procesos de de-identificación rigurosos que modifiquen o eliminen etiquetas específicas según el estándar DICOM PS 3 [@Imaging2026]. Anexo E antes de su uso en investigación [@Edrn2026].
+:::
+
+Sin embargo, esta riqueza de metadatos incrustados facilita la fuga involuntaria de información protegida (PHI), lo que requiere procesos de de-identificación rigurosos que modifiquen o eliminen etiquetas específicas según el estándar DICOM PS 3 [@Imaging2026]. Anexo E antes de su uso en investigación [@Edrn2026].
+
+::: {.column-body-outset}
+{{< video https://www.youtube.com/watch?v=uIy2Zp0QDSU >}}
+Figura V1: Introducción técnica al estándar DICOM y su importancia en la radiología moderna.
+:::
+
+## Datos de Señales y Series Temporales Bioeléctricas
+
+Los datos de señales (ECG, EEG, EMG) representan una categoría única debido a su naturaleza continua y su alta frecuencia de muestreo. Estos datos capturan fenómenos fisiológicos dinámicos que no pueden ser representados por valores discretos simples.
+
+### Especificaciones Técnicas y Retos de Adquisición
+
+La calidad de una señal biomédica está determinada por la frecuencia de muestreo y la resolución de la cuantificación. Para comprender el proceso de digitalización de estas ondas, consulte la **@fig-signal-digitization**. Para evitar el aliasing, según el teorema de Nyquist-Shannon, la frecuencia de muestreo debe ser al menos el doble de la frecuencia máxima de la señal de interés.
+
+::: {.column-body-outset}
+![Figura 2: Proceso de digitalización de señales biomédicas (muestreo y cuantización) para su almacenamiento en formato EDF.](images/signal_digitization.png){#fig-signal-digitization}
+:::
+
+En electrofisiología avanzada, se emplean frecuencias de hasta 32 kHz por canal con una resolución de 24 bits [@Brinkmann2009].
+
+::: {.callout-caution title="Escalabilidad de Infraestructura"}
+El volumen de datos generado es masivo: un sistema de 32 kHz y 18 bits de resolución genera aproximadamente 3 terabytes de datos diarios [@Brinkmann2009]. Un registro clínico típico de una semana para un solo paciente puede requerir 23 terabytes de espacio en disco [@Brinkmann2009]. Este volumen impone una carga significativa sobre la infraestructura de almacenamiento.
+:::
+
+El volumen de datos generado es masivo: un sistema de 32 kHz y 18 bits de resolución genera aproximadamente 3 terabytes de datos diarios [@Brinkmann2009]. Un registro clínico típico de una semana para un solo paciente puede requerir 23 terabytes de espacio en disco [@Brinkmann2009]. Este volumen impone una carga significativa sobre la infraestructura de almacenamiento y requiere sistemas de red capaces de manejar transferencias sostenidas de alta velocidad (p. ej., 40 MB/s) [@Brinkmann2009].
+
+### Estándares de Formato: EDF y BDF
+
+El intercambio de señales se ha estandarizado principalmente a través de formatos como EDF (European Data Format) y su evolución, BDF (BioSemi Data Format) [@httpsdoiorg1048550arxiv240500300].
+*   **EDF**: Utiliza un encabezado ASCII de longitud fija seguido de muestras de datos binarios de 16 bits. Es el estándar de oro para polisomnografía, aunque presenta limitaciones en la representación de unidades físicas y detección de artefactos [@Data2026].
+*   **BDF**: Es una extensión de 24 bits de EDF, diseñada para manejar el mayor rango dinámico de los convertidores analógico-digitales modernos, eliminando la necesidad de una amplificación analógica excesiva y reduciendo el riesgo de saturación de la señal [@httpsdoiorg1048550arxiv240500300].
+
+| Formato | Resolución | Aplicación Principal | Ventajas |
+| :--- | :--- | :--- | :--- |
+| **EDF** | 16 bits | Sueño, EEG clínico | Compatibilidad universal, simple |
+| **BDF** | 24 bits | Investigación, ECG de alta densidad | Rango dinámico superior, menos ruido |
+| **MFER** | Variable | Ondas médicas generales | Soporte robusto de metadatos de equipo |
+| **SCP-ECG** | 12-16 bits | Electrocardiografía | Optimizado para compresión de ECG |
+
+El análisis de estas series temporales se complica por la presencia de artefactos de movimiento y ruido eléctrico, lo que requiere algoritmos de filtrado digital y detección de saturación automatizada [@Data2026]. La integración de estas señales con otros datos clínicos mediante estándares de interoperabilidad es un área de investigación activa en la medicina de precisión.
+
+## Interoperabilidad Semántica y Estructural: HL7 y el Paradigma FHIR
+
+La capacidad de compartir datos entre sistemas heterogéneos es el núcleo de la informática biomédica. HL7 (Health Level Seven) ha liderado esta evolución desde protocolos de mensajería rígidos hasta arquitecturas web modernas.
+
+### La Evolución de HL7: Del Segmento al Recurso
+
+HL7 v2 ha sido el caballo de batalla de los hospitales durante décadas. Se basa en mensajes compuestos por segmentos (p. ej., PID para identificación de paciente, OBR para observación de resultados) delimitados por caracteres especiales [@httpsdoiorg1048550arxiv251114618]. Aunque es eficiente para comunicaciones internas punto a punto, sufre de inconsistencias debido a la excesiva flexibilidad de sus "segmentos Z" [@Fhir2026].
+
+FHIR (Fast Healthcare Interoperability Resources) representa un cambio de paradigma hacia la orientación a recursos y las APIs RESTful [@Kumagai2025]. 
+
+La modularidad de este sistema se detalla en el mapa relacional de la **@fig-fhir-map**, donde cada recurso es independiente pero interconectado.
+
+::: {.column-body-outset}
+![Figura 3: Mapa relacional de recursos FHIR, ilustrando la modularidad y la interconexión de datos clínicos.](images/fhir_map.png){#fig-fhir-map}
+:::
+
+En lugar de enviar mensajes completos, FHIR expone "recursos" modulares (Patient, Observation, Medication) que pueden ser consultados de forma independiente mediante protocolos HTTP estándar [@httpsdoiorg1048550arxiv251114618].
+
+### La Regla del 80/20 en el Diseño de FHIR
+
+A diferencia de HL7 v3, que intentó modelar toda la complejidad médica de forma exhaustiva (resultando en un sistema inmanejable), FHIR aplica la regla del 80/20 en su propio diseño: el núcleo del estándar solo incluye los elementos de datos que el 80% de los sistemas de salud utilizan actualmente [@Deep2026]. Para el 20% restante, FHIR proporciona un marco de "perfilado" (profiling) que permite extender el recurso de manera estandarizada y computable [@Gorbunov2025].
+
+| Operación | Comando HTTP | Acción en FHIR |
+| :--- | :--- | :--- |
+| **Leer** | GET /Patient/123 | Recupera el recurso del paciente con ID 123 |
+| **Crear** | POST /Observation | Envía una nueva observación al servidor |
+| **Actualizar** | PUT /Procedure/456 | Modifica el procedimiento existente |
+| **Buscar** | GET /Observation?patient=123 | Recupera todas las observaciones de un paciente |
+
+La interoperabilidad semántica en FHIR se logra mediante la vinculación de elementos de datos a terminologías controladas como SNOMED CT, LOINC y RxNorm, asegurando que el concepto "presión arterial" signifique lo mismo en dos sistemas diferentes [@Deep2026].
+
+::: {.column-body-outset}
+{{< video https://www.youtube.com/watch?v=8m_f7S-Jt30 >}}
+Figura V2: Exploración de los recursos de FHIR y su papel en la interoperabilidad semántica.
+:::
+
+## Niveles de Granularidad: Instancia vs. Encuentro
+
+La organización de los datos de salud se basa en una jerarquía de granularidad que define la unidad de análisis para la investigación y la gestión clínica.
+
+### Niveles de la Jerarquía de Información
+
+1.  **Nivel de Instancia (Ubicación/Observación)**: Es el dato atómico, como una medición individual de temperatura o una sola imagen de un TAC [@Seo2021].
+2.  **Nivel de Encuentro (Encounter-Level)**: Agrupa todas las observaciones y procedimientos realizados durante una interacción específica con el sistema de salud, como una visita al servicio de urgencias o una hospitalización [@bentley2012difference]. Incluye datos transitorios como el peso en ese momento, el motivo de consulta y la ubicación de la cama [@Patient2026].
+3.  **Nivel de Paciente (Patient-Level)**: Es el registro longitudinal que abarca toda la historia del individuo a través de múltiples encuentros. Incluye datos estáticos (fecha de nacimiento, raza) y la trayectoria de enfermedades crónicas [@Patient2026].
+
+### Implicaciones en la Investigación Académica
+
+::: {.callout-important title="Unidad de Análisis en Investigación"}
+La distinción entre pacientes y encuentros es crucial para evitar sesgos en el análisis de utilización de recursos. Un estudio multicéntrico en departamentos de urgencias demostró que "encuentros" y "pacientes" no son unidades equivalentes: mientras que el censo de encuentros puede ser estable, la proporción de pacientes nuevos puede variar drásticamente según el tiempo y la configuración del hospital [@bentley2012difference].
+:::
+
+La distinción entre pacientes y encuentros es crucial para evitar sesgos en el análisis de utilización de recursos. Un estudio multicéntrico en departamentos de urgencias demostró que "encuentros" y "pacientes" no son unidades equivalentes: mientras que el censo de encuentros puede ser estable, la proporción de pacientes nuevos puede variar drásticamente según el tiempo y la configuración del hospital (académico vs. comunitario) [@bentley2012difference]. Los investigadores deben decidir cuál es la unidad de análisis apropiada: un estudio sobre la prevalencia de diabetes requiere datos a nivel de paciente, mientras que un análisis sobre el hacinamiento en urgencias requiere datos a nivel de encuentro [@bentley2012difference].
+
+Los datos longitudinales (a nivel de paciente) permiten construir la "trayectoria del paciente", identificando patrones de adherencia al tratamiento y resultados a largo plazo que son invisibles en conjuntos de datos episódicos como MIMIC [@Advancing2026].
+
+## Integración de Datos Genómicos y Precisión Clínica
+
+La medicina genómica añade una capa final de complejidad estructural. Los datos genómicos son inherentemente longitudinales pero requieren un modelado extremadamente denso para ser útiles en el punto de atención.
+
+La guía de implementación FHIR Genomics Reporting define recursos específicos para representar variantes genéticas, haplotipos y sus implicaciones farmacogenómicas [@2025]. Un principio fundamental es la reutilización del recurso Observation, lo que permite que los sistemas de laboratorio convencionales procesen informes genómicos básicos sin necesidad de rediseñar toda su infraestructura [@Stellmach2023].
+
+| Recurso FHIR | Uso en Genómica |
+| :--- | :--- |
+| **DiagnosticReport** | Contenedor para el informe completo del test genético |
+| **Observation** | Representa una variante específica o una interpretación clínica |
+| **MolecularSequence** | Contiene o referencia la secuencia cruda de nucleótidos |
+| **Specimen** | Detalla la fuente biológica (sangre, tejido tumoral) |
+
+La integración de estos datos con el fenotipo clínico (datos estructurados de EHR y datos no estructurados de notas procesados por NLP) es el objetivo final de la informática biomédica, permitiendo una visión de 360 grados del paciente que combina la biología molecular con la realidad clínica observada [@Unstructured2026].
+
+## Conclusión: La Síntesis del Dato para el Futuro de la Salud
+
+La arquitectura de los datos de salud está en constante evolución, moviéndose desde silos aislados de información hacia un ecosistema interconectado y semánticamente coherente. La gestión eficaz de la regla del 80/20, la implementación rigurosa de estándares como DICOM y FHIR, y la comprensión de la granularidad de la información son los pilares que permiten transformar el "ruido" de los datos masivos en "señales" clínicas accionables. El desafío futuro no reside únicamente en la capacidad de almacenamiento, sino en la validación y gobernanza de estos datos para asegurar que la inteligencia artificial y los sistemas de soporte a la decisión operen sobre una base de información íntegra, privada y verdaderamente representativa de la complejidad humana.
